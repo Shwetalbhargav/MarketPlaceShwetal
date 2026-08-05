@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FabricFlow - Order History Empty State</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-container": "#d29895",
+                      "surface-bright": "#f9faf6",
+                      "on-secondary-fixed": "#311300",
+                      "tertiary-container": "#5a302f",
+                      "outline": "#717973",
+                      "on-primary": "#ffffff",
+                      "surface-dim": "#dadad7",
+                      "error": "#ba1a1a",
+                      "on-secondary-fixed-variant": "#733600",
+                      "surface-container": "#eeeeeb",
+                      "primary": "#012d1d",
+                      "primary-fixed": "#c1ecd4",
+                      "secondary-container": "#ffa76b",
+                      "surface": "#f9faf6",
+                      "background": "#f9faf6",
+                      "error-container": "#ffdad6",
+                      "on-primary-fixed-variant": "#274e3d",
+                      "on-primary-fixed": "#002114",
+                      "inverse-primary": "#a5d0b9",
+                      "tertiary-fixed-dim": "#f5b7b4",
+                      "on-primary-container": "#86af99",
+                      "surface-tint": "#3f6653",
+                      "on-secondary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-secondary-container": "#783a04",
+                      "on-background": "#1a1c1a",
+                      "secondary-fixed-dim": "#ffb687",
+                      "tertiary-fixed": "#ffdad8",
+                      "inverse-on-surface": "#f0f1ee",
+                      "secondary": "#904c18",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary": "#401b1b",
+                      "surface-container-highest": "#e2e3e0",
+                      "surface-variant": "#e2e3e0",
+                      "surface-container-low": "#f3f4f1",
+                      "outline-variant": "#c1c8c2",
+                      "surface-container-high": "#e8e8e5",
+                      "secondary-fixed": "#ffdbc7",
+                      "on-surface": "#1a1c1a",
+                      "on-tertiary-fixed-variant": "#673a39",
+                      "on-tertiary-fixed": "#331111",
+                      "on-surface-variant": "#414844",
+                      "primary-fixed-dim": "#a5d0b9",
+                      "on-error": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "inverse-surface": "#2f312f",
+                      "primary-container": "#1b4332"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1280px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "40px",
+                      "unit": "8px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "display-lg-mobile": [
+                              "Playfair Display"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Playfair Display"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Playfair Display"
+                      ]
+              },
+              "fontSize": {
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-background h-full flex flex-col font-sans antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-40 bg-surface border-b border-outline-variant">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-4">
+<button aria-label="Menu" class="p-2 hover:bg-surface-container-low transition-colors rounded-full text-primary active:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary tracking-tight">FabricFlow</h1>
+</div>
+<div class="flex items-center gap-6 hidden md:flex">
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-3 py-2 rounded-md font-label-md text-label-md" href="#">Marketplace</a>
+<a class="text-primary font-bold border-b-2 border-primary px-3 py-2 font-label-md text-label-md" href="#">Orders</a>
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-3 py-2 rounded-md font-label-md text-label-md" href="#">Inventory</a>
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-3 py-2 rounded-md font-label-md text-label-md" href="#">Messages</a>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant">
+<img alt="User Profile" class="object-cover w-full h-full" data-alt="A professional headshot of a female procurement officer with short dark hair, wearing a tailored navy blazer, smiling subtly against a soft, bright, modern light-mode studio background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAFQfHt5oRW0puyBtuY03WYgqOje7MdGjyfnmK_TKO98yo5A-ef9Qrc5pMdGyOuv-0tsY9Z7Rt47RwZhgidLQ0cLETSzW688NnBzaYNLzlvrmyfgNoYk6sBGpzWeVjLL9Pb0syA7pQcDFMrYJmW6VxVK0X1nuWCQW88tVp9Ebqo0zt4SJTyvkO1d5NmkGSKxOepmDKcetEbFM5Wt-D50cpL3pLe1D0M_TcYN-o6S_cgS6LrkAEFHdn"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center p-margin-mobile md:p-margin-desktop w-full max-w-container-max mx-auto min-h-[60vh]">
+<div class="max-w-md w-full flex flex-col items-center text-center bg-surface-container-lowest p-8 md:p-12 rounded-xl border border-outline-variant shadow-sm relative overflow-hidden group">
+<!-- Minimalist Decorative Graphic -->
+<div class="mb-8 relative w-32 h-32 flex items-center justify-center">
+<!-- Background soft circle -->
+<div class="absolute inset-0 bg-surface-container rounded-full opacity-50 group-hover:scale-110 transition-transform duration-700 ease-out"></div>
+<!-- SVG Icon combining shopping bag and thread/fabric patterns -->
+<svg class="relative z-10 text-primary transform group-hover:-translate-y-1 transition-transform duration-500" fill="none" height="64" viewbox="0 0 64 64" width="64" xmlns="http://www.w3.org/2000/svg">
+<!-- Shopping Bag Body -->
+<path d="M12 20H52V52C52 56.4183 48.4183 60 44 60H20C15.5817 60 12 56.4183 12 52V20Z" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<!-- Handles -->
+<path d="M22 20V14C22 8.47715 26.4772 4 32 4C37.5228 4 42 8.47715 42 14V20" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+<!-- Abstract Thread / Weave Pattern inside bag -->
+<path d="M20 32H44" opacity="0.6" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1.5"></path>
+<path d="M20 40H44" opacity="0.6" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1.5"></path>
+<path d="M20 48H44" opacity="0.6" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1.5"></path>
+<path d="M28 26V54" opacity="0.4" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1.5"></path>
+<path d="M36 26V54" opacity="0.4" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1.5"></path>
+<!-- Decorative element overlapping -->
+<circle cx="48" cy="48" fill="var(--color-surface-container-lowest)" r="8" stroke="currentColor" stroke-width="2"></circle>
+<path d="M45 48H51M48 45V51" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary mb-4">No Orders Yet</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 max-w-[280px] mx-auto">
+                You haven't placed any orders on FabricFlow. Start sourcing premium textiles from our verified suppliers today.
+            </p>
+<button class="bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md px-8 py-3 rounded-lg transition-colors flex items-center gap-2 shadow-sm active:scale-95 duration-150">
+<span class="material-symbols-outlined text-[20px]" data-icon="search">search</span>
+                Explore Marketplace
+            </button>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 border-t border-outline-variant bg-surface shadow-sm">
+<div class="flex justify-around items-center py-2 px-margin-mobile">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors scale-95 duration-150 p-2 w-16" href="#">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+<span class="font-label-sm text-label-sm mt-1 truncate w-full text-center">Marketplace</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 scale-95 transition-transform duration-150 min-w-[64px]" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long" data-weight="fill" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span class="font-label-sm text-label-sm mt-1 truncate w-full text-center">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors scale-95 duration-150 p-2 w-16" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-sm text-label-sm mt-1 truncate w-full text-center">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors scale-95 duration-150 p-2 w-16" href="#">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span class="font-label-sm text-label-sm mt-1 truncate w-full text-center">Messages</span>
+</a>
+</div>
+</nav>
+<!-- Padding block to account for fixed bottom nav on mobile -->
+<div class="h-20 md:hidden w-full"></div>
+</body></html>

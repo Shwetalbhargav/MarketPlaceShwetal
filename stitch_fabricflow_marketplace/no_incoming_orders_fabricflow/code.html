@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>No Incoming Orders - FabricFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#d29895",
+                        "surface-bright": "#f9faf6",
+                        "on-secondary-fixed": "#311300",
+                        "tertiary-container": "#5a302f",
+                        "outline": "#717973",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#dadad7",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#733600",
+                        "surface-container": "#eeeeeb",
+                        "primary": "#012d1d",
+                        "primary-fixed": "#c1ecd4",
+                        "secondary-container": "#ffa76b",
+                        "surface": "#f9faf6",
+                        "background": "#f9faf6",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#274e3d",
+                        "on-primary-fixed": "#002114",
+                        "inverse-primary": "#a5d0b9",
+                        "tertiary-fixed-dim": "#f5b7b4",
+                        "on-primary-container": "#86af99",
+                        "surface-tint": "#3f6653",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#783a04",
+                        "on-background": "#1a1c1a",
+                        "secondary-fixed-dim": "#ffb687",
+                        "tertiary-fixed": "#ffdad8",
+                        "inverse-on-surface": "#f0f1ee",
+                        "secondary": "#904c18",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#401b1b",
+                        "surface-container-highest": "#e2e3e0",
+                        "surface-variant": "#e2e3e0",
+                        "surface-container-low": "#f3f4f1",
+                        "outline-variant": "#c1c8c2",
+                        "surface-container-high": "#e8e8e5",
+                        "secondary-fixed": "#ffdbc7",
+                        "on-surface": "#1a1c1a",
+                        "on-tertiary-fixed-variant": "#673a39",
+                        "on-tertiary-fixed": "#331111",
+                        "on-surface-variant": "#414844",
+                        "primary-fixed-dim": "#a5d0b9",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#2f312f",
+                        "primary-container": "#1b4332"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "40px",
+                        "unit": "8px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Playfair Display"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md text-body-md">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-surface dark:bg-surface-container-high border-b border-outline-variant dark:border-outline z-40">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-4">
+<button class="text-primary dark:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-surface-container transition-colors p-2 rounded-full active:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-display-lg text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary dark:text-inverse-primary tracking-tight">FabricFlow</h1>
+</div>
+<!-- Desktop Nav (Hidden on Mobile) -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-surface-container transition-colors py-2 px-3 rounded-md" href="#">Marketplace</a>
+<a class="text-primary dark:text-inverse-primary font-bold border-b-2 border-primary py-2 px-3" href="#">Orders</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-surface-container transition-colors py-2 px-3 rounded-md" href="#">Inventory</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-surface-container transition-colors py-2 px-3 rounded-md" href="#">Messages</a>
+</nav>
+<div class="flex items-center">
+<img class="w-10 h-10 rounded-full border border-outline-variant object-cover" data-alt="A small circular avatar of a professional user in a well-lit office setting, conveying trust and reliability within the B2B fabric marketplace context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAaxbmVw2z71Pg6rDMcfNl3PNM_J24D4Gs5bLvMLYCqzAF77XKvOv7j3W0_dWU0QoqWIdrYTSd9FmmhDRuoPOG7CX0gOiBkNu6fnUOC6Y2zmo6yZ-1cmlM2gV0aZCUh-51Eib6-pDqJ-ycjMyNbc5HkpvUhCiBSuhQsNMSUMDIUV50mSbEmFnodXnXz2bzxww-EilV5JIOg5DOpcsFU7ipe72LLojmBVf5lWEfzg_vM7TPw2FM_cFw"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex items-center justify-center p-margin-mobile md:p-margin-desktop">
+<div class="max-w-md w-full bg-surface-container-lowest rounded-xl border border-outline-variant p-8 md:p-12 flex flex-col items-center text-center shadow-sm relative overflow-hidden">
+<!-- Subtle background texture hint -->
+<div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: repeating-linear-gradient(45deg, #1a1c1a 0, #1a1c1a 1px, transparent 0, transparent 50%); background-size: 10px 10px;"></div>
+<div class="mb-6 w-24 h-24 rounded-full bg-surface-container-low flex items-center justify-center border border-outline-variant relative z-10">
+<span class="material-symbols-outlined text-6xl text-on-surface-variant opacity-60" data-icon="assignment" style="font-variation-settings: 'FILL' 0;">assignment</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-background mb-4 relative z-10">No Incoming Orders</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8 relative z-10">
+                You have no active orders to fulfill at the moment. We'll notify you as soon as a buyer places a new requisition.
+            </p>
+<button class="bg-primary text-on-primary font-label-md text-label-md py-3 px-6 rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-colors shadow-sm relative z-10">
+                Go to Dashboard
+            </button>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 w-full z-50 border-t border-outline-variant dark:border-outline bg-surface shadow-sm md:hidden flex justify-around items-center py-2 bg-surface dark:bg-surface-container-highest">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary scale-95 transition-transform duration-150 p-2" href="#">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+<span class="font-label-sm text-label-sm mt-1">Marketplace</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-label-sm text-label-sm mt-1">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary scale-95 transition-transform duration-150 p-2" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-sm text-label-sm mt-1">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary scale-95 transition-transform duration-150 p-2" href="#">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span class="font-label-sm text-label-sm mt-1">Messages</span>
+</a>
+</nav>
+<!-- Footer -->
+<footer class="w-full mt-auto bg-surface-container dark:bg-surface-container-low border-t border-outline-variant pb-20 md:pb-0">
+<div class="w-full py-12 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-gutter">
+<div class="font-headline-md text-headline-md text-primary mb-6 md:mb-0">FabricFlow</div>
+<div class="flex flex-wrap justify-center gap-6 mb-6 md:mb-0">
+<a class="text-on-surface-variant font-body-sm text-body-sm hover:text-secondary transition-colors opacity-90 hover:opacity-100" href="#">Terms of Service</a>
+<a class="text-on-surface-variant font-body-sm text-body-sm hover:text-secondary transition-colors opacity-90 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant font-body-sm text-body-sm hover:text-secondary transition-colors opacity-90 hover:opacity-100" href="#">Supplier Portal</a>
+<a class="text-on-surface-variant font-body-sm text-body-sm hover:text-secondary transition-colors opacity-90 hover:opacity-100" href="#">Buyer Guide</a>
+</div>
+<div class="text-on-surface-variant font-body-sm text-body-sm">
+                © 2024 FabricFlow B2B Marketplace. All rights reserved.
+            </div>
+</div>
+</footer>
+</body></html>

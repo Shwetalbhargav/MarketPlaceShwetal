@@ -1,0 +1,94 @@
+# FabricFlow
+
+FabricFlow is a typed MERN marketplace for professional textile buyers and suppliers. This branch establishes the production-ready foundation only: a React frontend and an Express API with a stable health endpoint. Authentication, persistence models, commerce, uploads, and AI behavior are intentionally deferred.
+
+## Applications
+
+| Folder     | Stack                                               | Deployment target |
+| ---------- | --------------------------------------------------- | ----------------- |
+| `frontend` | React, Vite, TypeScript, React Router, Tailwind CSS | Vercel            |
+| `backend`  | Node.js, Express, TypeScript, MongoDB/Mongoose      | Render            |
+
+Node.js 22 is required (see `.nvmrc`). The reference-only `stitch_fabricflow_marketplace` and `Images` folders are not application workspaces and are not imported into either build.
+
+## Local setup
+
+Install each application independently:
+
+```bash
+cd frontend
+npm ci
+cp .env.example .env
+```
+
+```bash
+cd backend
+npm ci
+cp .env.example .env
+```
+
+Keep secrets only in untracked `.env` files. The blank integration values in `backend/.env.example` reserve the future environment contract; they are not required by this foundation.
+
+Run the applications in separate terminals from the repository root:
+
+```bash
+npm run dev:frontend
+```
+
+```bash
+npm run dev:backend
+```
+
+The frontend is served at `http://localhost:5173` and the API at `http://localhost:4000`. `GET http://localhost:4000/api/health` returns:
+
+```json
+{ "status": "ok", "service": "fabricflow-api" }
+```
+
+Root convenience commands run the corresponding script in both applications: `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build`.
+
+## Structure
+
+```text
+frontend/src/
+  app/          application shell and routing
+  styles/       global Tailwind entry point
+  test/         shared test setup
+backend/src/
+  config/       validated environment configuration
+  features/     feature-owned routes and tests
+  lib/          infrastructure utilities
+  middleware/   cross-cutting HTTP middleware
+```
+
+Imports remain relative until a path alias provides clear value and can be resolved consistently by TypeScript, Vite/Node, ESLint, and Vitest.
+
+## Design reference inventory
+
+The two Woven Standard specifications are retained unchanged. `woven_standard_1` defines the initial shell tokens (warm ivory, deep forest green, muted terracotta, Inter/Playfair typography, and rounded surfaces). `woven_standard_2` is a sharper Modern Heritage alternative for later fallback and system-state work. Screen references are mapped below to proposed sequential delivery areas; exact later branch names may be adjusted by their own branch prompts.
+
+| Later delivery area                                    | Supplied screens                                                                                                                                                                                                                        |
+| ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Public marketplace                                     | `fabricflow_source_better_fabrics`, `marketplace_fabricflow`, `marketplace_loading_fabricflow`, `no_search_results_fabricflow`, `product_details_fabricflow`                                                                            |
+| Identity and access                                    | `sign_in_fabricflow`, `create_account_fabricflow`, `account_recovery_fabricflow`, `onboarding_fabricflow`, `verification_pending_fabricflow`, `account_status_fabricflow`, `access_restricted_fabricflow`, `session_expired_fabricflow` |
+| Buyer checkout and orders                              | `shopping_cart_fabricflow`, `checkout_fabricflow`, `order_confirmed_fabricflow`, `transaction_history_fabricflow`, `no_orders_found_fabricflow`                                                                                         |
+| Supplier catalog                                       | `product_management_fabricflow`, `add_new_product_fabricflow`, `product_form_errors_fabricflow`, `product_saved_success_fabricflow`, `empty_catalog_fabricflow`, `inventory_management_fabricflow`                                      |
+| Supplier operations                                    | `supplier_dashboard_fabricflow`, `dashboard_loading_fabricflow`, `supplier_orders_fabricflow`, `no_incoming_orders_fabricflow`, `order_fulfillment_fabricflow`, `order_updated_success_fabricflow`                                      |
+| Resilience and fallback states                         | `404_page_not_found`, `500_system_error`, `offline_fabricflow`, `maintenance_fabricflow`                                                                                                                                                |
+| AI assistant (future, explicitly out of current scope) | `ai_assistant_fabricflow`                                                                                                                                                                                                               |
+| Non-screen reference utility                           | `shader`                                                                                                                                                                                                                                |
+
+The source fabric imagery under `Images` remains inventory material only and must not be copied into an application bundle until a later product/catalog branch defines its asset strategy.
+
+## Quality gates
+
+Run in each application:
+
+```bash
+npm run lint
+npm run typecheck
+npm test -- --run
+npm run build
+```
+
+Build output, coverage, dependencies, local environment files, logs, and editor metadata are ignored by Git.

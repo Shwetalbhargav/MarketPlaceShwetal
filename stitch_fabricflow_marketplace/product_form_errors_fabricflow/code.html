@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Add New Product - FabricFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#1b4332",
+                        "on-surface": "#1a1c1a",
+                        "inverse-surface": "#2f312f",
+                        "primary": "#012d1d",
+                        "primary-fixed-dim": "#a5d0b9",
+                        "on-surface-variant": "#414844",
+                        "on-tertiary-fixed-variant": "#673a39",
+                        "surface": "#f9faf6",
+                        "outline": "#717973",
+                        "tertiary-container": "#5a302f",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c1c8c2",
+                        "surface-container-high": "#e8e8e5",
+                        "on-primary-fixed-variant": "#274e3d",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#ffdbc7",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#3f6653",
+                        "background": "#f9faf6",
+                        "primary-fixed": "#c1ecd4",
+                        "tertiary": "#401b1b",
+                        "secondary-container": "#ffa76b",
+                        "tertiary-fixed": "#ffdad8",
+                        "on-primary-fixed": "#002114",
+                        "on-secondary-container": "#783a04",
+                        "on-background": "#1a1c1a",
+                        "inverse-primary": "#a5d0b9",
+                        "on-secondary-fixed-variant": "#733600",
+                        "surface-bright": "#f9faf6",
+                        "secondary-fixed-dim": "#ffb687",
+                        "surface-variant": "#e2e3e0",
+                        "on-error": "#ffffff",
+                        "on-primary-container": "#86af99",
+                        "inverse-on-surface": "#f0f1ee",
+                        "on-tertiary-fixed": "#331111",
+                        "tertiary-fixed-dim": "#f5b7b4",
+                        "on-secondary-fixed": "#311300",
+                        "surface-container": "#eeeeeb",
+                        "surface-dim": "#dadad7",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f3f4f1",
+                        "on-tertiary-container": "#d29895",
+                        "surface-container-highest": "#e2e3e0",
+                        "secondary": "#904c18"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #F9F8F6; } /* Level 0 Ivory */
+        .surface-card { background-color: #FFFFFF; border: 1px solid #E5E7EB; }
+        .shadow-soft { box-shadow: 0 4px 12px rgba(26, 26, 26, 0.05); }
+    </style>
+</head>
+<body class="text-on-background font-body-md min-h-screen flex flex-col antialiased">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-dim w-full top-0 sticky border-b border-outline-variant dark:border-outline z-40">
+<div class="flex justify-between items-center px-gutter py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-4 cursor-pointer active:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim" style="font-variation-settings: 'FILL' 1;">menu</span>
+<h1 class="font-display-lg text-display-lg text-primary dark:text-primary-fixed-dim tracking-tight">FabricFlow</h1>
+</div>
+<div class="hidden md:flex gap-6 items-center">
+<!-- Navigation Shell Suppressed as this is a specific transactional/focused page (Add New Product form with errors) -->
+</div>
+<div class="cursor-pointer active:opacity-80 transition-opacity flex items-center gap-2 text-primary dark:text-primary-fixed-dim hover:text-primary dark:hover:text-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-md text-label-md hidden md:inline">Search</span>
+</div>
+</div>
+</header>
+<main class="flex-1 max-w-container-max mx-auto w-full px-margin-mobile md:px-margin-desktop py-8 md:py-12">
+<div class="max-w-3xl mx-auto">
+<!-- Header Section -->
+<div class="mb-8">
+<div class="flex items-center gap-2 mb-2 text-on-surface-variant cursor-pointer hover:text-primary transition-colors w-fit">
+<span class="material-symbols-outlined text-sm">arrow_back</span>
+<span class="font-label-sm text-label-sm">Back to Catalog</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Add New Product</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Enter the details for your new textile offering.</p>
+</div>
+<!-- Error Banner -->
+<div class="bg-error-container border border-error rounded-lg p-4 mb-8 flex items-start gap-3 shadow-soft" role="alert">
+<span class="material-symbols-outlined text-error mt-0.5" style="font-variation-settings: 'FILL' 1;">error</span>
+<div>
+<h3 class="font-label-md text-label-md text-on-error-container">4 errors found</h3>
+<ul class="mt-1 font-body-sm text-body-sm text-on-error-container list-disc list-inside">
+<li>Product name is required.</li>
+<li>SKU format is invalid (Expected: XXX-0000).</li>
+<li>Price must be greater than zero.</li>
+<li>Quantity cannot be below the Minimum Order Quantity (MOQ).</li>
+</ul>
+</div>
+</div>
+<!-- Form Container -->
+<form class="surface-card rounded-xl p-6 md:p-8 space-y-8">
+<!-- Basic Info Section -->
+<section>
+<h3 class="font-headline-sm text-headline-sm text-on-surface border-b border-outline-variant pb-2 mb-6">Basic Information</h3>
+<div class="grid grid-cols-1 gap-6">
+<!-- Product Name (Error) -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface" for="product_name">Product Name <span class="text-error">*</span></label>
+<div class="relative">
+<input aria-describedby="product_name_error" aria-invalid="true" class="w-full bg-surface-container-lowest border border-error rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-1 focus:ring-error shadow-sm" id="product_name" name="product_name" type="text" value=""/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-error pointer-events-none">error</span>
+</div>
+<p class="font-body-sm text-body-sm text-error mt-1 flex items-center gap-1" id="product_name_error">
+                                Product name is required.
+                            </p>
+</div>
+<!-- SKU (Error) -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface" for="sku">SKU <span class="text-error">*</span></label>
+<div class="relative">
+<input aria-describedby="sku_error" aria-invalid="true" class="w-full bg-surface-container-lowest border border-error rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-1 focus:ring-error shadow-sm" id="sku" name="sku" type="text" value="SILK-INVALID-123"/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-error pointer-events-none">error</span>
+</div>
+<p class="font-body-sm text-body-sm text-error mt-1 flex items-center gap-1" id="sku_error">
+                                Invalid SKU format. Expected format: XXX-0000.
+                            </p>
+</div>
+<!-- Category (Valid) -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface" for="category">Category</label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface appearance-none focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" id="category" name="category">
+<option disabled="" selected="" value="">Select a category...</option>
+<option value="silk">Silk</option>
+<option value="cotton">Cotton</option>
+<option value="linen">Linen</option>
+<option value="wool">Wool</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing & Inventory Section -->
+<section>
+<h3 class="font-headline-sm text-headline-sm text-on-surface border-b border-outline-variant pb-2 mb-6">Pricing &amp; Inventory</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Price (Error) -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface" for="price">Price per Yard (USD) <span class="text-error">*</span></label>
+<div class="relative">
+<span class="absolute left-3 top-3 text-on-surface-variant font-body-md">$</span>
+<input aria-describedby="price_error" aria-invalid="true" class="w-full bg-surface-container-lowest border border-error rounded-lg pl-8 pr-10 py-3 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-1 focus:ring-error shadow-sm" id="price" name="price" step="0.01" type="number" value="-5.00"/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-error pointer-events-none">error</span>
+</div>
+<p class="font-body-sm text-body-sm text-error mt-1 flex items-center gap-1" id="price_error">
+                                Price must be greater than zero.
+                            </p>
+</div>
+<!-- Initial Quantity (Error) -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface" for="quantity">Initial Quantity (Yards) <span class="text-error">*</span></label>
+<div class="relative">
+<input aria-describedby="quantity_error" aria-invalid="true" class="w-full bg-surface-container-lowest border border-error rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-1 focus:ring-error shadow-sm" id="quantity" name="quantity" type="number" value="25"/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-error pointer-events-none">error</span>
+</div>
+<p class="font-body-sm text-body-sm text-error mt-1 flex items-center gap-1" id="quantity_error">
+                                Quantity (25) cannot be below MOQ (50).
+                            </p>
+</div>
+<!-- Minimum Order Quantity (Valid) -->
+<div class="flex flex-col gap-2 md:col-span-2">
+<label class="font-label-md text-label-md text-on-surface" for="moq">Minimum Order Quantity (MOQ)</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" id="moq" name="moq" type="number" value="50"/>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Minimum yards required per order.</p>
+</div>
+</div>
+</section>
+<!-- Actions -->
+<div class="pt-6 border-t border-outline-variant flex flex-col-reverse md:flex-row justify-end gap-4">
+<button class="px-6 py-3 rounded-lg border border-outline-variant bg-transparent text-on-surface font-label-md text-label-md hover:bg-surface-variant transition-colors" type="button">
+                        Cancel
+                    </button>
+<button class="px-6 py-3 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors shadow-soft opacity-90 cursor-not-allowed" type="button">
+                        Save Product
+                    </button>
+</div>
+</form>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-high dark:bg-surface-container-highest w-full mt-auto border-t border-outline-variant dark:border-outline">
+<div class="w-full py-12 px-gutter flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto gap-4">
+<span class="font-headline-sm text-headline-sm text-primary">FabricFlow</span>
+<div class="flex gap-4">
+<a class="text-on-surface-variant font-body-sm text-body-sm cursor-pointer opacity-90 hover:opacity-100 hover:text-primary dark:hover:text-primary-fixed-dim transition-colors" href="#">Terms of Service</a>
+<a class="text-on-surface-variant font-body-sm text-body-sm cursor-pointer opacity-90 hover:opacity-100 hover:text-primary dark:hover:text-primary-fixed-dim transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant font-body-sm text-body-sm cursor-pointer opacity-90 hover:opacity-100 hover:text-primary dark:hover:text-primary-fixed-dim transition-colors" href="#">Sustainability Pledge</a>
+<a class="text-on-surface-variant font-body-sm text-body-sm cursor-pointer opacity-90 hover:opacity-100 hover:text-primary dark:hover:text-primary-fixed-dim transition-colors" href="#">Help Center</a>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">© 2024 FabricFlow B2B Marketplace. All rights reserved.</span>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FabricFlow - Permission Denied</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Source+Sans+3:ital,wght@0,200..900;1,200..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#fbf9f8",
+                        "primary": "#061b0e",
+                        "surface-variant": "#e4e2e2",
+                        "surface-container-low": "#f5f3f3",
+                        "on-primary-fixed-variant": "#364c3c",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#b4cdb8",
+                        "on-secondary-fixed-variant": "#3b4b36",
+                        "surface-tint": "#4d6453",
+                        "primary-fixed": "#d0e9d4",
+                        "tertiary-fixed-dim": "#c9c6c0",
+                        "on-primary-fixed": "#0b2013",
+                        "secondary": "#52634c",
+                        "on-tertiary-container": "#95938d",
+                        "surface-container-highest": "#e4e2e2",
+                        "on-surface-variant": "#434843",
+                        "outline-variant": "#c3c8c1",
+                        "outline": "#737973",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#d5e8cb",
+                        "on-tertiary-fixed": "#1c1c18",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#efeded",
+                        "background": "#fbf9f8",
+                        "tertiary-fixed": "#e5e2db",
+                        "inverse-on-surface": "#f2f0f0",
+                        "secondary-fixed-dim": "#b9ccb0",
+                        "surface": "#fbf9f8",
+                        "on-secondary-container": "#566750",
+                        "surface-dim": "#dbd9d9",
+                        "on-error": "#ffffff",
+                        "on-primary-container": "#819986",
+                        "tertiary-container": "#2c2c28",
+                        "error": "#ba1a1a",
+                        "tertiary": "#171814",
+                        "primary-container": "#1b3022",
+                        "on-background": "#1b1c1c",
+                        "secondary-container": "#d2e5c8",
+                        "primary-fixed-dim": "#b4cdb8",
+                        "on-secondary-fixed": "#101f0d",
+                        "surface-container-high": "#eae8e7",
+                        "on-tertiary-fixed-variant": "#474742",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#303030",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#1b1c1c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1200px",
+                        "unit": "8px",
+                        "fallback-y-offset": "120px",
+                        "gutter": "24px",
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["\"Source Sans 3\""],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "headline-sm": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "code": ["Courier Prime"],
+                        "label-caps": ["\"Source Sans 3\""],
+                        "body-lg": ["\"Source Sans 3\""],
+                        "display-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-md": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "code": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="bg-surface text-primary font-headline-md w-full sticky top-0 z-50 border-b border-outline-variant flat no shadows">
+<div class="flex items-center justify-between px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-4">
+<button aria-label="Menu" class="material-symbols-outlined hover:bg-surface-container-low transition-colors cursor-pointer active:opacity-80 transition-opacity p-2 rounded-full" data-icon="menu">menu</button>
+<span class="font-display-lg text-display-lg text-primary tracking-tight">FabricFlow</span>
+</div>
+<div class="flex items-center">
+<div class="h-10 w-10 rounded-full overflow-hidden border border-outline-variant hover:bg-surface-container-low transition-colors cursor-pointer active:opacity-80 transition-opacity">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="A professional headshot of a person, well-lit studio lighting against a neutral background. The person looks approachable and confident, wearing modern professional attire. The image should have a high-end, crisp quality suitable for a premium business application, integrating seamlessly with a minimalist luxury UI aesthetic featuring rich, organic tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBh-LEhzEEhkIv5MGQEOn_IFSTxMG6pw0r-TO23PJNtPFjzDoV15oYD8_n86UiKAYpGDr5nFt8eROqPpVUGAG_Ov2jxa5HZQ5LXt5M2TvSrbDVLHsaRViiO_mtnwz-Ul-WTtF2o2KJcpa-Yj0SXzQXC3wlU4gXhhbkqtHpDu4ekWZrVElZsfA0X1U7eqvWo_nXJD0niQKUmyEpetCooeJDB0tptxypFAmqQwrHQKRV3CuKl5Bo8Drco"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex items-center justify-center p-margin-mobile md:p-margin-desktop pt-fallback-y-offset">
+<div class="max-w-3xl w-full grid grid-cols-12 gap-gutter relative">
+<!-- Error Illustration / Background Accent -->
+<div class="col-span-12 md:col-span-4 flex items-center justify-center relative md:-ml-8 opacity-40">
+<span class="material-symbols-outlined text-[160px] md:text-[240px] text-primary/10 select-none pointer-events-none" style="font-variation-settings: 'FILL' 0, 'wght' 200;">lock</span>
+</div>
+<!-- Error Content -->
+<div class="col-span-12 md:col-span-8 flex flex-col justify-center gap-6 relative z-10">
+<div class="inline-flex items-center self-start gap-2 px-3 py-1 bg-error/10 text-error rounded-DEFAULT border border-error/20">
+<span class="material-symbols-outlined text-sm" data-icon="warning">warning</span>
+<span class="font-label-caps text-label-caps uppercase">Error 403</span>
+</div>
+<div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4">Access Restricted</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">
+                        Your current account role does not have the required permissions to view this page. 
+                    </p>
+</div>
+<div class="bg-surface-container-lowest border border-primary/10 rounded-lg p-6 my-4">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Why am I seeing this?</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        This section contains sensitive supplier inventory data. Buyer accounts are restricted from accessing underlying supply chain metrics to ensure operational confidentiality. If you believe you should have access, please contact your administrative point of contact to request a role adjustment.
+                    </p>
+<div class="mt-4 pt-4 border-t border-outline-variant/30 flex items-center gap-3">
+<span class="material-symbols-outlined text-on-tertiary-container" data-icon="badge">badge</span>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-tertiary-container uppercase tracking-wider">Current Role</span>
+<span class="font-code text-code text-primary">Buyer (Level 2)</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row gap-4 mt-2">
+<button class="bg-primary hover:bg-on-primary-fixed text-on-primary font-body-md px-8 py-3 rounded-DEFAULT transition-colors duration-200 active:scale-95 shadow-sm inline-flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-lg" data-icon="dashboard">dashboard</span>
+                        Return to Dashboard
+                    </button>
+<button class="bg-transparent border border-primary hover:bg-surface-container-low text-primary font-body-md px-8 py-3 rounded-DEFAULT transition-colors duration-200 active:scale-95 inline-flex justify-center items-center gap-2">
+                        Contact Support
+                    </button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

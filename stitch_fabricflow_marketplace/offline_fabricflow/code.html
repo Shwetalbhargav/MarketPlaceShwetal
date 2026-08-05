@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FabricFlow - Offline</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Source+Sans+3:ital,wght@0,200..900;1,200..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-bright": "#fbf9f8",
+                      "primary": "#061b0e",
+                      "surface-variant": "#e4e2e2",
+                      "surface-container-low": "#f5f3f3",
+                      "on-primary-fixed-variant": "#364c3c",
+                      "on-primary": "#ffffff",
+                      "inverse-primary": "#b4cdb8",
+                      "on-secondary-fixed-variant": "#3b4b36",
+                      "surface-tint": "#4d6453",
+                      "primary-fixed": "#d0e9d4",
+                      "tertiary-fixed-dim": "#c9c6c0",
+                      "on-primary-fixed": "#0b2013",
+                      "secondary": "#52634c",
+                      "on-tertiary-container": "#95938d",
+                      "surface-container-highest": "#e4e2e2",
+                      "on-surface-variant": "#434843",
+                      "outline-variant": "#c3c8c1",
+                      "outline": "#737973",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed": "#d5e8cb",
+                      "on-tertiary-fixed": "#1c1c18",
+                      "on-tertiary": "#ffffff",
+                      "surface-container": "#efeded",
+                      "background": "#fbf9f8",
+                      "tertiary-fixed": "#e5e2db",
+                      "inverse-on-surface": "#f2f0f0",
+                      "secondary-fixed-dim": "#b9ccb0",
+                      "surface": "#fbf9f8",
+                      "on-secondary-container": "#566750",
+                      "surface-dim": "#dbd9d9",
+                      "on-error": "#ffffff",
+                      "on-primary-container": "#819986",
+                      "tertiary-container": "#2c2c28",
+                      "error": "#ba1a1a",
+                      "tertiary": "#171814",
+                      "primary-container": "#1b3022",
+                      "on-background": "#1b1c1c",
+                      "secondary-container": "#d2e5c8",
+                      "primary-fixed-dim": "#b4cdb8",
+                      "on-secondary-fixed": "#101f0d",
+                      "surface-container-high": "#eae8e7",
+                      "on-tertiary-fixed-variant": "#474742",
+                      "on-secondary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "inverse-surface": "#303030",
+                      "error-container": "#ffdad6",
+                      "on-surface": "#1b1c1c"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1200px",
+                      "unit": "8px",
+                      "fallback-y-offset": "120px",
+                      "gutter": "24px",
+                      "margin-desktop": "40px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "\"Source Sans 3\""
+                      ],
+                      "display-lg-mobile": [
+                              "Playfair Display"
+                      ],
+                      "headline-sm": [
+                              "Playfair Display"
+                      ],
+                      "headline-md": [
+                              "Playfair Display"
+                      ],
+                      "code": [
+                              "Courier Prime"
+                      ],
+                      "label-caps": [
+                              "\"Source Sans 3\""
+                      ],
+                      "body-lg": [
+                              "\"Source Sans 3\""
+                      ],
+                      "display-lg": [
+                              "Playfair Display"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "36px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "code": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md antialiased">
+<!-- TopAppBar -->
+<header class="bg-surface text-primary font-headline-md text-headline-md w-full sticky top-0 z-50 border-b border-outline-variant flat no shadows">
+<div class="flex items-center justify-between px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-low transition-colors p-2 rounded-full" data-icon="menu">menu</span>
+<span class="font-display-lg text-display-lg text-primary">FabricFlow</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-6 mr-6 text-on-surface-variant">
+<a class="hover:text-primary transition-colors cursor-pointer active:opacity-80 transition-opacity" href="#">Catalog</a>
+<a class="hover:text-primary transition-colors cursor-pointer active:opacity-80 transition-opacity" href="#">Inventory</a>
+<a class="hover:text-primary transition-colors cursor-pointer active:opacity-80 transition-opacity" href="#">Orders</a>
+<a class="hover:text-primary transition-colors cursor-pointer active:opacity-80 transition-opacity" href="#">Account</a>
+</div>
+<img alt="User profile photo" class="w-10 h-10 rounded-full object-cover border border-outline-variant cursor-pointer active:opacity-80 transition-opacity" data-alt="A professional headshot of a person, well lit, neutral background, suitable for a corporate profile picture, high resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdTgAuXii9aPPwgmSC3P7ZSat2xyKQj77_mSx3mmiasIg-PGncIo1GjzP_ehAWSyYRXRA9x-13fnSwLFVOMFbFmaHG7nO_sWOYgiTjDthb6wDE5KD13zzme4eViN2Ps9lByvzvwB2rPErrY_OecVVuAcTFP60LpUca6_MYTn25pS3bR22tXfIcf96LxG4s2dLCN654sSNx0f-NzgFy9GKimTQUNRy8Zvbx7q3OJvU5RIu9dRiOlOQc"/>
+</div>
+</div>
+</header>
+<div class="flex-1 flex max-w-container-max mx-auto w-full relative">
+<!-- NavigationDrawer (Desktop) -->
+<nav class="hidden md:flex bg-surface-container-low text-primary font-label-md text-label-md border-r border-outline-variant shadow-md flex-col gap-unit p-4 h-full w-80 sticky top-[89px] h-[calc(100vh-89px)] z-40 transition-all duration-200 ease-in-out">
+<div class="flex items-center gap-4 mb-8 pb-6 border-b border-outline-variant left_align">
+<img alt="Professional profile picture" class="w-12 h-12 rounded-full object-cover" data-alt="A professional headshot of a person, well lit, neutral background, suitable for a corporate profile picture, high resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOkUDuMjTE-h61ZvGifmlooLblKYLJQNndi13J1VewlZSXCApCzi_jhZpRxvAbScdRWOt9OKAqK1IEI2WiI1pUE4fk1gBkg64Hkwtgo633DGsyRCFYdT1ktibr21g6P7ejsJDaAIgVwSZc934CMc7ylopAX7ZHMqQXfr7v2h8kflmCaHiD2wxK9cq_ejwSINqOvwLUycIMRdCysIAuNHNGvrL3zO42_Cuy8Lrde7VSsgG4Rxn81KqI"/>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">User Name</h3>
+<p class="text-on-surface-variant text-sm">Fashion Designer</p>
+<span class="text-xs text-primary-container bg-secondary-container px-2 py-0.5 rounded mt-1 inline-block">B2B Verified</span>
+</div>
+</div>
+<ul class="flex flex-col gap-2">
+<li>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+                        Catalog
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+                        Inventory
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+                        Orders
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_basket">shopping_basket</span>
+                        Cart
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+                        Account
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                        Settings
+                    </a>
+</li>
+</ul>
+</nav>
+<!-- Main Content Area - Offline State -->
+<main class="flex-1 px-margin-mobile md:px-margin-desktop py-12 flex flex-col items-center justify-center min-h-[calc(100vh-89px)]" style="margin-top: 120px;">
+<div class="max-w-2xl w-full flex flex-col items-center text-center space-y-8">
+<!-- Illustration Placeholder -->
+<div class="w-full max-w-sm aspect-square bg-surface-container-low border border-outline-variant rounded-full flex items-center justify-center overflow-hidden mb-4 relative">
+<div class="w-full h-full bg-cover bg-center absolute inset-0 opacity-80 mix-blend-multiply" data-alt="A minimalist line-art illustration of a disconnected network node or a broken physical thread in a neutral cream background. The illustration uses thin, precise lines in dark forest green, representing a momentary pause in digital connectivity. The style is highly editorial and abstract, avoiding typical cartoonish error icons." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDeCEvrCkCmDIcxCmDNp5YytNvRMGXDKXSbr0kfWBEkpy43NHHNDYxMu7sOqbdoKPwv_R27p4D1y6hI5pwL0bXbzMl25h7QmMQY12LjAY_SwW3Kns0dvpywam0aLTo7UHkytH9dn8EVmhpiBLxjOv4GpPLm918-ASDGWMIcd2iwhIFQcNoHQXa_aQiCHJBpjHyjW8zsgr5LxQPrXwRzGwCFwhfQlYpEWyrZO7FftTFRZEssjotguD3S')"></div>
+<!-- Fallback icon if image fails -->
+<span class="material-symbols-outlined text-6xl text-outline absolute z-10" data-icon="cloud_off" data-weight="fill" style="font-variation-settings: 'FILL' 1;">cloud_off</span>
+</div>
+<div class="space-y-4">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary">You're Offline</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg mx-auto">
+                        Live marketplace data cannot be loaded at this time. We are currently showing your last successfully loaded content.
+                    </p>
+</div>
+<!-- Status Chip -->
+<div class="flex items-center gap-2 bg-surface-variant px-4 py-2 rounded-full border border-outline-variant">
+<span class="w-2 h-2 rounded-full bg-outline animate-pulse"></span>
+<span class="font-label-caps text-label-caps text-on-surface-variant tracking-wider uppercase">Viewing Offline Cache</span>
+</div>
+<!-- Primary CTA -->
+<button class="bg-primary text-on-primary font-body-md text-body-md px-8 py-4 rounded-lg hover:bg-surface-tint transition-colors flex items-center gap-2 mt-4" onclick="location.reload()">
+<span class="material-symbols-outlined" data-icon="refresh">refresh</span>
+                    Retry Connection
+                </button>
+</div>
+<!-- Contextual Disabled Elements Hint -->
+<div class="mt-16 w-full max-w-4xl opacity-50 pointer-events-none">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface border border-outline-variant p-6 rounded-lg">
+<div class="w-full h-32 bg-surface-variant mb-4 animate-pulse"></div>
+<div class="w-3/4 h-6 bg-surface-variant mb-2 animate-pulse"></div>
+<div class="w-1/2 h-4 bg-surface-variant animate-pulse"></div>
+</div>
+<div class="bg-surface border border-outline-variant p-6 rounded-lg hidden md:block">
+<div class="w-full h-32 bg-surface-variant mb-4 animate-pulse"></div>
+<div class="w-3/4 h-6 bg-surface-variant mb-2 animate-pulse"></div>
+<div class="w-1/2 h-4 bg-surface-variant animate-pulse"></div>
+</div>
+<div class="bg-surface border border-outline-variant p-6 rounded-lg hidden md:block">
+<div class="w-full h-32 bg-surface-variant mb-4 animate-pulse"></div>
+<div class="w-3/4 h-6 bg-surface-variant mb-2 animate-pulse"></div>
+<div class="w-1/2 h-4 bg-surface-variant animate-pulse"></div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden bg-surface text-primary font-label-sm text-label-sm fixed bottom-0 w-full z-50 rounded-t-xl border-t border-outline-variant shadow-lg flex justify-around items-center px-4 py-2">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-95 transition-transform duration-150 p-2" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="mt-1">Catalog</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-95 transition-transform duration-150 p-2" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="mt-1">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-95 transition-transform duration-150 p-2" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="mt-1">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-95 transition-transform duration-150 p-2" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="mt-1">Account</span>
+</a>
+</nav>
+</body></html>

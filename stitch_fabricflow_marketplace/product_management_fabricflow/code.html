@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Products - Textile Co. Supplier Portal</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Playfair Display & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#ffa76b",
+                        "on-secondary-container": "#783a04",
+                        "inverse-on-surface": "#f0f1ee",
+                        "outline": "#717973",
+                        "primary-container": "#1b4332",
+                        "on-primary-fixed": "#002114",
+                        "on-background": "#1a1c1a",
+                        "surface": "#f9faf6",
+                        "surface-container-low": "#f3f4f1",
+                        "secondary-fixed-dim": "#ffb687",
+                        "primary-fixed-dim": "#a5d0b9",
+                        "secondary": "#904c18",
+                        "inverse-primary": "#a5d0b9",
+                        "secondary-fixed": "#ffdbc7",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#401b1b",
+                        "inverse-surface": "#2f312f",
+                        "on-tertiary-fixed": "#331111",
+                        "tertiary-container": "#5a302f",
+                        "surface-dim": "#dadad7",
+                        "tertiary-fixed": "#ffdad8",
+                        "surface-tint": "#3f6653",
+                        "surface-variant": "#e2e3e0",
+                        "primary-fixed": "#c1ecd4",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-container": "#d29895",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#733600",
+                        "background": "#f9faf6",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e8e8e5",
+                        "surface-container": "#eeeeeb",
+                        "on-primary-container": "#86af99",
+                        "tertiary-fixed-dim": "#f5b7b4",
+                        "outline-variant": "#c1c8c2",
+                        "on-surface": "#1a1c1a",
+                        "error": "#ba1a1a",
+                        "primary": "#012d1d",
+                        "on-tertiary-fixed-variant": "#673a39",
+                        "on-surface-variant": "#414844",
+                        "surface-bright": "#f9faf6",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#311300",
+                        "on-primary-fixed-variant": "#274e3d",
+                        "surface-container-highest": "#e2e3e0",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "container-max": "1280px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "40px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Playfair Display"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Playfair Display"],
+                        "headline-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md h-screen w-screen overflow-hidden flex flex-col md:flex-row">
+<!-- NavigationDrawer (Desktop Shell) -->
+<nav class="hidden md:flex flex-col p-4 bg-surface dark:bg-surface-dim h-full w-72 rounded-r-xl border-r border-outline-variant dark:border-outline shadow-sm dark:shadow-none fixed inset-y-0 left-0 z-50 transition-all duration-200 ease-in-out">
+<div class="flex items-center gap-4 mb-8 px-2">
+<img alt="Supplier Logo" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A sophisticated, minimalist logo for a premium textile supplier, featuring interlocking geometric threads in deep forest green against a soft ivory background. High contrast, clean vector style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuS9IMEvq_9P0eDNUunV1GyhhgHvW24Jdievm5UjQZIDJ-Bjv9ft19sD64U5mEZpCr4vt1iVjQFtBS8JPH5zykvr5ryjJIXluZ5hRhuwQEm0vhODLCfoss_k8vnb7fsee-kajn9wJni7XCnnyFtNtmrN5uNuxPYOvNKgLgsRGjTxEwd7RxkbZzCtKvT74afurE6BM6bQCjmJzpHlEOG82eoyEpypFiO_3Vv3544WOMGuKQKdyAROrn"/>
+<div>
+<h2 class="font-label-md text-label-md text-primary">Textile Co. Admin</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Premium Supplier</p>
+</div>
+</div>
+<div class="flex flex-col space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant mx-2 my-1 rounded-lg hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-primary-container text-on-primary-container font-semibold mx-2 my-1 rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="inventory_2" data-weight="fill" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="font-label-md text-label-md">Products</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant mx-2 my-1 rounded-lg hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="shelves">shelves</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant mx-2 my-1 rounded-lg hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-label-md text-label-md">Orders</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant mx-2 my-1 rounded-lg hover:bg-surface-container-low transition-colors duration-200 mt-auto" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+<div class="mt-auto px-4 py-2 text-xs text-on-surface-variant/70">
+            v2.4.0
+        </div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col min-w-0 md:ml-72 bg-background relative overflow-y-auto pb-20 md:pb-0 h-full">
+<!-- TopAppBar (Mobile Shell) -->
+<header class="flex md:hidden justify-between items-center px-margin-mobile h-16 w-full z-40 bg-surface border-b border-outline-variant flat no shadows sticky top-0">
+<button class="text-on-surface-variant p-2 active:scale-95 duration-100 rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm text-primary font-bold">Supplier Portal</h1>
+<div class="w-8 h-8 rounded-full bg-surface-variant border border-outline-variant overflow-hidden">
+<img alt="Supplier Profile" class="w-full h-full object-cover" data-alt="A sophisticated, minimalist logo for a premium textile supplier, featuring interlocking geometric threads in deep forest green against a soft ivory background. High contrast, clean vector style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmhMQV12nAOUcMDJT7ZYuKCkbuIynXNeD_D7cewpB7lpN7Sd1LbxYJGtKO52PYNIe1Ys6k-amRfRQ5GYrhFWmnZdt-MsxsSJGjWUQGAM6xtkAAoLiJcj2g5n4MLkzS0uQGaEvVTLJ2X8cNxNzzqwfHVY7mn_2q2NtztDsXgo59ZtS8J7DqdqrEXTCog9M98j5aZffXpVAWonZqvk2L6WRRIyKhfvHQr_VxqjOoFYHJQ28Z7rEompdM"/>
+</div>
+</header>
+<!-- Canvas Header -->
+<div class="px-margin-mobile md:px-margin-desktop pt-8 pb-4">
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary mb-2">Products</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage your fabric catalog, update inventory, and track variants.</p>
+</div>
+<!-- Search and Filter Bar -->
+<div class="px-margin-mobile md:px-margin-desktop py-4 sticky top-0 md:top-0 z-30 bg-background/90 backdrop-blur-md border-b border-outline-variant/30 flex flex-col md:flex-row gap-4 items-center justify-between">
+<div class="relative w-full md:w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface rounded-lg border border-outline-variant text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all font-body-sm text-body-sm shadow-sm" placeholder="Search products..." type="text"/>
+</div>
+<div class="flex gap-2 w-full md:w-auto overflow-x-auto pb-2 md:pb-0 hide-scrollbar">
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full border border-primary bg-primary/5 text-primary font-label-sm text-label-sm flex items-center gap-1 hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-[16px]" data-icon="filter_list">filter_list</span>
+                    All Types
+                </button>
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full border border-outline-variant bg-surface text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-low transition-colors">Cotton</button>
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full border border-outline-variant bg-surface text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-low transition-colors">Silk</button>
+<div class="w-px h-6 bg-outline-variant self-center mx-1"></div>
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full border border-outline-variant bg-surface text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-low transition-colors">Active</button>
+</div>
+</div>
+<!-- Product List (Bento/Card Grid for Desktop, Dense Cards for Mobile) -->
+<div class="p-margin-mobile md:p-margin-desktop grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-gutter">
+<!-- Product Card 1 -->
+<div class="bg-surface rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow duration-200 overflow-hidden flex flex-col group">
+<div class="relative h-48 w-full bg-surface-container-low">
+<img alt="Premium Mulberry Silk" class="w-full h-full object-cover" data-alt="A close-up, high-fidelity macro photograph of premium mulberry silk fabric draped elegantly. The lighting is soft and directional, highlighting the rich luster and smooth texture of the deep emerald green material. Minimalist and luxurious aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEG9r9yoAcXzLSeSpTbx5tgj3w7yWzyB65P3AdH202--dJ7gx1Z_hAdzGCCd-QV2cJBGuWlOCY508bha4YEAQa45mUeELJdpk1sRlCOetUIRCN7o1Y8c6kLLN_3tm6snDhb4Fm0cpC49HzGt6gq-goQbziBo9w43jL2vqjkpuQTrCGldlqvV9dJW8WbSDxL-978Ez1PlgNiRWA5v22cWtHappLarLSddRgWku9NLtpGTK9RnjAiJA9"/>
+<div class="absolute top-3 right-3">
+<span class="inline-flex items-center px-2 py-1 rounded text-[10px] font-semibold tracking-wider uppercase bg-primary-container/90 text-on-primary-container backdrop-blur-sm border border-primary-container/20">Active</span>
+</div>
+</div>
+<div class="p-4 flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface line-clamp-1">Premium Mulberry Silk</h3>
+<span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Silk • 120 GSM</span>
+</div>
+<span class="font-label-md text-label-md text-primary">$45/yd</span>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant/50 flex justify-between items-center text-sm">
+<div class="flex flex-col">
+<span class="text-on-surface-variant font-label-sm text-label-sm">Stock Available</span>
+<span class="font-body-md text-body-md text-on-surface">1,250 yds <span class="text-on-surface-variant/60 text-xs ml-1">(3 variants)</span></span>
+</div>
+</div>
+</div>
+<div class="px-4 py-3 bg-surface-container-low border-t border-outline-variant/30 flex justify-between items-center opacity-100 md:opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+<div class="flex gap-2">
+<button class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface rounded-md transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface rounded-md transition-colors" title="Duplicate">
+<span class="material-symbols-outlined text-[20px]" data-icon="content_copy">content_copy</span>
+</button>
+</div>
+<button class="px-3 py-1.5 bg-transparent border border-outline-variant text-on-surface-variant font-label-sm text-label-sm rounded hover:border-primary hover:text-primary transition-colors">Update Stock</button>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="bg-surface rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow duration-200 overflow-hidden flex flex-col group">
+<div class="relative h-48 w-full bg-surface-container-low">
+<img alt="Organic Cotton Canvas" class="w-full h-full object-cover" data-alt="A detailed macro shot of raw organic cotton canvas in a warm ivory tone. The texture is rough and natural, with slight variations in the weave. Lit with natural daylight to emphasize the tactile, organic quality of the textile. Clean, neutral background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADGhMDSCLgWvOWgmlIpAqYRKsXoVgdiHlh9pi0ahl_HXU7uc3UYbT3jIHHT1Op-09wk9Qv7yP2wboJZyXAHwr6VGVZucnsoiXBQMz-zTUP7MAe09HaCD1aAubfDNmpVT7FL0MhBXhmBagrofAP2F5QRsJlZbzAN7tHHdYtwewMCl1-xnM3G8Sdnt9t9xOhTL1MgoxT598WKNtzR4ZhpSFVWoCEMAtWknUul5f1R99wzltcTwqId6Vw"/>
+<div class="absolute top-3 right-3">
+<span class="inline-flex items-center px-2 py-1 rounded text-[10px] font-semibold tracking-wider uppercase bg-surface-container-high text-on-surface-variant border border-outline-variant/50 backdrop-blur-sm">Draft</span>
+</div>
+</div>
+<div class="p-4 flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface line-clamp-1">Organic Cotton Canvas</h3>
+<span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Cotton • 320 GSM</span>
+</div>
+<span class="font-label-md text-label-md text-primary">$18/yd</span>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant/50 flex justify-between items-center text-sm">
+<div class="flex flex-col">
+<span class="text-on-surface-variant font-label-sm text-label-sm">Stock Available</span>
+<span class="font-body-md text-body-md text-on-surface">0 yds <span class="text-on-surface-variant/60 text-xs ml-1">(1 variant)</span></span>
+</div>
+</div>
+</div>
+<div class="px-4 py-3 bg-surface-container-low border-t border-outline-variant/30 flex justify-between items-center opacity-100 md:opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+<div class="flex gap-2">
+<button class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface rounded-md transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface rounded-md transition-colors" title="Duplicate">
+<span class="material-symbols-outlined text-[20px]" data-icon="content_copy">content_copy</span>
+</button>
+</div>
+<button class="px-3 py-1.5 bg-transparent border border-outline-variant text-on-surface-variant font-label-sm text-label-sm rounded hover:border-primary hover:text-primary transition-colors">Update Stock</button>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="bg-surface rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow duration-200 overflow-hidden flex flex-col group opacity-75">
+<div class="relative h-48 w-full bg-surface-container-low">
+<img alt="Heritage Wool Tweed" class="w-full h-full object-cover grayscale-[30%]" data-alt="Close up photography of heavy wool tweed fabric featuring a subtle herringbone pattern in charcoal gray and muted navy. The dense, warm texture is captured in sharp focus with dramatic, moody side-lighting. Sophisticated, heritage aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJyBx8JMGR99JOErpTn4DbtmiBcHsAvEIPAJbhOQzhq1gOeIha_6XfO032Bd19xrHSfB_bgscx7KdDD1nwyoWH6R5w-cZsoGQf15AfCJVUgzLTweFLcmthEHkAyEz2-9iihTRx-hgHCUysdsgaoBhf1v4bEmx0HTcGHmdO-QiN_v3ZF9aR204VVtU2iMTO6eZSnE98qwvuWEAbEoc3OP1QDW73QAs6Uxtp3NBusn2prXIDvfAanc_U"/>
+<div class="absolute top-3 right-3">
+<span class="inline-flex items-center px-2 py-1 rounded text-[10px] font-semibold tracking-wider uppercase bg-error-container text-on-error-container border border-error/20 backdrop-blur-sm">Out of Stock</span>
+</div>
+</div>
+<div class="p-4 flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface line-clamp-1">Heritage Wool Tweed</h3>
+<span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Wool • 450 GSM</span>
+</div>
+<span class="font-label-md text-label-md text-primary">$65/yd</span>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant/50 flex justify-between items-center text-sm">
+<div class="flex flex-col">
+<span class="text-on-surface-variant font-label-sm text-label-sm">Stock Available</span>
+<span class="font-body-md text-body-md text-error font-medium">0 yds <span class="text-on-surface-variant/60 text-xs ml-1 font-normal">(4 variants)</span></span>
+</div>
+</div>
+</div>
+<div class="px-4 py-3 bg-surface-container-low border-t border-outline-variant/30 flex justify-between items-center opacity-100 md:opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+<div class="flex gap-2">
+<button class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface rounded-md transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface rounded-md transition-colors" title="Duplicate">
+<span class="material-symbols-outlined text-[20px]" data-icon="content_copy">content_copy</span>
+</button>
+</div>
+<button class="px-3 py-1.5 bg-transparent border border-outline-variant text-on-surface-variant font-label-sm text-label-sm rounded hover:border-primary hover:text-primary transition-colors">Update Stock</button>
+</div>
+</div>
+</div>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 md:bottom-8 right-6 md:right-8 bg-primary text-on-primary rounded-2xl shadow-[0_4px_12px_rgba(26,26,26,0.15)] flex items-center justify-center p-4 hover:shadow-[0_6px_16px_rgba(26,26,26,0.2)] hover:-translate-y-1 transition-all duration-200 z-40 group">
+<span class="material-symbols-outlined mr-0 md:mr-2" data-icon="add">add</span>
+<span class="hidden md:inline font-label-md text-label-md whitespace-nowrap">Add New Product</span>
+</button>
+</main>
+<!-- BottomNavBar (Mobile Shell) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center h-16 bg-surface dark:bg-surface-dim px-4 z-50 border-t border-outline-variant/20 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors p-1 rounded-lg w-16" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm-mobile text-[10px]">Overview</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary bg-secondary-container/20 rounded-full px-4 py-1 w-20 active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="inventory_2" data-weight="fill" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="font-label-sm text-label-sm-mobile text-[10px]">Products</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors p-1 rounded-lg w-16" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-label-sm text-label-sm-mobile text-[10px]">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors p-1 rounded-lg w-16" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="settings">settings</span>
+<span class="font-label-sm text-label-sm-mobile text-[10px]">Settings</span>
+</a>
+</nav>
+<style>
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</body></html>

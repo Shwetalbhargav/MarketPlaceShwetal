@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Premium Mulberry Silk - FabricFlow</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS with Custom Config -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#5a302f",
+                        "on-surface-variant": "#414844",
+                        "primary": "#012d1d",
+                        "on-primary-container": "#86af99",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f3f4f1",
+                        "secondary-fixed-dim": "#ffb687",
+                        "primary-fixed": "#c1ecd4",
+                        "on-surface": "#1a1c1a",
+                        "inverse-on-surface": "#f0f1ee",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#e2e3e0",
+                        "tertiary": "#401b1b",
+                        "inverse-surface": "#2f312f",
+                        "outline-variant": "#c1c8c2",
+                        "tertiary-fixed-dim": "#f5b7b4",
+                        "surface-tint": "#3f6653",
+                        "on-secondary-container": "#783a04",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#673a39",
+                        "on-secondary-fixed": "#311300",
+                        "secondary": "#904c18",
+                        "on-background": "#1a1c1a",
+                        "primary-container": "#1b4332",
+                        "surface-dim": "#dadad7",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#a5d0b9",
+                        "surface-container-highest": "#e2e3e0",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#331111",
+                        "outline": "#717973",
+                        "on-tertiary-container": "#d29895",
+                        "background": "#f9faf6",
+                        "surface": "#f9faf6",
+                        "secondary-container": "#ffa76b",
+                        "on-secondary-fixed-variant": "#733600",
+                        "tertiary-fixed": "#ffdad8",
+                        "on-primary-fixed-variant": "#274e3d",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#e8e8e5",
+                        "surface-container": "#eeeeeb",
+                        "primary-fixed-dim": "#a5d0b9",
+                        "surface-bright": "#f9faf6",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#ffdbc7",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#002114"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "margin-desktop": "40px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "headline-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for gallery thumbnails */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased pb-24 md:pb-32">
+<!-- TopAppBar Component (from JSON) -->
+<header class="w-full top-0 sticky bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline z-40">
+<div class="flex justify-between items-center px-gutter py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim cursor-pointer active:opacity-80 transition-opacity" data-icon="menu">menu</span>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary dark:text-primary-fixed-dim">FabricFlow</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="font-label-md text-label-md text-primary dark:text-primary-fixed-dim cursor-pointer hover:text-primary dark:hover:text-primary-fixed-dim transition-colors">Search</span>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-gutter py-6 md:py-10">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm mb-6 md:mb-8">
+<span class="hover:text-primary cursor-pointer transition-colors">Catalog</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="hover:text-primary cursor-pointer transition-colors">Silks</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-on-surface font-semibold">Premium Mulberry Silk</span>
+</nav>
+<!-- Product Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+<!-- Gallery (Left Column) -->
+<div class="lg:col-span-7 flex flex-col gap-4">
+<!-- Hero Image -->
+<div class="w-full aspect-[4/3] md:aspect-square lg:aspect-[4/3] bg-surface-container rounded-lg overflow-hidden border border-outline-variant relative group">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A high-resolution, macro photography shot of premium ivory mulberry silk draped elegantly. The lighting is soft, studio-quality, highlighting the subtle sheen and luxurious drape of the fabric. The background is a clean, neutral white, emphasizing the pristine quality and smooth texture of the textile in a professional B2B catalog style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGzZO8na7A-IQiI-Cad_aT_bTHKTnj09kFZh8e7LxKwKJi3IGsZ787inSsZG7P-eXcO4scgeA0ZNsZbRB2SmeD1-n27TwWA7plTSqUxxuroDEbm0VNhmYW4TbibX0BeTFeB2a_lTcmH7RUFTheI8dmnY5LUXnlX4tYdCXoKsAevbaCok56_ojwDpDwrXl2rM3XXKfnnQT_VBNeXrMT1-jKLHWoJsN1H7D2JcFtlxuDH9NupVrxSzsP"/>
+<button class="absolute top-4 right-4 bg-surface/80 backdrop-blur-sm p-2 rounded-full text-on-surface hover:text-primary transition-colors border border-outline-variant shadow-sm">
+<span class="material-symbols-outlined">zoom_in</span>
+</button>
+</div>
+<!-- Thumbnails -->
+<div class="flex gap-4 overflow-x-auto scrollbar-hide pb-2">
+<div class="w-24 h-24 md:w-32 md:h-32 flex-shrink-0 bg-surface-container rounded-lg overflow-hidden border-2 border-primary cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="A close-up shot of ivory mulberry silk, focusing on the weave and subtle light reflection. The lighting is bright and even, capturing the pure white aesthetic suitable for a luxury fashion context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWbB03ngUWloX6rsGIPsylld6VvCwK9iKUqIUyrkmLqV_zw_B2NYfAEXNo0vBNFE9db-iU7YlKAxf-yDNpIfgh6t7kjV8x_cQa1LaZw4usnFdI0reup_7Pb0NSjHmno1g_JXjJLJHsEnOQUo6VWgPyqMAQV4ISWF0lTgR1xrk11Ru77qv7l2ci8yfyZ2TJ6rPr-pH4lFEJtkc_cFBrADd92IkX7nvLd87Y9dhBlvHfQyoBXH-Wfble"/>
+</div>
+<div class="w-24 h-24 md:w-32 md:h-32 flex-shrink-0 bg-surface-container rounded-lg overflow-hidden border border-outline-variant hover:border-primary/50 cursor-pointer opacity-70 hover:opacity-100 transition-all">
+<img class="w-full h-full object-cover" data-alt="A swatch of mulberry silk softly folded, showing the beautiful drape and light catching the rounded edges of the fabric. The image uses a high-key lighting setup for a pristine, clean look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBayQJ6YFT9vUy-Ha0DCZdAAFnA4-JXEgYOyrzZhiao_7BOXX25r6HR_wbCa9EpOwOkbmFTmfzkHJcrMdXrqSNrWAkLFefNKABWLYBNrEQAaybg7JJPQL7ek6hW-Cjgfcg8qCSB0wtp2uUyRw-teneAG1z3YKyQebic-whBISEYpSigdOEkSoyuKT8GU7dcxo9CNE3KWfLKOHS1m-3YkzGfY9CokNK6RyU19Qx0X1ed14x_L-8I8L9u"/>
+</div>
+<div class="w-24 h-24 md:w-32 md:h-32 flex-shrink-0 bg-surface-container rounded-lg overflow-hidden border border-outline-variant hover:border-primary/50 cursor-pointer opacity-70 hover:opacity-100 transition-all">
+<img class="w-full h-full object-cover" data-alt="Macro detail of the mulberry silk selvedge edge, demonstrating the clean finish and high manufacturing quality. Soft, warm directional light highlights the fine threads." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACg6i6SoqCgN4jm_mj0eN55gbHqP2aYGwOgnf7RhEl3UjBp_NChCGcD2cEMt4nyTQPFMG14uIPlMoEYMD_SR012XXSPTuz4Dn0J1jMOymLT6Q2dEP12foFRNeFBeYb-mfKqcxDrbUmdkap05noQFaupdWA-8BeqJZ_VCYZDkc2kDBccCrwCmprKxVJxMgbDmb1u0nNtqPmv_CuyBb2k0sVf_jMBy0qGAe4GIfHVaDr7oYclclSHtNa"/>
+</div>
+<div class="w-24 h-24 md:w-32 md:h-32 flex-shrink-0 bg-surface-container rounded-lg overflow-hidden border border-outline-variant hover:border-primary/50 cursor-pointer opacity-70 hover:opacity-100 transition-all flex items-center justify-center bg-surface-container-high">
+<span class="material-symbols-outlined text-outline text-3xl">play_circle</span>
+</div>
+</div>
+</div>
+<!-- Details (Right Column) -->
+<div class="lg:col-span-5 flex flex-col gap-6 md:gap-8">
+<!-- Header & Supplier -->
+<div class="flex flex-col gap-3">
+<div class="flex justify-between items-start gap-4">
+<h2 class="font-display-lg-mobile md:font-headline-md text-display-lg-mobile md:text-headline-md text-on-surface">Premium Mulberry Silk</h2>
+<button class="text-outline hover:text-primary transition-colors mt-1">
+<span class="material-symbols-outlined">bookmark_border</span>
+</button>
+</div>
+<div class="flex items-center gap-3 font-label-sm text-label-sm text-on-surface-variant">
+<span>SKU: MS-190-IVY</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-primary font-semibold">In Stock (12,500 yds)</span>
+</div>
+<!-- Supplier Bento Block -->
+<div class="mt-2 p-3 bg-surface-container-lowest border border-outline-variant rounded-lg flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A minimalist, professional corporate logo for a high-end textile manufacturer, featuring clean geometric lines in dark forest green on a pure white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCutrzAdT5w79bj2-tCzz-ZksnPuqQADNRo3CafOqUIoHA4qeQIF2b7Mo0e0--0_mA_Sc3k7ex3d2sFQU8IT50sftur0OwBGf0r0VopBoGfKURnIQEaw6DslFbajWIkd8H64MNhgMt7GzThZd3QB861OLNnA2mzKFAAdz8oCL5O61gF4CawGvQm9NKIb7ZFPjYyhD58Vaz9rPECKYAFCuWZ_D7VzXGo9G5EBfwyA9Mo0Q2osp_RA9Ti"/>
+</div>
+<div class="flex-1">
+<h3 class="font-label-md text-label-md text-on-surface flex items-center gap-1">
+                                Textile Heritage Corp
+                                <span class="material-symbols-outlined text-[16px] text-[#4285F4]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</h3>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant mt-0.5">
+<span class="material-symbols-outlined text-[14px] text-[#FBBC04]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-semibold text-on-surface">4.9</span>
+<span>(128 Reviews)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Pricing -->
+<div class="flex flex-col gap-1 pb-6 border-b border-outline-variant">
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg-mobile text-display-lg-mobile text-primary">$34.50</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ yard</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Minimum Order Quantity (MOQ): 50 yards</p>
+<!-- Volume Tier Chips -->
+<div class="flex flex-wrap gap-2 mt-3">
+<div class="px-3 py-1 bg-surface-container border border-outline-variant rounded text-on-surface font-label-sm text-label-sm">
+                            50-499 yds: <span class="font-semibold">$34.50</span>
+</div>
+<div class="px-3 py-1 bg-primary/10 border border-primary/20 rounded text-primary font-label-sm text-label-sm">
+                            500+ yds: <span class="font-semibold">$29.00</span>
+</div>
+</div>
+</div>
+<!-- Color Variants -->
+<div class="flex flex-col gap-3 pb-6 border-b border-outline-variant">
+<div class="flex justify-between items-end">
+<span class="font-label-md text-label-md text-on-surface">Color: <span class="font-normal text-on-surface-variant">Ivory (01)</span></span>
+<a class="font-label-sm text-label-sm text-primary underline" href="#">Order Sample Book</a>
+</div>
+<div class="flex gap-3 flex-wrap">
+<!-- Active Swatch -->
+<button class="w-10 h-10 rounded-full border-2 border-primary p-[2px] transition-transform hover:scale-110">
+<div class="w-full h-full rounded-full bg-[#FDFBF7] border border-outline-variant/30 shadow-sm"></div>
+</button>
+<!-- Inactive Swatches -->
+<button class="w-10 h-10 rounded-full border border-outline-variant hover:border-primary/50 transition-transform hover:scale-110">
+<div class="w-full h-full rounded-full bg-[#1A1C1A] border border-outline-variant/30 shadow-sm"></div>
+</button>
+<button class="w-10 h-10 rounded-full border border-outline-variant hover:border-primary/50 transition-transform hover:scale-110">
+<div class="w-full h-full rounded-full bg-[#8B938E] border border-outline-variant/30 shadow-sm"></div>
+</button>
+<button class="w-10 h-10 rounded-full border border-outline-variant hover:border-primary/50 transition-transform hover:scale-110">
+<div class="w-full h-full rounded-full bg-[#5a302f] border border-outline-variant/30 shadow-sm"></div>
+</button>
+<button class="w-10 h-10 rounded-full border border-outline-variant hover:border-primary/50 transition-transform hover:scale-110 flex items-center justify-center bg-surface-container">
+<span class="font-label-sm text-label-sm text-on-surface-variant">+12</span>
+</button>
+</div>
+</div>
+<!-- Description -->
+<div class="flex flex-col gap-2">
+<span class="font-label-md text-label-md text-on-surface">Description</span>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                        Exquisitely crafted 19 Momme mulberry silk, offering a flawless drape and a subtle, luminous sheen. Ideal for high-end evening wear, bridal collections, and luxury bedding. Naturally hypoallergenic and temperature-regulating.
+                    </p>
+</div>
+</div>
+</div>
+<!-- Technical Specifications Table -->
+<div class="mt-12 md:mt-16">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-6">Technical Specifications</h3>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+<div class="grid grid-cols-2 md:grid-cols-4 border-b border-outline-variant bg-surface-container-low p-4 font-label-md text-label-md text-on-surface">
+<div class="col-span-1 md:col-span-1">Property</div>
+<div class="col-span-1 md:col-span-3">Details</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 border-b border-outline-variant p-4 font-body-sm text-body-sm hover:bg-surface-container transition-colors">
+<div class="text-on-surface font-medium">Composition</div>
+<div class="col-span-1 md:col-span-3 text-on-surface-variant">100% Grade 6A Mulberry Silk</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 border-b border-outline-variant p-4 font-body-sm text-body-sm hover:bg-surface-container transition-colors">
+<div class="text-on-surface font-medium">Weight (GSM)</div>
+<div class="col-span-1 md:col-span-3 text-on-surface-variant">82 gsm (19 Momme)</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 border-b border-outline-variant p-4 font-body-sm text-body-sm hover:bg-surface-container transition-colors">
+<div class="text-on-surface font-medium">Usable Width</div>
+<div class="col-span-1 md:col-span-3 text-on-surface-variant">54 inches (137 cm)</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 border-b border-outline-variant p-4 font-body-sm text-body-sm hover:bg-surface-container transition-colors">
+<div class="text-on-surface font-medium">Weave</div>
+<div class="col-span-1 md:col-span-3 text-on-surface-variant">Charmeuse</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 p-4 font-body-sm text-body-sm hover:bg-surface-container transition-colors">
+<div class="text-on-surface font-medium">Care Instructions</div>
+<div class="col-span-1 md:col-span-3 text-on-surface-variant">Dry clean recommended. Hand wash cold with silk detergent. Do not bleach.</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Sticky Bottom Cart Bar -->
+<div class="fixed bottom-0 w-full bg-surface-container-lowest border-t border-outline-variant shadow-[0_-4px_12px_rgba(26,26,26,0.05)] z-50 py-4 px-margin-mobile md:px-gutter">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="hidden md:flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Total Price (Estimated)</span>
+<span class="font-headline-sm text-headline-sm text-primary">$1,725.00 <span class="font-body-sm text-on-surface-variant font-normal">for 50 yds</span></span>
+</div>
+<div class="flex items-center gap-4 w-full md:w-auto">
+<!-- Quantity Input -->
+<div class="flex items-center border border-outline-variant rounded-lg bg-surface h-12 overflow-hidden flex-shrink-0">
+<button class="px-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors h-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">remove</span>
+</button>
+<input aria-label="Quantity in yards" class="w-16 text-center font-label-md text-on-surface border-none focus:ring-0 bg-transparent h-full p-0 m-0" type="number" value="50"/>
+<button class="px-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors h-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+<!-- Action Buttons -->
+<button class="flex-1 md:flex-none bg-surface border border-primary text-primary hover:bg-primary/5 font-label-md px-6 py-0 h-12 rounded-lg transition-colors flex items-center justify-center gap-2 whitespace-nowrap">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span class="hidden md:inline">Order Sample</span>
+</button>
+<button class="flex-1 md:flex-none bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container font-label-md px-8 py-0 h-12 rounded-lg transition-colors shadow-sm flex items-center justify-center gap-2 whitespace-nowrap">
+<span>Add to Cart</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

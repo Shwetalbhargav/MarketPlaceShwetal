@@ -1,0 +1,19 @@
+import cors from 'cors';
+import express from 'express';
+import { pinoHttp } from 'pino-http';
+import { env } from './config/env.js';
+import { healthRouter } from './features/health/health.routes.js';
+import { logger } from './lib/logger.js';
+import { errorHandler, notFoundHandler } from './middleware/errors.js';
+
+export function createApp() {
+  const app = express();
+  app.disable('x-powered-by');
+  app.use(pinoHttp({ logger }));
+  app.use(cors({ origin: env.CLIENT_URL, credentials: true }));
+  app.use(express.json({ limit: '100kb' }));
+  app.use('/api/health', healthRouter);
+  app.use(notFoundHandler);
+  app.use(errorHandler);
+  return app;
+}

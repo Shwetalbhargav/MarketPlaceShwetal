@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FabricFlow - Registration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#1b4332",
+                        "surface-container-low": "#f3f4f1",
+                        "outline": "#717973",
+                        "on-primary-container": "#86af99",
+                        "primary": "#012d1d",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#e2e3e0",
+                        "on-surface": "#1a1c1a",
+                        "secondary-container": "#ffa76b",
+                        "tertiary-container": "#5a302f",
+                        "surface-tint": "#3f6653",
+                        "on-primary-fixed-variant": "#274e3d",
+                        "on-secondary-fixed": "#311300",
+                        "background": "#f9faf6",
+                        "inverse-on-surface": "#f0f1ee",
+                        "tertiary": "#401b1b",
+                        "outline-variant": "#c1c8c2",
+                        "primary-fixed-dim": "#a5d0b9",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#414844",
+                        "inverse-primary": "#a5d0b9",
+                        "surface": "#f9faf6",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f9faf6",
+                        "surface-container-high": "#e8e8e5",
+                        "surface-dim": "#dadad7",
+                        "on-primary-fixed": "#002114",
+                        "on-tertiary-container": "#d29895",
+                        "on-secondary-container": "#783a04",
+                        "tertiary-fixed-dim": "#f5b7b4",
+                        "surface-container": "#eeeeeb",
+                        "surface-container-highest": "#e2e3e0",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#1a1c1a",
+                        "tertiary-fixed": "#ffdad8",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#ffdbc7",
+                        "on-tertiary-fixed": "#331111",
+                        "primary-fixed": "#c1ecd4",
+                        "secondary-fixed-dim": "#ffb687",
+                        "secondary": "#904c18",
+                        "on-secondary-fixed-variant": "#733600",
+                        "inverse-surface": "#2f312f",
+                        "on-tertiary-fixed-variant": "#673a39"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+<div class="max-w-4xl w-full grid grid-cols-1 md:grid-cols-2 gap-8 bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(26,26,26,0.05)] border border-outline-variant overflow-hidden">
+<!-- Left Side: Visual / Brand -->
+<div class="hidden md:flex flex-col justify-between bg-surface-container-low p-8 relative overflow-hidden">
+<div class="relative z-10">
+<h1 class="font-display-lg text-display-lg text-primary mb-4">FabricFlow</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-sm">
+                    Join the premier B2B marketplace for high-end textiles. Connect with industry leaders and elevate your supply chain.
+                </p>
+</div>
+<div class="mt-12 relative z-10">
+<div class="bg-surface-container-lowest p-6 rounded-lg border border-outline-variant shadow-sm mb-4">
+<span class="material-symbols-outlined text-primary mb-2 block" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Curated Quality</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Access to verified suppliers and certified materials.</p>
+</div>
+</div>
+<!-- Decorative background element -->
+<div class="absolute -bottom-24 -left-24 w-96 h-96 bg-primary-fixed rounded-full blur-3xl opacity-30 z-0 pointer-events-none"></div>
+</div>
+<!-- Right Side: Registration Form -->
+<div class="p-8 md:p-10 flex flex-col justify-center">
+<h2 class="font-headline-md text-headline-md text-primary mb-6">Create your account</h2>
+<form class="space-y-6">
+<!-- Role Selection -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-3">Select your role</label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Buyer Card -->
+<label class="relative flex cursor-pointer rounded-lg border bg-surface-container-lowest p-4 shadow-sm focus:outline-none border-outline-variant hover:border-primary transition-colors">
+<input checked="" class="peer sr-only" name="role" type="radio" value="buyer"/>
+<div class="flex w-full flex-col">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md text-on-surface peer-checked:text-primary">Buyer</span>
+<span class="material-symbols-outlined text-outline peer-checked:text-primary">shopping_bag</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Discover, compare and order fabrics for your business.</p>
+</div>
+<span aria-hidden="true" class="pointer-events-none absolute -inset-px rounded-lg border-2 border-transparent peer-checked:border-primary"></span>
+</label>
+<!-- Supplier Card -->
+<label class="relative flex cursor-pointer rounded-lg border bg-surface-container-lowest p-4 shadow-sm focus:outline-none border-outline-variant hover:border-primary transition-colors">
+<input class="peer sr-only" name="role" type="radio" value="supplier"/>
+<div class="flex w-full flex-col">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md text-on-surface peer-checked:text-primary">Supplier</span>
+<span class="material-symbols-outlined text-outline peer-checked:text-primary">storefront</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">List fabrics, manage inventory and fulfil incoming orders.</p>
+</div>
+<span aria-hidden="true" class="pointer-events-none absolute -inset-px rounded-lg border-2 border-transparent peer-checked:border-primary"></span>
+</label>
+</div>
+</div>
+<!-- Personal Info -->
+<div class="space-y-4">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface mb-1" for="name">Full Name</label>
+<input class="block w-full rounded-lg border-outline-variant bg-surface-container-lowest text-on-surface shadow-sm focus:border-primary focus:ring-primary sm:text-sm font-body-md text-body-md h-10 px-3" id="name" name="name" placeholder="Jane Doe" type="text"/>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface mb-1" for="email">Email Address</label>
+<input class="block w-full rounded-lg border-outline-variant bg-surface-container-lowest text-on-surface shadow-sm focus:border-primary focus:ring-primary sm:text-sm font-body-md text-body-md h-10 px-3" id="email" name="email" placeholder="jane@company.com" type="email"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface mb-1" for="phone">Phone Number</label>
+<input class="block w-full rounded-lg border-outline-variant bg-surface-container-lowest text-on-surface shadow-sm focus:border-primary focus:ring-primary sm:text-sm font-body-md text-body-md h-10 px-3" id="phone" name="phone" placeholder="+1 (555) 000-0000" type="tel"/>
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface mb-1" for="password">Password</label>
+<input class="block w-full rounded-lg border-outline-variant bg-surface-container-lowest text-on-surface shadow-sm focus:border-primary focus:ring-primary sm:text-sm font-body-md text-body-md h-10 px-3" id="password" name="password" placeholder="••••••••" type="password"/>
+<!-- Password Strength Indicator -->
+<div class="mt-2">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Password strength</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Good</span>
+</div>
+<div class="flex gap-1 h-1.5">
+<div class="flex-1 bg-primary rounded-full"></div>
+<div class="flex-1 bg-primary rounded-full"></div>
+<div class="flex-1 bg-outline-variant rounded-full"></div>
+<div class="flex-1 bg-outline-variant rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Terms -->
+<div class="flex items-start">
+<div class="flex h-5 items-center">
+<input class="h-4 w-4 rounded border-outline-variant text-primary focus:ring-primary bg-surface-container-lowest" id="terms" name="terms" type="checkbox"/>
+</div>
+<div class="ml-3 text-sm">
+<label class="font-body-sm text-body-sm text-on-surface-variant" for="terms">
+                            I agree to the <a class="font-medium text-primary hover:underline" href="#">Terms of Service</a> and <a class="font-medium text-primary hover:underline" href="#">Privacy Policy</a>.
+                        </label>
+</div>
+</div>
+<!-- Submit -->
+<div>
+<button class="w-full flex justify-center py-2.5 px-4 border border-transparent rounded-lg shadow-sm font-label-md text-label-md text-on-primary bg-primary hover:bg-on-primary-fixed-variant focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-colors" type="button">
+                        Create Account
+                    </button>
+</div>
+<div class="text-center mt-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                        Already have an account? <a class="font-medium text-primary hover:underline" href="#">Sign in</a>
+</p>
+</div>
+</form>
+</div>
+</div>
+</body></html>
