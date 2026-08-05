@@ -93,7 +93,7 @@ describe('role onboarding', () => {
     await user.click(screen.getByRole('button', { name: 'Save and continue' }));
     await user.click(screen.getByRole('button', { name: 'Complete profile' }));
     expect(
-      await screen.findByRole('heading', { name: 'Buyer workspace' }),
+      await screen.findByRole('heading', { name: 'Marketplace' }),
     ).toBeInTheDocument();
   });
 

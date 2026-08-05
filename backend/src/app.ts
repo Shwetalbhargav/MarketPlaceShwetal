@@ -7,6 +7,7 @@ import { healthRouter } from './features/health/health.routes.js';
 import { authRouter } from './features/auth/auth.routes.js';
 import { profileRouter } from './features/profiles/profile.routes.js';
 import { productRouter } from './features/products/product.routes.js';
+import { marketplaceRouter } from './features/marketplace/marketplace.routes.js';
 import { logger } from './lib/logger.js';
 import { errorHandler, notFoundHandler } from './middleware/errors.js';
 
@@ -20,6 +21,7 @@ export function createApp() {
   app.use('/api/auth', authRouter);
   app.use('/api/profiles', profileRouter);
   app.use('/api/products', productRouter);
+  app.use('/api/marketplace', marketplaceRouter);
   app.use('/api/health', healthRouter);
   app.use(notFoundHandler);
   app.use(errorHandler);

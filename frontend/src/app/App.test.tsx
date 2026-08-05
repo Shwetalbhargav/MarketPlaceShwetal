@@ -10,7 +10,7 @@ describe('application shell', () => {
       vi.fn().mockResolvedValue(new Response('{}', { status: 401 })),
     );
   });
-  it('renders its accessible brand and health-check shell', () => {
+  it('renders its accessible marketplace shell', () => {
     render(
       <MemoryRouter>
         <App />
@@ -20,7 +20,7 @@ describe('application shell', () => {
       screen.getByRole('navigation', { name: /primary/i }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { name: /foundation is ready/i }),
+      screen.getByRole('heading', { name: /source better fabrics/i }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole('link', { name: /skip to content/i }),
