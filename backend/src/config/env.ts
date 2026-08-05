@@ -28,6 +28,7 @@ const envSchema = z.object({
   CLOUDINARY_API_KEY: z.string().optional(),
   CLOUDINARY_API_SECRET: z.string().optional(),
   HF_TOKEN: z.string().optional(),
+  SEED_SUPPLIER_EMAIL: z.string().email().optional(),
 });
 
 const result = envSchema.safeParse(process.env);

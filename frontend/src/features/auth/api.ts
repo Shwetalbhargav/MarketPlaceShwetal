@@ -4,6 +4,8 @@ const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:4000/api';
 let accessToken: string | null = null;
 let refreshRequest: Promise<boolean> | null = null;
 
+export const getAccessToken = () => accessToken;
+
 export class ApiError extends Error {
   constructor(
     public status: number,

@@ -11,9 +11,18 @@ import {
   VerificationPendingPage,
   VerifyEmailPage,
 } from '../features/auth/AuthPages';
-import { BuyerRoute, SupplierRoute } from '../features/auth/guards';
+import {
+  BuyerRoute,
+  ProtectedRoute,
+  SupplierRoute,
+} from '../features/auth/guards';
 import { OnboardingPage, ProfilePage } from '../features/profiles/ProfilePages';
-import { ProtectedRoute } from '../features/auth/guards';
+import {
+  InventoryPage,
+  ProductFormPage,
+  ProductManagementPage,
+  SupplierDashboard,
+} from '../features/products/ProductPages';
 
 function HomePage() {
   return (
@@ -126,7 +135,39 @@ export function App() {
             path="/supplier"
             element={
               <SupplierRoute>
-                <Workspace name="Supplier" />
+                <SupplierDashboard />
+              </SupplierRoute>
+            }
+          />
+          <Route
+            path="/supplier/products"
+            element={
+              <SupplierRoute>
+                <ProductManagementPage />
+              </SupplierRoute>
+            }
+          />
+          <Route
+            path="/supplier/products/new"
+            element={
+              <SupplierRoute>
+                <ProductFormPage />
+              </SupplierRoute>
+            }
+          />
+          <Route
+            path="/supplier/products/:id/edit"
+            element={
+              <SupplierRoute>
+                <ProductFormPage />
+              </SupplierRoute>
+            }
+          />
+          <Route
+            path="/supplier/inventory"
+            element={
+              <SupplierRoute>
+                <InventoryPage />
               </SupplierRoute>
             }
           />
