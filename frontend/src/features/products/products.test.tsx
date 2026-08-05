@@ -32,7 +32,7 @@ describe('supplier product screens', () => {
   it('renders the deterministic empty catalog state', async () => {
     restore();
     fetchMock.mockImplementationOnce(() =>
-      json({ items: [], pagination: { total: 0 } }),
+      json({ items: [], pagination: { page: 1, total: 0, pages: 0 } }),
     );
     render(
       <MemoryRouter initialEntries={['/supplier/products']}>
@@ -45,6 +45,24 @@ describe('supplier product screens', () => {
     expect(
       screen.getByRole('link', { name: 'Add new product' }),
     ).toBeInTheDocument();
+  });
+  it('renders the saved-product success state from navigation', async () => {
+    restore();
+    fetchMock.mockImplementationOnce(() =>
+      json({ items: [], pagination: { page: 1, total: 0, pages: 0 } }),
+    );
+    render(
+      <MemoryRouter
+        initialEntries={[
+          { pathname: '/supplier/products', state: { saved: 'Heritage Silk' } },
+        ]}
+      >
+        <App />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByRole('status')).toHaveTextContent(
+      'Product successfully published',
+    );
   });
   it('renders product-only dashboard metrics', async () => {
     restore();

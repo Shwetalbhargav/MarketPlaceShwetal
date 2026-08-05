@@ -47,15 +47,13 @@ const handle = (
   next: import('express').NextFunction,
 ) => {
   if (error instanceof ZodError)
-    return response
-      .status(422)
-      .json({
-        error: {
-          code: 'VALIDATION_ERROR',
-          message: 'Please correct the highlighted fields',
-          fields: fieldErrors(error),
-        },
-      });
+    return response.status(422).json({
+      error: {
+        code: 'VALIDATION_ERROR',
+        message: 'Please correct the highlighted fields',
+        fields: fieldErrors(error),
+      },
+    });
   next(error);
 };
 
@@ -133,14 +131,12 @@ productRouter.post('/', async (request, response, next) => {
     response.status(201).json({ product });
   } catch (error) {
     if ((error as { code?: number }).code === 11000)
-      return response
-        .status(409)
-        .json({
-          error: {
-            code: 'DUPLICATE_PRODUCT',
-            message: 'A product with this name already exists',
-          },
-        });
+      return response.status(409).json({
+        error: {
+          code: 'DUPLICATE_PRODUCT',
+          message: 'A product with this name already exists',
+        },
+      });
     handle(error, response, next);
   }
 });
@@ -151,11 +147,9 @@ productRouter.get('/:id', async (request, response, next) => {
       supplierId: request.auth!.userId,
     }).lean();
     if (!product)
-      return response
-        .status(404)
-        .json({
-          error: { code: 'PRODUCT_NOT_FOUND', message: 'Product not found' },
-        });
+      return response.status(404).json({
+        error: { code: 'PRODUCT_NOT_FOUND', message: 'Product not found' },
+      });
     response.json({ product });
   } catch (error) {
     next(error);
@@ -174,11 +168,9 @@ productRouter.put('/:id', async (request, response, next) => {
       { new: true, runValidators: true },
     );
     if (!product)
-      return response
-        .status(404)
-        .json({
-          error: { code: 'PRODUCT_NOT_FOUND', message: 'Product not found' },
-        });
+      return response.status(404).json({
+        error: { code: 'PRODUCT_NOT_FOUND', message: 'Product not found' },
+      });
     response.json({ product });
   } catch (error) {
     handle(error, response, next);
@@ -197,15 +189,13 @@ productRouter.patch('/:id/inventory', async (request, response, next) => {
       { new: true, runValidators: true },
     );
     if (!product)
-      return response
-        .status(422)
-        .json({
-          error: {
-            code: 'INVALID_STOCK',
-            message: 'Stock cannot become negative',
-            fields: { stock: 'Stock cannot become negative' },
-          },
-        });
+      return response.status(422).json({
+        error: {
+          code: 'INVALID_STOCK',
+          message: 'Stock cannot become negative',
+          fields: { stock: 'Stock cannot become negative' },
+        },
+      });
     response.json({ product });
   } catch (error) {
     handle(error, response, next);
@@ -220,11 +210,9 @@ productRouter.patch('/:id/availability', async (request, response, next) => {
       { new: true },
     );
     if (!product)
-      return response
-        .status(404)
-        .json({
-          error: { code: 'PRODUCT_NOT_FOUND', message: 'Product not found' },
-        });
+      return response.status(404).json({
+        error: { code: 'PRODUCT_NOT_FOUND', message: 'Product not found' },
+      });
     response.json({ product });
   } catch (error) {
     handle(error, response, next);
@@ -241,21 +229,17 @@ productRouter.post(
         supplierId: request.auth!.userId,
       });
       if (!product)
-        return response
-          .status(404)
-          .json({
-            error: { code: 'PRODUCT_NOT_FOUND', message: 'Product not found' },
-          });
+        return response.status(404).json({
+          error: { code: 'PRODUCT_NOT_FOUND', message: 'Product not found' },
+        });
       const files = (request.files as Express.Multer.File[]) ?? [];
       if (!files.length)
-        return response
-          .status(422)
-          .json({
-            error: {
-              code: 'IMAGE_REQUIRED',
-              message: 'Choose at least one image',
-            },
-          });
+        return response.status(422).json({
+          error: {
+            code: 'IMAGE_REQUIRED',
+            message: 'Choose at least one image',
+          },
+        });
       const metadata = imageMetadataSchema.parse(request.body);
       for (const file of files) {
         const detected = await fileTypeFromBuffer(file.buffer);
@@ -303,36 +287,30 @@ productRouter.put('/:id/images/order', async (request, response, next) => {
   try {
     const order = (request.body as { publicIds?: unknown }).publicIds;
     if (!Array.isArray(order) || !order.every((id) => typeof id === 'string'))
-      return response
-        .status(422)
-        .json({
-          error: {
-            code: 'VALIDATION_ERROR',
-            message: 'Provide image public IDs in order',
-          },
-        });
+      return response.status(422).json({
+        error: {
+          code: 'VALIDATION_ERROR',
+          message: 'Provide image public IDs in order',
+        },
+      });
     const product = await Product.findOne({
       _id: request.params.id,
       supplierId: request.auth!.userId,
     });
     if (!product)
-      return response
-        .status(404)
-        .json({
-          error: { code: 'PRODUCT_NOT_FOUND', message: 'Product not found' },
-        });
+      return response.status(404).json({
+        error: { code: 'PRODUCT_NOT_FOUND', message: 'Product not found' },
+      });
     const existing = new Map(
       product.images.map((image) => [image.publicId, image]),
     );
     if (order.length !== existing.size || order.some((id) => !existing.has(id)))
-      return response
-        .status(422)
-        .json({
-          error: {
-            code: 'VALIDATION_ERROR',
-            message: 'Image order must include every image once',
-          },
-        });
+      return response.status(422).json({
+        error: {
+          code: 'VALIDATION_ERROR',
+          message: 'Image order must include every image once',
+        },
+      });
     product.images = order.map((id, index) => ({
       ...existing.get(id)!,
       order: index,
@@ -344,44 +322,43 @@ productRouter.put('/:id/images/order', async (request, response, next) => {
     next(error);
   }
 });
-productRouter.delete(
-  '/:id/images/:publicId',
-  async (request, response, next) => {
-    try {
-      const product = await Product.findOne({
-        _id: request.params.id,
-        supplierId: request.auth!.userId,
+productRouter.delete('/:id/images', async (request, response, next) => {
+  try {
+    const product = await Product.findOne({
+      _id: request.params.id,
+      supplierId: request.auth!.userId,
+    });
+    if (!product)
+      return response.status(404).json({
+        error: { code: 'PRODUCT_NOT_FOUND', message: 'Product not found' },
       });
-      if (!product)
-        return response
-          .status(404)
-          .json({
-            error: { code: 'PRODUCT_NOT_FOUND', message: 'Product not found' },
-          });
-      const image = product.images.find(
-        (item) => item.publicId === request.params.publicId,
-      );
-      if (!image)
-        return response
-          .status(404)
-          .json({
-            error: { code: 'IMAGE_NOT_FOUND', message: 'Image not found' },
-          });
-      await getImageStorage().remove(image.publicId);
-      product.images = product.images
-        .filter((item) => item.publicId !== image.publicId)
-        .map((item, index) => ({
-          ...item,
-          order: index,
-          primary: index === 0,
-        }));
-      await product.save();
-      response.json({ product });
-    } catch (error) {
-      next(error);
-    }
-  },
-);
+    const publicId = (request.body as { publicId?: unknown }).publicId;
+    if (typeof publicId !== 'string' || !publicId)
+      return response.status(422).json({
+        error: {
+          code: 'VALIDATION_ERROR',
+          message: 'A valid image public ID is required',
+        },
+      });
+    const image = product.images.find((item) => item.publicId === publicId);
+    if (!image)
+      return response.status(404).json({
+        error: { code: 'IMAGE_NOT_FOUND', message: 'Image not found' },
+      });
+    await getImageStorage().remove(image.publicId);
+    product.images = product.images
+      .filter((item) => item.publicId !== image.publicId)
+      .map((item, index) => ({
+        ...item,
+        order: index,
+        primary: index === 0,
+      }));
+    await product.save();
+    response.json({ product });
+  } catch (error) {
+    next(error);
+  }
+});
 productRouter.delete('/:id', async (request, response, next) => {
   try {
     const product = await Product.findOne({
@@ -389,11 +366,9 @@ productRouter.delete('/:id', async (request, response, next) => {
       supplierId: request.auth!.userId,
     });
     if (!product)
-      return response
-        .status(404)
-        .json({
-          error: { code: 'PRODUCT_NOT_FOUND', message: 'Product not found' },
-        });
+      return response.status(404).json({
+        error: { code: 'PRODUCT_NOT_FOUND', message: 'Product not found' },
+      });
     await Promise.all(
       product.images.map((image) => getImageStorage().remove(image.publicId)),
     );

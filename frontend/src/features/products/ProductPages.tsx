@@ -1,6 +1,12 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type FormEvent,
+} from 'react';
 import type * as React from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ApiError } from '../auth/api';
 import { buttonClass, ErrorMessage, inputClass } from '../auth/AuthLayout';
 import { productApi, uploadImages } from './product.api';
@@ -31,9 +37,17 @@ export function SupplierDashboard() {
     availableProducts: number;
     lowStock: number;
   } | null>(null);
-  useEffect(() => {
-    productApi.dashboard().then((r) => setData(r.summary));
+  const [error, setError] = useState('');
+  const load = useCallback(() => {
+    setError('');
+    productApi
+      .dashboard()
+      .then((r) => setData(r.summary))
+      .catch((e) => setError(msg(e)));
   }, []);
+  useEffect(() => {
+    load();
+  }, [load]);
   return (
     <Shell
       title="Supplier catalog dashboard"
@@ -46,7 +60,9 @@ export function SupplierDashboard() {
         </Link>
       }
     >
-      {!data ? (
+      {error ? (
+        <ErrorState message={error} onRetry={load} />
+      ) : !data ? (
         <p>Loading catalog metrics…</p>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -91,12 +107,51 @@ function Shell({
     </main>
   );
 }
+function ErrorState({
+  message,
+  onRetry,
+}: {
+  message: string;
+  onRetry: () => void;
+}) {
+  return (
+    <section
+      className="rounded-xl border border-red-200 bg-red-50 p-5"
+      role="alert"
+    >
+      <p>{message}</p>
+      <button
+        className="mt-3 font-semibold underline"
+        onClick={onRetry}
+        type="button"
+      >
+        Try again
+      </button>
+    </section>
+  );
+}
 export function ProductManagementPage() {
   const [items, setItems] = useState<Product[] | null>(null);
-  const load = () => productApi.list().then((r) => setItems(r.items));
+  const [page, setPage] = useState(1);
+  const [pages, setPages] = useState(1);
+  const [sortBy, setSortBy] = useState('updatedAt');
+  const [error, setError] = useState('');
+  const location = useLocation();
+  const saved = (location.state as { saved?: string } | null)?.saved;
+  const load = useCallback(() => {
+    setItems(null);
+    setError('');
+    productApi
+      .list({ page, sortBy })
+      .then((r) => {
+        setItems(r.items);
+        setPages(Math.max(1, r.pagination.pages));
+      })
+      .catch((e) => setError(msg(e)));
+  }, [page, sortBy]);
   useEffect(() => {
     load();
-  }, []);
+  }, [load]);
   async function remove(id: string) {
     await productApi.remove(id);
     await load();
@@ -113,7 +168,39 @@ export function ProductManagementPage() {
         </Link>
       }
     >
-      {items === null ? (
+      {saved && (
+        <section
+          className="mb-5 rounded-xl border border-green-200 bg-green-50 p-5"
+          role="status"
+        >
+          <h2 className="font-display text-2xl">
+            Product successfully published
+          </h2>
+          <p>{saved} is saved in your catalog.</p>
+          <Link className="font-semibold underline" to="/supplier/products/new">
+            Add another product
+          </Link>
+        </section>
+      )}
+      <label className="mb-5 block max-w-xs font-semibold">
+        Sort products
+        <select
+          className={inputClass}
+          value={sortBy}
+          onChange={(e) => {
+            setPage(1);
+            setSortBy(e.target.value);
+          }}
+        >
+          <option value="updatedAt">Recently updated</option>
+          <option value="name">Name</option>
+          <option value="price">Price</option>
+          <option value="stock">Stock</option>
+        </select>
+      </label>
+      {error ? (
+        <ErrorState message={error} onRetry={load} />
+      ) : items === null ? (
         <p>Loading products…</p>
       ) : items.length === 0 ? (
         <section className="rounded-xl border border-dashed p-10 text-center">
@@ -143,69 +230,106 @@ export function ProductManagementPage() {
           ))}
         </div>
       )}
+      {items && pages > 1 && (
+        <nav
+          aria-label="Catalog pages"
+          className="mt-6 flex items-center justify-center gap-4"
+        >
+          <button disabled={page === 1} onClick={() => setPage((p) => p - 1)}>
+            Previous
+          </button>
+          <span>
+            Page {page} of {pages}
+          </span>
+          <button
+            disabled={page === pages}
+            onClick={() => setPage((p) => p + 1)}
+          >
+            Next
+          </button>
+        </nav>
+      )}
     </Shell>
   );
 }
 export function InventoryPage() {
-  const [items, setItems] = useState<Product[]>([]);
+  const [items, setItems] = useState<Product[] | null>(null);
   const [error, setError] = useState('');
-  useEffect(() => {
-    productApi.list().then((r) => setItems(r.items));
+  const load = useCallback(() => {
+    setError('');
+    productApi
+      .list()
+      .then((r) => setItems(r.items))
+      .catch((e) => setError(msg(e)));
   }, []);
+  useEffect(() => {
+    load();
+  }, [load]);
   async function adjust(p: Product, n: number) {
     try {
       const r = await productApi.inventory(p._id, n);
-      setItems((all) => all.map((x) => (x._id === p._id ? r.product : x)));
+      setItems(
+        (all) => all?.map((x) => (x._id === p._id ? r.product : x)) ?? null,
+      );
     } catch (e) {
       setError(msg(e));
     }
   }
   async function toggle(p: Product) {
     const r = await productApi.availability(p._id, !p.available);
-    setItems((all) => all.map((x) => (x._id === p._id ? r.product : x)));
+    setItems(
+      (all) => all?.map((x) => (x._id === p._id ? r.product : x)) ?? null,
+    );
   }
   return (
     <Shell title="Inventory management">
-      <ErrorMessage message={error} />
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[600px]">
-          <thead>
-            <tr>
-              <th>Product</th>
-              <th>Stock</th>
-              <th>Availability</th>
-              <th>Adjust</th>
-            </tr>
-          </thead>
-          <tbody>
-            {items.map((p) => (
-              <tr className="border-t" key={p._id}>
-                <td className="p-3">{p.name}</td>
-                <td>{p.stock}</td>
-                <td>
-                  <button onClick={() => toggle(p)}>
-                    {p.available ? 'Available' : 'Hidden'}
-                  </button>
-                </td>
-                <td>
-                  <button
-                    aria-label={`Decrease ${p.name} stock`}
-                    onClick={() => adjust(p, -1)}
-                  >
-                    −
-                  </button>{' '}
-                  <button
-                    aria-label={`Increase ${p.name} stock`}
-                    onClick={() => adjust(p, 1)}
-                  >
-                    +
-                  </button>
-                </td>
+      {error ? (
+        <ErrorState message={error} onRetry={load} />
+      ) : items === null ? (
+        <p>Loading inventory…</p>
+      ) : items.length === 0 ? (
+        <p>No products to inventory yet.</p>
+      ) : (
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[600px]">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Stock</th>
+                <th>Availability</th>
+                <th>Adjust</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {items.map((p) => (
+                <tr className="border-t" key={p._id}>
+                  <td className="p-3">{p.name}</td>
+                  <td>{p.stock}</td>
+                  <td>
+                    <button onClick={() => toggle(p)}>
+                      {p.available ? 'Available' : 'Hidden'}
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      aria-label={`Decrease ${p.name} stock`}
+                      onClick={() => adjust(p, -1)}
+                    >
+                      −
+                    </button>{' '}
+                    <button
+                      aria-label={`Increase ${p.name} stock`}
+                      onClick={() => adjust(p, 1)}
+                    >
+                      +
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </Shell>
   );
 }
@@ -275,6 +399,26 @@ export function ProductFormPage() {
         ).product,
       );
   }
+  async function moveExisting(publicId: string, delta: number) {
+    if (!id || !existing) return;
+    const ids = existing.images.map((image) => image.publicId);
+    const from = ids.indexOf(publicId);
+    const to = Math.max(0, Math.min(ids.length - 1, from + delta));
+    if (from === to) return;
+    const [moved] = ids.splice(from, 1);
+    ids.splice(to, 0, moved!);
+    setExisting((await productApi.reorder(id, ids)).product);
+  }
+  function movePreview(index: number, delta: number) {
+    setFiles((current) => {
+      const next = [...current];
+      const to = Math.max(0, Math.min(next.length - 1, index + delta));
+      if (to === index) return current;
+      const [moved] = next.splice(index, 1);
+      next.splice(to, 0, moved!);
+      return next;
+    });
+  }
   return (
     <Shell title={id ? 'Edit product' : 'Add new product'}>
       <form
@@ -336,6 +480,35 @@ export function ProductFormPage() {
             </label>
           ))}
         </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="font-semibold">
+            Unit
+            <select
+              className={inputClass}
+              value={form.unit}
+              onChange={(e) => change('unit', e.target.value)}
+            >
+              <option value="meter">Meter</option>
+              <option value="yard">Yard</option>
+              <option value="piece">Piece</option>
+              <option value="kilogram">Kilogram</option>
+            </select>
+          </label>
+          <label className="font-semibold">
+            Composition
+            <input
+              className={inputClass}
+              value={form.specifications.composition ?? ''}
+              onChange={(e) =>
+                change('specifications', {
+                  ...form.specifications,
+                  composition: e.target.value,
+                })
+              }
+              required
+            />
+          </label>
+        </div>
         <label className="block font-semibold">
           Images
           <input
@@ -366,6 +539,20 @@ export function ProductFormPage() {
               </button>{' '}
               <button
                 type="button"
+                disabled={i === 0}
+                onClick={() => movePreview(i, -1)}
+              >
+                Move up
+              </button>{' '}
+              <button
+                type="button"
+                disabled={i === previews.length - 1}
+                onClick={() => movePreview(i, 1)}
+              >
+                Move down
+              </button>{' '}
+              <button
+                type="button"
                 onClick={() => setFiles((all) => all.filter((_, j) => j !== i))}
               >
                 Remove
@@ -382,6 +569,18 @@ export function ProductFormPage() {
             />
             <button type="button" onClick={() => primary(image.publicId)}>
               Make primary
+            </button>
+            <button
+              type="button"
+              onClick={() => moveExisting(image.publicId, -1)}
+            >
+              Move up
+            </button>
+            <button
+              type="button"
+              onClick={() => moveExisting(image.publicId, 1)}
+            >
+              Move down
             </button>
             <button type="button" onClick={() => removeImage(image.publicId)}>
               Remove

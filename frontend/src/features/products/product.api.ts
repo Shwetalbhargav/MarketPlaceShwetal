@@ -2,10 +2,17 @@ import { apiRequest, getAccessToken } from '../auth/api';
 import type { Product, ProductInput } from './product.types';
 const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:4000/api';
 export const productApi = {
-  list: () =>
-    apiRequest<{ items: Product[]; pagination: { total: number } }>(
-      '/products',
-    ),
+  list: (options: { page?: number; sortBy?: string; order?: string } = {}) => {
+    const query = new URLSearchParams();
+    if (options.page) query.set('page', String(options.page));
+    if (options.sortBy) query.set('sortBy', options.sortBy);
+    if (options.order) query.set('order', options.order);
+    const suffix = query.size ? `?${query}` : '';
+    return apiRequest<{
+      items: Product[];
+      pagination: { page: number; total: number; pages: number };
+    }>(`/products${suffix}`);
+  },
   dashboard: () =>
     apiRequest<{
       summary: {
@@ -39,10 +46,10 @@ export const productApi = {
       body: JSON.stringify({ available }),
     }),
   removeImage: (id: string, publicId: string) =>
-    apiRequest<{ product: Product }>(
-      `/products/${id}/images/${encodeURIComponent(publicId)}`,
-      { method: 'DELETE' },
-    ),
+    apiRequest<{ product: Product }>(`/products/${id}/images`, {
+      method: 'DELETE',
+      body: JSON.stringify({ publicId }),
+    }),
   reorder: (id: string, publicIds: string[]) =>
     apiRequest<{ product: Product }>(`/products/${id}/images/order`, {
       method: 'PUT',

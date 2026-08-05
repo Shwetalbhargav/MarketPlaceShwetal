@@ -117,6 +117,39 @@ describe('supplier products', () => {
       (await Product.findById(created.body.product._id))?.images,
     ).toHaveLength(0);
   });
+  it('removes Cloudinary IDs containing path separators without route ambiguity', async () => {
+    const owner = await supplier('remove-media@products.test');
+    const removed: string[] = [];
+    setImageStorageForTests({
+      upload: vi.fn(),
+      remove: async (id) => {
+        removed.push(id);
+      },
+    });
+    const product = await Product.create({
+      ...valid,
+      supplierId: owner.user._id,
+      slug: 'remove-media',
+      images: [
+        {
+          secureUrl: 'https://example.test/image.png',
+          publicId: 'fabricflow/products/supplier/image',
+          altText: 'Silk sample',
+          width: 1,
+          height: 1,
+          primary: true,
+          order: 0,
+        },
+      ],
+    });
+    await request(app)
+      .delete(`/api/products/${product.id}/images`)
+      .set('Authorization', owner.auth)
+      .send({ publicId: 'fabricflow/products/supplier/image' })
+      .expect(200);
+    expect(removed).toEqual(['fabricflow/products/supplier/image']);
+    expect((await Product.findById(product.id))?.images).toHaveLength(0);
+  });
   it('keeps dry runs non-mutating and repeated seeds idempotent with spaced and double-dot paths', async () => {
     const owner = await supplier('seed@products.test');
     const root = await mkdtemp(join(tmpdir(), 'fabricflow-seed-'));

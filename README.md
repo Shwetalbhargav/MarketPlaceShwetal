@@ -63,6 +63,8 @@ Completed Suppliers manage owned products under `/supplier/products`, inventory 
 
 To inventory the supplied source images without mutation, run `npm run seed:fabrics -- --dry-run` from `backend`. For a real import, configure Cloudinary, MongoDB, and `SEED_SUPPLIER_EMAIL` for an onboarded Supplier, then run `npm run seed:fabrics`. Imports recursively handle spaces and unusual filenames, use deterministic public IDs, and upsert Cotton and Silk groups without duplicates.
 
+For a live media smoke test, configure the three `CLOUDINARY_*` values in the backend environment, start MongoDB plus both applications, and sign in as an onboarded Supplier. Create a product with two images, edit its fields and image order, remove one image, then delete the product. Confirm the product changes in MongoDB and confirm both removed image public IDs no longer exist in Cloudinary. This live check is intentionally separate from automated tests, which use the mockable storage adapter and never require credentials.
+
 Root convenience commands run the corresponding script in both applications: `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build`.
 
 ## Structure
