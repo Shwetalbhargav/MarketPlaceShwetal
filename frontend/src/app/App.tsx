@@ -23,49 +23,11 @@ import {
   ProductManagementPage,
   SupplierDashboard,
 } from '../features/products/ProductPages';
-
-function HomePage() {
-  return (
-    <main
-      id="main-content"
-      className="mx-auto flex w-full max-w-content flex-1 items-center px-4 py-16 sm:px-6 lg:px-10"
-    >
-      <section className="max-w-2xl">
-        <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-terracotta">
-          Textiles, thoughtfully sourced
-        </p>
-        <h1 className="font-display text-4xl font-bold leading-tight text-forest sm:text-5xl">
-          The FabricFlow marketplace foundation is ready.
-        </h1>
-        <p className="mt-6 text-lg text-ink/75">
-          Secure Buyer and Supplier access is now available.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link
-            className="rounded-lg bg-forest px-5 py-3 font-semibold text-white"
-            to="/sign-in"
-          >
-            Sign in
-          </Link>
-          <Link
-            className="rounded-lg border border-forest px-5 py-3 font-semibold text-forest"
-            to="/create-account"
-          >
-            Create account
-          </Link>
-        </div>
-      </section>
-    </main>
-  );
-}
-const Workspace = ({ name }: { name: string }) => (
-  <main
-    id="main-content"
-    className="mx-auto w-full max-w-content flex-1 px-4 py-16"
-  >
-    <h1 className="font-display text-4xl text-forest">{name} workspace</h1>
-  </main>
-);
+import {
+  MarketplaceLandingPage,
+  MarketplacePage,
+  ProductDetailPage,
+} from '../features/marketplace/MarketplacePages';
 
 export function App() {
   return (
@@ -88,13 +50,16 @@ export function App() {
             >
               FabricFlow
             </Link>
-            <span className="text-sm font-semibold text-forest/70">
-              Marketplace
-            </span>
+            <div className="flex items-center gap-4 text-sm font-semibold text-forest/70">
+              <Link to="/marketplace">Marketplace</Link>
+              <Link to="/sign-in">Sign in</Link>
+            </div>
           </nav>
         </header>
         <Routes>
-          <Route path="/" element={<HomePage />} />
+          <Route path="/" element={<MarketplaceLandingPage />} />
+          <Route path="/marketplace" element={<MarketplacePage />} />
+          <Route path="/fabrics/:slug" element={<ProductDetailPage />} />
           <Route path="/sign-in" element={<SignInPage />} />
           <Route path="/create-account" element={<CreateAccountPage />} />
           <Route path="/account-recovery" element={<RecoveryPage />} />
@@ -127,7 +92,7 @@ export function App() {
             path="/buyer"
             element={
               <BuyerRoute>
-                <Workspace name="Buyer" />
+                <MarketplacePage />
               </BuyerRoute>
             }
           />

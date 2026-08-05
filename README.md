@@ -65,6 +65,12 @@ To inventory the supplied source images without mutation, run `npm run seed:fabr
 
 For a live media smoke test, configure the three `CLOUDINARY_*` values in the backend environment, start MongoDB plus both applications, and sign in as an onboarded Supplier. Create a product with two images, edit its fields and image order, remove one image, then delete the product. Confirm the product changes in MongoDB and confirm both removed image public IDs no longer exist in Cloudinary. This live check is intentionally separate from automated tests, which use the mockable storage adapter and never require credentials.
 
+## Public marketplace
+
+Public discovery is available at `/marketplace`, with collision-safe product URLs under `/fabrics/:slug-productId`. The REST surface under `/api/marketplace` provides featured products, facets, paginated product search, slug details, and related products. Filters are stored in the browser URL and include escaped text search, category, fabric type, color, Supplier ID, price range, deterministic sorting, and a maximum page size of 48.
+
+Only products marked available with positive stock are public. Their Supplier must also be onboarded, active, and assigned the Supplier role. Disabled, incomplete, unavailable, and out-of-stock records are intentionally hidden from listings, details, facets, and related results. Product indexes lead with `available` and `stock`, followed by the commonly combined category, fabric, price, or update-sort fields; a single aggregation joins the owning User status and avoids per-product lookups.
+
 Root convenience commands run the corresponding script in both applications: `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build`.
 
 ## Structure
