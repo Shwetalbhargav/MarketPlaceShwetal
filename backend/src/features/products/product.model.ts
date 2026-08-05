@@ -70,4 +70,7 @@ const schema = new Schema<ProductDocument>(
 schema.index({ supplierId: 1, slug: 1 }, { unique: true });
 schema.index({ supplierId: 1, updatedAt: -1 });
 schema.index({ name: 'text', description: 'text', fabricType: 'text' });
+// Public discovery narrows visibility first, then applies common catalog filters/sorts.
+schema.index({ available: 1, stock: 1, category: 1, fabricType: 1, price: 1 });
+schema.index({ available: 1, stock: 1, updatedAt: -1 });
 export const Product = model<ProductDocument>('Product', schema);
