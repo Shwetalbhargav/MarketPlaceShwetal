@@ -170,7 +170,7 @@ describe('buyer cart and checkout', () => {
       .send({ shippingAddress })
       .expect(201);
     expect(first.body.order).toMatchObject({
-      status: 'placed',
+      status: 'pending',
       currency: 'INR',
       subtotal: 61.75,
       total: 61.75,
