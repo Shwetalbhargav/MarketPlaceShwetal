@@ -35,8 +35,10 @@ export function SignInPage() {
     setBusy(true);
     setError('');
     try {
-      await login(email, password);
-      navigate(from, { replace: true });
+      const user = await login(email, password);
+      navigate(user.onboardingComplete ? from : '/onboarding', {
+        replace: true,
+      });
     } catch (caught) {
       setPassword('');
       const apiError = caught as ApiError;

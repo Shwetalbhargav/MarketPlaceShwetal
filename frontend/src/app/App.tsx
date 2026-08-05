@@ -12,6 +12,8 @@ import {
   VerifyEmailPage,
 } from '../features/auth/AuthPages';
 import { BuyerRoute, SupplierRoute } from '../features/auth/guards';
+import { OnboardingPage, ProfilePage } from '../features/profiles/ProfilePages';
+import { ProtectedRoute } from '../features/auth/guards';
 
 function HomePage() {
   return (
@@ -96,6 +98,22 @@ export function App() {
           <Route path="/account-status" element={<AccountStatusPage />} />
           <Route path="/access-restricted" element={<AccessRestrictedPage />} />
           <Route path="/session-expired" element={<SessionExpiredPage />} />
+          <Route
+            path="/onboarding"
+            element={
+              <ProtectedRoute>
+                <OnboardingPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/profile"
+            element={
+              <ProtectedRoute requireOnboarding>
+                <ProfilePage />
+              </ProtectedRoute>
+            }
+          />
           <Route
             path="/buyer"
             element={

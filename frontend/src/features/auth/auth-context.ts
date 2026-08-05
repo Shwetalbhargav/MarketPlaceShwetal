@@ -6,6 +6,7 @@ export interface AuthValue {
   loading: boolean;
   login(email: string, password: string): Promise<AuthUser>;
   logout(): Promise<void>;
+  markOnboardingComplete(): void;
 }
 
 export const AuthContext = createContext<AuthValue | null>(null);
