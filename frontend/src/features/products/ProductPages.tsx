@@ -11,6 +11,7 @@ import { ApiError } from '../auth/api';
 import { buttonClass, ErrorMessage, inputClass } from '../auth/AuthLayout';
 import { productApi, uploadImages } from './product.api';
 import type { Product, ProductInput } from './product.types';
+import { commerceApi } from '../commerce/commerce.api';
 const blank: ProductInput = {
   name: '',
   category: '',
@@ -36,12 +37,15 @@ export function SupplierDashboard() {
     totalStock: number;
     availableProducts: number;
     lowStock: number;
+    incomingOrders: number;
+    activeOrders: number;
+    completedOrders: number;
   } | null>(null);
   const [error, setError] = useState('');
   const load = useCallback(() => {
     setError('');
-    productApi
-      .dashboard()
+    commerceApi
+      .supplierDashboard()
       .then((r) => setData(r.summary))
       .catch((e) => setError(msg(e)));
   }, []);
@@ -81,6 +85,7 @@ export function SupplierDashboard() {
       <div className="mt-8 flex gap-5">
         <Link to="/supplier/products">Products</Link>
         <Link to="/supplier/inventory">Inventory</Link>
+        <Link to="/supplier/orders">Incoming orders</Link>
       </div>
     </Shell>
   );

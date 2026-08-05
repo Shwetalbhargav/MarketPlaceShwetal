@@ -20,8 +20,7 @@ import { Order, type OrderDocument } from './order.model.js';
 
 export const cartRouter = Router();
 export const checkoutRouter = Router();
-export const orderRouter = Router();
-for (const router of [cartRouter, checkoutRouter, orderRouter])
+for (const router of [cartRouter, checkoutRouter])
   router.use(authenticate, authorize('buyer'));
 
 const handle = (
@@ -131,7 +130,6 @@ cartRouter.delete('/', async (request, response, next) => {
     next(error);
   }
 });
-
 checkoutRouter.get('/preview', async (request, response, next) => {
   try {
     const cart = await refreshedCart(request.auth!.userId);
@@ -187,6 +185,22 @@ checkoutRouter.post('/orders', async (request, response, next) => {
               lines: cart.lines,
               ...totals(cart.lines),
               shippingAddress,
+              fulfillments: [
+                ...new Map(
+                  cart.lines.map((line) => [line.supplierId.toString(), line.supplierId]),
+                ).values(),
+              ].map((supplierId) => ({
+                supplierId,
+                status: 'pending',
+                version: 0,
+                statusUpdatedAt: new Date(),
+                events: [{
+                  status: 'pending',
+                  actorId: new mongoose.Types.ObjectId(request.auth!.userId),
+                  actorRole: 'buyer',
+                  occurredAt: new Date(),
+                }],
+              })),
             },
           ],
           { session },
@@ -234,21 +248,5 @@ checkoutRouter.post('/orders', async (request, response, next) => {
       if (existing) return response.json({ order: existing, duplicate: true });
     }
     handle(error, response, next);
-  }
-});
-
-orderRouter.get('/:orderNumber', async (request, response, next) => {
-  try {
-    const order = await Order.findOne({
-      buyerId: request.auth!.userId,
-      orderNumber: request.params.orderNumber,
-    }).lean();
-    if (!order)
-      return response.status(404).json({
-        error: { code: 'ORDER_NOT_FOUND', message: 'Order not found' },
-      });
-    response.json({ order });
-  } catch (error) {
-    next(error);
   }
 });

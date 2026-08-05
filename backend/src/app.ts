@@ -11,9 +11,9 @@ import { marketplaceRouter } from './features/marketplace/marketplace.routes.js'
 import {
   cartRouter,
   checkoutRouter,
-  orderRouter,
 } from './features/commerce/commerce.routes.js';
 import { logger } from './lib/logger.js';
+import { buyerOrderRouter, supplierOrderRouter } from './features/commerce/order-management.routes.js';
 import { errorHandler, notFoundHandler } from './middleware/errors.js';
 
 export function createApp() {
@@ -29,7 +29,8 @@ export function createApp() {
   app.use('/api/marketplace', marketplaceRouter);
   app.use('/api/cart', cartRouter);
   app.use('/api/checkout', checkoutRouter);
-  app.use('/api/orders', orderRouter);
+  app.use('/api/orders', buyerOrderRouter);
+  app.use('/api/supplier/orders', supplierOrderRouter);
   app.use('/api/health', healthRouter);
   app.use(notFoundHandler);
   app.use(errorHandler);

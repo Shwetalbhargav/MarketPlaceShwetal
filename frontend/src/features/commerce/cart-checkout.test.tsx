@@ -27,7 +27,7 @@ const order = {
   ...cart,
   _id: 'o1',
   orderNumber: 'FF-20260805-ABC12345',
-  status: 'placed',
+  status: 'pending',
   shippingAddress: {
     recipient: 'Buyer Contact',
     line1: '10 Textile Road',
