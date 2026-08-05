@@ -15,6 +15,7 @@ import {
 import { logger } from './lib/logger.js';
 import { buyerOrderRouter, supplierOrderRouter } from './features/commerce/order-management.routes.js';
 import { errorHandler, notFoundHandler } from './middleware/errors.js';
+import { createAiRouter } from './features/ai/ai.routes.js';
 
 export function createApp() {
   const app = express();
@@ -31,6 +32,7 @@ export function createApp() {
   app.use('/api/checkout', checkoutRouter);
   app.use('/api/orders', buyerOrderRouter);
   app.use('/api/supplier/orders', supplierOrderRouter);
+  app.use('/api/ai', createAiRouter());
   app.use('/api/health', healthRouter);
   app.use(notFoundHandler);
   app.use(errorHandler);

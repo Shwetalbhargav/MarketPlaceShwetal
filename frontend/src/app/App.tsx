@@ -42,6 +42,7 @@ import {
   SupplierOrderDetailPage,
   SupplierOrdersPage,
 } from '../features/commerce/OrderManagementPages';
+import { AssistantPanel } from '../features/assistant/AssistantPanel';
 
 function CartLink() {
   const { user } = useAuth();
@@ -212,6 +213,7 @@ export function App() {
           <Route path="/supplier/orders/:orderNumber" element={<SupplierRoute><SupplierOrderDetailPage /></SupplierRoute>} />
           <Route path="*" element={<SessionExpiredPage />} />
         </Routes>
+        <AssistantPanel />
         <footer className="border-t border-forest/10 px-4 py-5 text-center text-sm text-ink/65">
           Built for the fabric trade.
         </footer>

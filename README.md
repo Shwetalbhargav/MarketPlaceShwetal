@@ -120,6 +120,14 @@ The enforced lifecycle is `pending` → `accepted` → `preparing` → `ready_fo
 
 Buyer order history is available under `/api/orders`; Supplier-scoped queues, details, status changes, and combined product/order dashboard metrics are under `/api/supplier/orders`.
 
+## Grounded marketplace assistant
+
+Authenticated Buyers can open the optional assistant from any page. The backend retrieves a small set of current, in-stock products from MongoDB before calling the configured Hugging Face model. The provider can return only ranked IDs from that set; FabricFlow validates those IDs and constructs every factual answer, price, MOQ, stock value, specification, and link from stored catalog records. The provider cannot mutate application state and `HF_TOKEN`, prompts, and unrestricted database records never reach the browser.
+
+Assistant history and comparison selections are retained only in browser `sessionStorage` and can be cleared from the panel. This avoids introducing server-side conversation retention and cross-user isolation risk. Text chat and normal marketplace filters remain available when voice or AI is unavailable. Voice recognition and playback are capability-detected and begin only after the Buyer clicks the corresponding control.
+
+Configure `HF_TOKEN`, `HF_MODEL`, `HF_TIMEOUT_MS`, and `HF_MAX_RETRIES` in `backend/.env`. Tests always mock the provider. An optional local smoke test may be run with a real token by starting both applications, signing in as a Buyer, and submitting a catalog question; never print the token or add `.env` to Git.
+
 ## Quality gates
 
 Run in each application:

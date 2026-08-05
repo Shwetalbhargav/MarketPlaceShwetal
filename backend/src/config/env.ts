@@ -28,6 +28,9 @@ const envSchema = z.object({
   CLOUDINARY_API_KEY: z.string().optional(),
   CLOUDINARY_API_SECRET: z.string().optional(),
   HF_TOKEN: z.string().optional(),
+  HF_MODEL: z.string().default('HuggingFaceH4/zephyr-7b-beta'),
+  HF_TIMEOUT_MS: z.coerce.number().int().min(1000).max(30000).default(8000),
+  HF_MAX_RETRIES: z.coerce.number().int().min(0).max(2).default(1),
   SEED_SUPPLIER_EMAIL: z.string().email().optional(),
 });
 
