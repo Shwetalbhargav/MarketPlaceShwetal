@@ -53,6 +53,10 @@ Buyer and Supplier registration is available at `/create-account`. In developmen
 
 Auth APIs live under `/api/auth`: `register`, `verify-email`, `login`, `refresh`, `logout`, `me`, `recovery`, and `reset-password`. The example role-check endpoints demonstrate consistent authorization contracts without introducing future marketplace models.
 
+## Onboarding and profiles
+
+Verified users who have not completed onboarding are routed to `/onboarding`. Progress is saved to the role-specific BuyerProfile or SupplierProfile collection through `/api/profiles/onboarding`; completion validates the full role schema and transactionally marks the User onboarding flag. Completed users can view and edit only their own role profile at `/profile` through `/api/profiles/me`. Profile APIs never accept a user identifier from the client, preventing cross-account reads or writes.
+
 Root convenience commands run the corresponding script in both applications: `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build`.
 
 ## Structure

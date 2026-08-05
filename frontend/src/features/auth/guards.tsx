@@ -6,9 +6,11 @@ import type { UserRole } from './auth.types';
 export function ProtectedRoute({
   children,
   role,
+  requireOnboarding = false,
 }: {
   children: ReactNode;
   role?: UserRole;
+  requireOnboarding?: boolean;
 }) {
   const { user, loading } = useAuth();
   const location = useLocation();
@@ -31,12 +33,18 @@ export function ProtectedRoute({
   if (!user.verified) return <Navigate to="/verification-pending" replace />;
   if (role && user.role !== role)
     return <Navigate to="/access-restricted" replace />;
+  if (requireOnboarding && !user.onboardingComplete)
+    return <Navigate to="/onboarding" replace />;
   return children;
 }
 
 export const BuyerRoute = ({ children }: { children: ReactNode }) => (
-  <ProtectedRoute role="buyer">{children}</ProtectedRoute>
+  <ProtectedRoute role="buyer" requireOnboarding>
+    {children}
+  </ProtectedRoute>
 );
 export const SupplierRoute = ({ children }: { children: ReactNode }) => (
-  <ProtectedRoute role="supplier">{children}</ProtectedRoute>
+  <ProtectedRoute role="supplier" requireOnboarding>
+    {children}
+  </ProtectedRoute>
 );

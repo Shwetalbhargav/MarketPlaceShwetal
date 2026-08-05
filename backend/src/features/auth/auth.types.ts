@@ -7,6 +7,7 @@ export interface PublicUser {
   role: UserRole;
   verified: boolean;
   accountStatus: AccountStatus;
+  onboardingComplete: boolean;
 }
 
 declare module 'express-serve-static-core' {

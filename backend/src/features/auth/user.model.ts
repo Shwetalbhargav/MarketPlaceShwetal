@@ -13,6 +13,7 @@ export interface UserDocument {
   role: UserRole;
   verified: boolean;
   accountStatus: AccountStatus;
+  onboardingComplete: boolean;
   refreshSessions: RefreshSession[];
   verificationTokenHash: string | undefined;
   verificationExpiresAt: Date | undefined;
@@ -50,6 +51,7 @@ const userSchema = new Schema<UserDocument>(
       enum: ['active', 'disabled'],
       default: 'active',
     },
+    onboardingComplete: { type: Boolean, default: false },
     refreshSessions: {
       type: [refreshSessionSchema],
       default: [],
@@ -71,14 +73,15 @@ userSchema.methods.toPublic = function (): PublicUser {
     role: this.role,
     verified: this.verified,
     accountStatus: this.accountStatus,
+    onboardingComplete: this.onboardingComplete,
   };
 };
 userSchema.set('toJSON', {
   transform: (_doc, value) => {
-      Reflect.deleteProperty(value, 'passwordHash');
-      Reflect.deleteProperty(value, 'refreshSessions');
-      Reflect.deleteProperty(value, 'verificationTokenHash');
-      Reflect.deleteProperty(value, 'resetTokenHash');
+    Reflect.deleteProperty(value, 'passwordHash');
+    Reflect.deleteProperty(value, 'refreshSessions');
+    Reflect.deleteProperty(value, 'verificationTokenHash');
+    Reflect.deleteProperty(value, 'resetTokenHash');
     return value;
   },
 });
