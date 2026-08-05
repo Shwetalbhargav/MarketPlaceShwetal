@@ -57,6 +57,12 @@ Auth APIs live under `/api/auth`: `register`, `verify-email`, `login`, `refresh`
 
 Verified users who have not completed onboarding are routed to `/onboarding`. Progress is saved to the role-specific BuyerProfile or SupplierProfile collection through `/api/profiles/onboarding`; completion validates the full role schema and transactionally marks the User onboarding flag. Completed users can view and edit only their own role profile at `/profile` through `/api/profiles/me`. Profile APIs never accept a user identifier from the client, preventing cross-account reads or writes.
 
+## Supplier catalog and media
+
+Completed Suppliers manage owned products under `/supplier/products`, inventory at `/supplier/inventory`, and product-only metrics on the Supplier dashboard. Product APIs are under `/api/products`; ownership is always derived from the authenticated identity. Image uploads accept up to five JPEG, PNG, or WebP files of 5 MB each, verify MIME signatures, and keep only Cloudinary secure URLs, public IDs, dimensions, alt text, order, and primary state in MongoDB. Cloudinary credentials remain backend-only.
+
+To inventory the supplied source images without mutation, run `npm run seed:fabrics -- --dry-run` from `backend`. For a real import, configure Cloudinary, MongoDB, and `SEED_SUPPLIER_EMAIL` for an onboarded Supplier, then run `npm run seed:fabrics`. Imports recursively handle spaces and unusual filenames, use deterministic public IDs, and upsert Cotton and Silk groups without duplicates.
+
 Root convenience commands run the corresponding script in both applications: `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build`.
 
 ## Structure
