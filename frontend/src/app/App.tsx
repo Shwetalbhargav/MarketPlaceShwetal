@@ -36,6 +36,12 @@ import {
   CheckoutPage,
   OrderConfirmationPage,
 } from '../features/commerce/CommercePages';
+import {
+  BuyerOrderDetailPage,
+  BuyerOrdersPage,
+  SupplierOrderDetailPage,
+  SupplierOrdersPage,
+} from '../features/commerce/OrderManagementPages';
 
 function CartLink() {
   const { user } = useAuth();
@@ -55,6 +61,16 @@ function CartLink() {
   return user?.role === 'buyer' && user.onboardingComplete ? (
     <Link to="/cart">Cart ({count})</Link>
   ) : null;
+}
+
+function OrderLinks() {
+  const { user } = useAuth();
+  if (!user?.onboardingComplete) return null;
+  return user.role === 'buyer' ? (
+    <Link to="/orders">Orders</Link>
+  ) : (
+    <Link to="/supplier/orders">Orders</Link>
+  );
 }
 
 export function App() {
@@ -80,6 +96,7 @@ export function App() {
             </Link>
             <div className="flex items-center gap-4 text-sm font-semibold text-forest/70">
               <Link to="/marketplace">Marketplace</Link>
+              <OrderLinks />
               <CartLink />
               <Link to="/sign-in">Sign in</Link>
             </div>
@@ -113,6 +130,8 @@ export function App() {
               </BuyerRoute>
             }
           />
+          <Route path="/orders" element={<BuyerRoute><BuyerOrdersPage /></BuyerRoute>} />
+          <Route path="/orders/:orderNumber" element={<BuyerRoute><BuyerOrderDetailPage /></BuyerRoute>} />
           <Route path="/sign-in" element={<SignInPage />} />
           <Route path="/create-account" element={<CreateAccountPage />} />
           <Route path="/account-recovery" element={<RecoveryPage />} />
@@ -189,6 +208,8 @@ export function App() {
               </SupplierRoute>
             }
           />
+          <Route path="/supplier/orders" element={<SupplierRoute><SupplierOrdersPage /></SupplierRoute>} />
+          <Route path="/supplier/orders/:orderNumber" element={<SupplierRoute><SupplierOrderDetailPage /></SupplierRoute>} />
           <Route path="*" element={<SessionExpiredPage />} />
         </Routes>
         <footer className="border-t border-forest/10 px-4 py-5 text-center text-sm text-ink/65">

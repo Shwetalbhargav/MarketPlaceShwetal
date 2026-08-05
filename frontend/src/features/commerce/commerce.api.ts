@@ -1,5 +1,5 @@
 import { apiRequest } from '../auth/api';
-import type { Cart, Order, ShippingAddress } from './commerce.types';
+import type { Cart, FulfillmentStatus, Order, Pagination, ShippingAddress, SupplierOrder } from './commerce.types';
 
 export const notifyCartChanged = () =>
   window.dispatchEvent(new Event('cart:changed'));
@@ -45,4 +45,10 @@ export const commerceApi = {
     }),
   order: (orderNumber: string) =>
     apiRequest<{ order: Order }>(`/orders/${orderNumber}`),
+  buyerOrders: (query = '') => apiRequest<{ items: Order[]; pagination: Pagination }>(`/orders${query}`),
+  supplierOrders: (query = '') => apiRequest<{ items: SupplierOrder[]; pagination: Pagination }>(`/supplier/orders${query}`),
+  supplierOrder: (orderNumber: string) => apiRequest<{ order: SupplierOrder }>(`/supplier/orders/${orderNumber}`),
+  updateStatus: (orderNumber: string, status: FulfillmentStatus, version: number) =>
+    apiRequest<{ order: SupplierOrder }>(`/supplier/orders/${orderNumber}/status`, { method: 'PATCH', body: JSON.stringify({ status, version }) }),
+  supplierDashboard: () => apiRequest<{ summary: { products: number; totalStock: number; availableProducts: number; lowStock: number; incomingOrders: number; activeOrders: number; completedOrders: number } }>('/supplier/orders/dashboard'),
 };

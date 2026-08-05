@@ -250,4 +250,3 @@ checkoutRouter.post('/orders', async (request, response, next) => {
     handle(error, response, next);
   }
 });
-

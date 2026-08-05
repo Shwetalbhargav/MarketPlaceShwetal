@@ -112,6 +112,14 @@ The two Woven Standard specifications are retained unchanged. `woven_standard_1`
 
 The source fabric imagery under `Images` remains inventory material only and must not be copied into an application bundle until a later product/catalog branch defines its asset strategy.
 
+## Order management
+
+Checkout creates one Buyer-owned order with a separate embedded fulfillment record for each Supplier represented in its immutable line snapshots. Suppliers receive only their own lines plus the minimum shipping information needed to simulate fulfillment; they cannot inspect another Supplier's products or totals.
+
+The enforced lifecycle is `pending` → `accepted` → `preparing` → `ready_for_dispatch` → `completed`. The Buyer creates the initial `pending` event and only the owning Supplier may perform each subsequent transition. Updates require the current fulfillment version, record the Supplier actor and timestamp, reject skipped, reversed, stale, or post-completion changes, and treat `completed` as terminal. These states are marketplace workflow records only: they do not represent payment, courier booking, live delivery tracking, refunds, or escrow.
+
+Buyer order history is available under `/api/orders`; Supplier-scoped queues, details, status changes, and combined product/order dashboard metrics are under `/api/supplier/orders`.
+
 ## Quality gates
 
 Run in each application:
