@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Product Saved - FabricFlow</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config injected from Style Guidance -->
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-container": "#ffa76b",
+                      "surface-container-low": "#f3f4f1",
+                      "on-primary-fixed": "#002114",
+                      "tertiary-fixed-dim": "#f5b7b4",
+                      "surface-dim": "#dadad7",
+                      "surface-container": "#eeeeeb",
+                      "on-error": "#ffffff",
+                      "surface-tint": "#3f6653",
+                      "inverse-on-surface": "#f0f1ee",
+                      "on-tertiary": "#ffffff",
+                      "primary": "#012d1d",
+                      "primary-fixed": "#c1ecd4",
+                      "on-primary-fixed-variant": "#274e3d",
+                      "on-primary-container": "#86af99",
+                      "tertiary-container": "#5a302f",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed": "#ffdbc7",
+                      "on-tertiary-fixed-variant": "#673a39",
+                      "secondary-fixed-dim": "#ffb687",
+                      "error": "#ba1a1a",
+                      "surface-container-highest": "#e2e3e0",
+                      "on-tertiary-container": "#d29895",
+                      "outline": "#717973",
+                      "surface-bright": "#f9faf6",
+                      "on-surface-variant": "#414844",
+                      "on-tertiary-fixed": "#331111",
+                      "outline-variant": "#c1c8c2",
+                      "surface": "#f9faf6",
+                      "tertiary-fixed": "#ffdad8",
+                      "primary-fixed-dim": "#a5d0b9",
+                      "on-primary": "#ffffff",
+                      "on-secondary-fixed-variant": "#733600",
+                      "on-surface": "#1a1c1a",
+                      "on-secondary": "#ffffff",
+                      "inverse-primary": "#a5d0b9",
+                      "surface-container-high": "#e8e8e5",
+                      "surface-variant": "#e2e3e0",
+                      "secondary": "#904c18",
+                      "inverse-surface": "#2f312f",
+                      "on-secondary-fixed": "#311300",
+                      "on-error-container": "#93000a",
+                      "tertiary": "#401b1b",
+                      "on-secondary-container": "#783a04",
+                      "background": "#f9faf6",
+                      "on-background": "#1a1c1a",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-container": "#1b4332"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1280px",
+                      "gutter": "24px",
+                      "unit": "8px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "40px"
+              },
+              "fontFamily": {
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Playfair Display"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "display-lg-mobile": [
+                              "Playfair Display"
+                      ],
+                      "display-lg": [
+                              "Playfair Display"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        /* Custom Pop Animation */
+        @keyframes popIn {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            60% {
+                transform: scale(1.15);
+                opacity: 1;
+            }
+            80% {
+                transform: scale(0.95);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .animate-pop-in {
+            animation: popIn 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            opacity: 0; /* Initial state before animation */
+        }
+        
+        /* Subtle float for the card to give it a layered fabric feel */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background min-h-screen flex items-center justify-center p-margin-mobile md:p-margin-desktop antialiased text-on-surface">
+<!-- 
+        Navigation Shell Suppression Logic Applied:
+        This is a transactional/success screen (a "dead end" relative to global nav).
+        Therefore, TopAppBar, BottomNavBar, and Footer are strictly excluded to prioritize the canvas.
+    -->
+<main class="w-full max-w-md mx-auto animate-float">
+<!-- Celebratory Card -->
+<div class="relative w-full rounded-xl overflow-hidden bg-surface-container-lowest shadow-sm border border-outline-variant/30 flex flex-col items-center text-center">
+<!-- Shader Background Layer -->
+<div class="absolute inset-0 w-full h-full z-0 opacity-20 pointer-events-none mix-blend-multiply">
+
+</div>
+<!-- Top Gradient Overlay to ensure contrast against shader -->
+<div class="absolute inset-0 w-full h-full z-1 bg-gradient-to-b from-surface-container-lowest/80 via-surface-container-lowest/90 to-surface-container-lowest pointer-events-none"></div>
+<!-- Content Area (Elevated above shader) -->
+<div class="relative z-10 w-full p-8 md:p-10 flex flex-col items-center">
+<!-- Animated Checkmark -->
+<div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mb-6 animate-pop-in" style="animation-delay: 0.1s;">
+<span class="material-symbols-outlined text-[48px] text-primary" style="font-variation-settings: 'FILL' 1;">
+                        check_circle
+                    </span>
+</div>
+<!-- Headline -->
+<h1 class="font-headline-md text-headline-md text-on-surface mb-3 animate-pop-in" style="animation-delay: 0.2s;">
+                    Product Successfully Published
+                </h1>
+<!-- Supporting Text (Optional but good for UX) -->
+<p class="font-body-md text-body-md text-on-surface-variant mb-10 max-w-[280px] animate-pop-in" style="animation-delay: 0.3s;">
+                    Your new textile listing is now live and visible to buyers in the marketplace.
+                </p>
+<!-- Actions -->
+<div class="w-full flex flex-col gap-4 animate-pop-in" style="animation-delay: 0.4s;">
+<!-- Primary Action -->
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-3 px-6 rounded-lg hover:bg-primary/90 transition-colors duration-200 flex items-center justify-center gap-2">
+<span>View in Catalog</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<!-- Secondary Action -->
+<button class="w-full bg-transparent border border-outline-variant text-on-surface-variant font-label-md text-label-md py-3 px-6 rounded-lg hover:bg-surface-container-low hover:text-on-surface transition-colors duration-200 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Add Another Product</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

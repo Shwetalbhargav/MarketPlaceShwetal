@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Order Confirmation - FabricFlow</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .symbol-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#414844",
+                    "on-secondary": "#ffffff",
+                    "secondary-container": "#ffa76b",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-low": "#f3f4f1",
+                    "surface-variant": "#e2e3e0",
+                    "secondary": "#904c18",
+                    "on-secondary-container": "#783a04",
+                    "tertiary-fixed-dim": "#f5b7b4",
+                    "surface-container": "#eeeeeb",
+                    "surface-bright": "#f9faf6",
+                    "on-secondary-fixed": "#311300",
+                    "background": "#f9faf6",
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "primary": "#012d1d",
+                    "on-secondary-fixed-variant": "#733600",
+                    "tertiary-container": "#5a302f",
+                    "inverse-primary": "#a5d0b9",
+                    "error-container": "#ffdad6",
+                    "surface-tint": "#3f6653",
+                    "surface-container-high": "#e8e8e5",
+                    "surface-container-highest": "#e2e3e0",
+                    "on-background": "#1a1c1a",
+                    "on-primary-container": "#86af99",
+                    "on-primary": "#ffffff",
+                    "outline": "#717973",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed": "#ffdbc7",
+                    "surface": "#f9faf6",
+                    "secondary-fixed-dim": "#ffb687",
+                    "on-surface": "#1a1c1a",
+                    "on-tertiary-fixed-variant": "#673a39",
+                    "surface-dim": "#dadad7",
+                    "tertiary": "#401b1b",
+                    "primary-fixed-dim": "#a5d0b9",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#c1ecd4",
+                    "on-primary-fixed": "#002114",
+                    "inverse-surface": "#2f312f",
+                    "primary-container": "#1b4332",
+                    "outline-variant": "#c1c8c2",
+                    "inverse-on-surface": "#f0f1ee",
+                    "on-tertiary-fixed": "#331111",
+                    "on-primary-fixed-variant": "#274e3d",
+                    "on-tertiary-container": "#d29895",
+                    "tertiary-fixed": "#ffdad8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "gutter": "24px",
+                    "container-max": "1280px",
+                    "margin-desktop": "40px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "display-lg": [
+                            "Playfair Display"
+                    ],
+                    "body-sm": [
+                            "Inter"
+                    ],
+                    "display-lg-mobile": [
+                            "Playfair Display"
+                    ],
+                    "headline-sm": [
+                            "Inter"
+                    ],
+                    "label-md": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Playfair Display"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "label-sm": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-sm": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "display-lg-mobile": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-sm": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-md": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.02em",
+                                    "fontWeight": "500"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col items-center justify-center pt-12 pb-24 md:py-24">
+<!-- 
+      Note: Navigation Shell (TopAppBar & BottomNavBar) is suppressed here per the
+      "Linear/Transactional" rule for Success/Confirmation screens to focus the user 
+      on the confirmation state.
+    -->
+<main class="w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col items-center">
+<!-- Success Header (Animated via simple CSS) -->
+<div class="flex flex-col items-center text-center max-w-2xl animate-fade-in-up">
+<div class="w-20 h-20 bg-primary-fixed rounded-full flex items-center justify-center mb-6 shadow-sm">
+<span class="material-symbols-outlined symbol-filled text-[40px] text-primary">check_circle</span>
+</div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary mb-4">
+                Order Placed Successfully
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-2">
+                Thank you for your order. We are processing it now.
+            </p>
+<div class="inline-flex items-center gap-2 px-4 py-2 bg-surface-container rounded-full border border-outline-variant mt-2">
+<span class="font-label-md text-label-md text-on-surface-variant">Order Number:</span>
+<span class="font-headline-sm text-headline-sm text-primary">#FF-98231</span>
+</div>
+</div>
+<!-- Bento Grid Details -->
+<div class="w-full max-w-5xl grid grid-cols-1 md:grid-cols-12 gap-gutter mt-16">
+<!-- Logistics & Shipping Card -->
+<div class="md:col-span-5 bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden flex flex-col h-full">
+<!-- Map / Location Visual -->
+<div class="h-48 w-full bg-surface-container relative">
+<img class="w-full h-full object-cover opacity-80 mix-blend-multiply" data-alt="A sophisticated, high-contrast monochrome digital map visualization of Mumbai, India. The map should look like a sleek logistics dashboard with subtle glowing points indicating trade hubs. The aesthetic is modern, tech-forward, and aligns with a premium B2B SaaS platform using a palette of deep greys, off-whites, and a singular muted green accent." data-location="Mumbai, Maharashtra, India" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2kvjXrqjgFF_3Z-lGo_T6YifhIUy_u1yFIho-HMqK6pR0wP4iP2q4jDc_it06IkertHu2Wym-mznBado5X5cfOVsO5fXbxqF6dD2WytglPGnY40ykg7T8q4d2kO1WC644N9VqhSZ6ym1DtiDolsyx87cmU6xfzrsyKQsTPzhYTvduVIVHZ9l_CaPfTJiFgzvMfSjzDIQ_rhhuLFzTWoP-U2xRZYx1jpawcwtcyFpkm_fRmgConmUv"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest to-transparent"></div>
+<div class="absolute bottom-4 left-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary bg-surface-container-lowest rounded-full p-1 shadow-sm">location_on</span>
+<span class="font-headline-sm text-headline-sm text-primary drop-shadow-md">Mumbai, India</span>
+</div>
+</div>
+<div class="p-6 flex-grow flex flex-col justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-6 border-b border-outline-variant pb-4">Logistics Summary</h3>
+<div class="flex items-start gap-4 mb-6">
+<span class="material-symbols-outlined text-on-surface-variant mt-1">local_shipping</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Standard International Freight</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Estimated delivery: 12-14 Business Days</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-on-surface-variant mt-1">account_tree</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Fulfillment Routing</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">2 supplier orders created for optimized sourcing.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Products Summary Card -->
+<div class="md:col-span-7 bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-6 flex flex-col h-full">
+<div class="flex justify-between items-center border-b border-outline-variant pb-4 mb-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Product Summary</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-3 py-1 rounded-full">2 Items</span>
+</div>
+<div class="flex-grow flex flex-col gap-6">
+<!-- Product Row 1 -->
+<div class="flex items-center gap-4 group">
+<div class="w-16 h-16 rounded-lg border border-outline-variant overflow-hidden flex-shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="Close-up macro photography of premium ivory silk georgette fabric. The textile has a subtle, elegant sheen and a fluid, flowing drape. Soft, natural studio lighting highlights the delicate weave and luxurious texture. Shot in a contemporary professional style suitable for a high-end B2B fashion platform, with a warm, minimalist background to emphasize the material's quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlGYH-7jbYKkKcX3hzT_wq35CNurtRnRInpK89hMq19Q_VCp-TR1mVABmmIQiIMKVEPZdR497hxnM9cyh5AjjR4RnnEM1nZbfmRlN7ux2b8iQYH2SNMBtOXxhFrMj-cPMSDOZmcc5t13gnqJnu2j0fdqCvH0wBgm5a7zQF4yjBfKzJNiCQWWddMq9rDDknI4siuqZSyQqZhcYGCFPWY7KWx6Gn99L47aro97mTluF8J4IuVBbNVefX"/>
+<div class="absolute inset-0 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.05)] rounded-lg pointer-events-none"></div>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Premium Silk Georgette</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">SKU: SG-IVY-001</p>
+</div>
+<div class="text-right">
+<p class="font-label-md text-label-md text-on-surface">150m</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Roll</p>
+</div>
+</div>
+<div class="mt-2 inline-flex items-center gap-1.5 px-2 py-0.5 bg-surface-container rounded-sm">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant text-[10px]">Supplier A</span>
+</div>
+</div>
+</div>
+<div class="w-full h-[1px] bg-outline-variant opacity-50"></div>
+<!-- Product Row 2 -->
+<div class="flex items-center gap-4 group">
+<div class="w-16 h-16 rounded-lg border border-outline-variant overflow-hidden flex-shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="Detailed textured shot of heavy organic cotton canvas in a muted charcoal grey. The fabric shows a pronounced, sturdy weave, conveying durability and architectural structure. Bright, even lighting illuminates the tactile surface. The image aesthetic is polished and industrial-chic, fitting for a sophisticated B2B textile procurement interface, set against a neutral, warm background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpvcCOtgf27B5dXJDSLG19WMLzFJ-B6WLLM8GBEuub5dmPM3shogW3iMF2IqQiUoSiWC_ANNtHzg7REpFNd5yAZV-bd9trLvpVa_Pj5sFpg1coy-M2CxnM8D5RPYrYvI3hNVF-W0sSPJwW9yv0RkaQdQnfEeTXBSCrKPDF_eLvhNLmmcLTfCxZt6nmsjQuy02xEpA7yCGwyVx2LksU7_AmgPWTjxay9rmsl9YzP8gSscyzTh_QB6_Q"/>
+<div class="absolute inset-0 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.05)] rounded-lg pointer-events-none"></div>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Organic Cotton Canvas Heavyweight</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">SKU: CC-CHR-092</p>
+</div>
+<div class="text-right">
+<p class="font-label-md text-label-md text-on-surface">500m</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Pallet</p>
+</div>
+</div>
+<div class="mt-2 inline-flex items-center gap-1.5 px-2 py-0.5 bg-surface-container rounded-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary-container"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant text-[10px]">Supplier B</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Total Row -->
+<div class="mt-8 pt-4 border-t border-outline-variant flex justify-between items-center">
+<span class="font-headline-sm text-headline-sm text-on-surface">Total Requisition</span>
+<span class="font-headline-md text-headline-md text-primary">$12,450.00</span>
+</div>
+</div>
+</div>
+<!-- Call to Actions -->
+<div class="flex flex-col sm:flex-row gap-4 mt-16 w-full max-w-md md:max-w-none md:w-auto justify-center">
+<button class="flex items-center justify-center gap-2 bg-primary text-on-primary font-label-md text-label-md rounded-lg px-8 py-4 hover:bg-primary-container hover:text-on-primary-container transition-colors shadow-sm w-full sm:w-auto">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+                View Order
+            </button>
+<button class="flex items-center justify-center gap-2 bg-transparent text-on-surface border border-outline font-label-md text-label-md rounded-lg px-8 py-4 hover:bg-surface-container-highest transition-colors w-full sm:w-auto">
+<span class="material-symbols-outlined text-[20px]">storefront</span>
+                Continue Shopping
+            </button>
+</div>
+</main>
+<style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+    </style>
+</body></html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FabricFlow | Source Better Fabrics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#1b4332",
+                        "surface-container-low": "#f3f4f1",
+                        "outline": "#717973",
+                        "on-primary-container": "#86af99",
+                        "primary": "#012d1d",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#e2e3e0",
+                        "on-surface": "#1a1c1a",
+                        "secondary-container": "#ffa76b",
+                        "tertiary-container": "#5a302f",
+                        "surface-tint": "#3f6653",
+                        "on-primary-fixed-variant": "#274e3d",
+                        "on-secondary-fixed": "#311300",
+                        "background": "#f9faf6",
+                        "inverse-on-surface": "#f0f1ee",
+                        "tertiary": "#401b1b",
+                        "outline-variant": "#c1c8c2",
+                        "primary-fixed-dim": "#a5d0b9",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#414844",
+                        "inverse-primary": "#a5d0b9",
+                        "surface": "#f9faf6",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f9faf6",
+                        "surface-container-high": "#e8e8e5",
+                        "surface-dim": "#dadad7",
+                        "on-primary-fixed": "#002114",
+                        "on-tertiary-container": "#d29895",
+                        "on-secondary-container": "#783a04",
+                        "tertiary-fixed-dim": "#f5b7b4",
+                        "surface-container": "#eeeeeb",
+                        "surface-container-highest": "#e2e3e0",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#1a1c1a",
+                        "tertiary-fixed": "#ffdad8",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#ffdbc7",
+                        "on-tertiary-fixed": "#331111",
+                        "primary-fixed": "#c1ecd4",
+                        "secondary-fixed-dim": "#ffb687",
+                        "secondary": "#904c18",
+                        "on-secondary-fixed-variant": "#733600",
+                        "inverse-surface": "#2f312f",
+                        "on-tertiary-fixed-variant": "#673a39"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "unit": "8px",
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px"
+                    },
+                    fontFamily: {
+                        "headline-md": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .font-headline-md { font-family: 'Playfair Display', serif; font-size: 32px; line-height: 40px; font-weight: 600; }
+        .text-headline-md { font-size: 32px; line-height: 40px; font-weight: 600; }
+        
+        .font-display-lg { font-family: 'Playfair Display', serif; font-size: 48px; line-height: 56px; letter-spacing: -0.02em; font-weight: 700; }
+        .text-display-lg { font-size: 48px; line-height: 56px; letter-spacing: -0.02em; font-weight: 700; }
+        
+        .font-body-md { font-family: 'Inter', sans-serif; font-size: 16px; line-height: 24px; font-weight: 400; }
+        .text-body-md { font-size: 16px; line-height: 24px; font-weight: 400; }
+        
+        .font-label-sm { font-family: 'Inter', sans-serif; font-size: 12px; line-height: 16px; letter-spacing: 0.02em; font-weight: 500; }
+        .text-label-sm { font-size: 12px; line-height: 16px; letter-spacing: 0.02em; font-weight: 500; }
+        
+        .font-label-md { font-family: 'Inter', sans-serif; font-size: 14px; line-height: 20px; letter-spacing: 0.01em; font-weight: 600; }
+        .text-label-md { font-size: 14px; line-height: 20px; letter-spacing: 0.01em; font-weight: 600; }
+        
+        .font-headline-sm { font-family: 'Inter', sans-serif; font-size: 20px; line-height: 28px; font-weight: 600; }
+        .text-headline-sm { font-size: 20px; line-height: 28px; font-weight: 600; }
+        
+        .font-display-lg-mobile { font-family: 'Playfair Display', serif; font-size: 32px; line-height: 40px; font-weight: 700; }
+        .text-display-lg-mobile { font-size: 32px; line-height: 40px; font-weight: 700; }
+        
+        .font-body-sm { font-family: 'Inter', sans-serif; font-size: 14px; line-height: 20px; font-weight: 400; }
+        .text-body-sm { font-size: 14px; line-height: 20px; font-weight: 400; }
+        
+        .font-body-lg { font-family: 'Inter', sans-serif; font-size: 18px; line-height: 28px; font-weight: 400; }
+        .text-body-lg { font-size: 18px; line-height: 28px; font-weight: 400; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col antialiased">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-dim text-primary dark:text-primary-fixed-dim font-headline-md text-headline-md w-full top-0 sticky border-b border-outline-variant dark:border-outline z-40">
+<div class="flex justify-between items-center px-gutter py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary dark:hover:text-primary-fixed-dim transition-colors active:opacity-80 transition-opacity hidden md:block" data-icon="menu">menu</span>
+<div class="flex items-center gap-2">
+<img alt="FabricFlow Logo" class="h-8 w-8 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsm_kWTF1_Xjn13wgc_jiLAIzhCtnrvi9T_pBqVuBWJhxbdHgc9yrBeUYl85TvHp_jVXP1dAM1-n3zrehcft97y7XfLvRU93lDBSMBHpgv2dTTR9qIUAqGFmeXGJsNeoqt2MG1Id-wzc0tksM8Ofyr4k2Ql9zNndoswYT4ihJFGxQdr4bQ7w0RxAhK995ahnIzh79Xixco8-KHB2rr_hzUI1DZlyVgFd7XkijlSCkZm9BXHI0IlaBH"/>
+<span class="font-display-lg text-display-lg text-primary dark:text-primary-fixed-dim hidden md:block" style="font-size: 24px; line-height: 32px;">FabricFlow</span>
+</div>
+</div>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-body-sm text-body-sm" href="#">Catalog</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-body-sm text-body-sm" href="#">Suppliers</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-body-sm text-body-sm" href="#">Insights</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="text-primary dark:text-primary-fixed-dim font-bold border-b-2 border-primary hover:text-primary dark:hover:text-primary-fixed-dim transition-colors cursor-pointer active:opacity-80 transition-opacity flex items-center gap-2 text-sm font-label-md text-label-md">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="hidden md:inline">Search</span>
+</button>
+<button class="bg-primary-container text-on-primary-container hover:bg-surface-tint hover:text-white transition-colors px-4 py-2 rounded-lg font-label-md text-label-md">
+                    Become a Supplier
+                </button>
+</div>
+</div>
+</header>
+<main class="flex-grow flex flex-col items-center w-full">
+<!-- Hero Section -->
+<section class="w-full max-w-container-max mx-auto px-margin-mobile md:px-gutter py-12 md:py-24 flex flex-col items-center text-center gap-8">
+<div class="max-w-3xl space-y-6">
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary">Source better fabrics. Build better products.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Discover verified suppliers, compare fabric specifications, and manage business orders from one intelligent marketplace.</p>
+</div>
+<div class="w-full max-w-2xl relative mt-4">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline-variant" data-icon="search">search</span>
+</div>
+<input class="w-full pl-12 pr-12 py-4 bg-surface-container-lowest border border-outline-variant rounded-xl focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary shadow-sm font-body-md text-body-md" placeholder="Search fabrics, suppliers, or categories..." type="text"/>
+<div class="absolute inset-y-0 right-0 pr-4 flex items-center cursor-pointer hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-outline" data-icon="mic">mic</span>
+</div>
+</div>
+</section>
+<!-- Categories Bento -->
+<section class="w-full max-w-container-max mx-auto px-margin-mobile md:px-gutter py-12">
+<h2 class="font-headline-md text-headline-md text-primary mb-8">Browse by Category</h2>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6 auto-rows-[200px]">
+<div class="md:col-span-2 md:row-span-2 rounded-xl overflow-hidden relative group cursor-pointer border border-outline-variant">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A macro shot of luxurious, loosely woven organic cotton fabric in warm ivory light. Soft textures, subtle natural imperfections, highly detailed professional B2B textile photography. Deep greens in the shadows, bright clean highlights." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAEfnfGAjYJbv2NmlLBmGsgK9A4vydQu29whZZ4NQcGc_OqY_R7g4v5yKYetVGvhC47FpIl7iiwRxcgsQL_Trv2CZiKUsYlS11Wvxk2KAQs7FsXT_GrtYr4HDLUMTv0aFYK1v4zrYNmopfF_gCd2Guv7T477KxH92cQL50p5ZJjSLR42z0bu1KXwkHoS40Cuz90jYcWo2qdf92InXr3uULxlmmI30VCZcEWtiQ1u-4HJaaIcExmouRP')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent"></div>
+<div class="absolute bottom-6 left-6 text-white">
+<h3 class="font-headline-sm text-headline-sm mb-1">Organic Cotton</h3>
+<p class="font-body-sm text-body-sm opacity-90">1,200+ Suppliers</p>
+</div>
+</div>
+<div class="rounded-xl overflow-hidden relative group cursor-pointer border border-outline-variant">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="Smooth, reflective pure silk fabric draped elegantly with rich emerald and deep forest green tones. Studio lighting highlighting the sheen and drape of the high-end textile. Professional fashion industry standard." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuArXS-EAdtXnm8dSxvUJpn3RjI9jFx2TgasmM-YVkMlNOBx6mRt9RhUflLJ5-SrfUy1DS9Oei_OYkgRsuXcoFZnLZ6JuCBoOPhwMoUfk8tXo6crNwdQrl5kUTFULhTVJG2O5CjCs8ROtM4Y8GhhixibAQetAGJnlxq22sasWGHpY1BT2lmzb42KEej3Fd6bNhcp5wlZTXZMv4ViWab5YqlTmpwZbgjhLlspwBFQS6C5gozBFQ63jAGL')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/70 to-transparent"></div>
+<div class="absolute bottom-4 left-4 text-white">
+<h3 class="font-label-md text-label-md">Silk Blends</h3>
+</div>
+</div>
+<div class="rounded-xl overflow-hidden relative group cursor-pointer border border-outline-variant">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="Close up of coarse, natural linen fabric texture showing the weave pattern. Earthy tones with a clean, well-lit modern B2B product photography style. Crisp focus on the threads." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB7UaVlSYY0QjwbB4EWaKrA9gLAI2whtn3CaAarB9vPcEmzEz-QvkcH_JjRffRvGLyX2YoAAgcGdqqA_gc6nSRUd1YgQ4UKvqCRhypJC7pH6qsBdsM9dG4kN2iXfEy6OP2hHrDtXROkv0fNHnh43LCjBdkBaoqWaf8T2sB6rqBvbDwT0S_FNCXGF4k5PbiPtryGy9BlXcBUo18-erjLzg_z1okDg6I6N05Gosyqm6_kFF0_y_-XjxtL')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/70 to-transparent"></div>
+<div class="absolute bottom-4 left-4 text-white">
+<h3 class="font-label-md text-label-md">Linen</h3>
+</div>
+</div>
+<div class="md:col-span-2 rounded-xl overflow-hidden relative group cursor-pointer border border-outline-variant bg-surface-container-low flex items-center justify-between p-6">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Sustainable Synthetics</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs">Recycled polyester and advanced eco-materials for modern activewear.</p>
+</div>
+<span class="material-symbols-outlined text-4xl text-primary-container" data-icon="eco">eco</span>
+</div>
+</div>
+</section>
+<!-- Featured Fabrics -->
+<section class="w-full bg-surface-container-lowest py-16 mt-8">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter">
+<div class="flex justify-between items-end mb-8">
+<h2 class="font-headline-md text-headline-md text-primary">Featured Fabrics</h2>
+<a class="font-label-md text-label-md text-primary-container hover:underline hidden md:block" href="#">View all trending</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden hover:shadow-[0_4px_12px_rgba(26,26,26,0.05)] transition-shadow">
+<div class="h-48 relative">
+<img class="w-full h-full object-cover" data-alt="A neatly folded stack of premium woven wool fabrics in subtle charcoal and grey tones. Soft, diffused professional studio lighting typical of luxury B2B sourcing platforms." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPxlKSgzw5rFHnJTUZp-tJ1wz02pKcnEbtuC2PGJZOIJ7kF9t0mtZr7SaEOL3kryx_Ojw-1Eq_bb6q0TqHGNuocXnPtVKxrp2uqbsRZRM1JNMglk35MIxINs15uYOxHvFQZpkYrcQH4_sLq9UvUQEwp5BkWCG_eOezXUx087n8yg8HsXCap9Y6_PfZe3wozk21Ho0jkca9h1b392LKXQ13k6nHkLkhVzDjAgyulOIWBZNoJhqJDXeT"/>
+<div class="absolute top-3 left-3 bg-surface-container-lowest/90 backdrop-blur text-on-surface-variant px-2 py-1 rounded text-[10px] font-label-sm uppercase tracking-wider">Verified</div>
+</div>
+<div class="p-5 flex flex-col gap-3">
+<div>
+<h4 class="font-label-md text-label-md text-primary">Merino Wool Blend #842</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Textile Heritage Corp</p>
+</div>
+<div class="flex gap-2 flex-wrap">
+<span class="bg-surface-container px-2 py-1 rounded-md font-label-sm text-label-sm text-on-surface-variant">80% Wool</span>
+<span class="bg-surface-container px-2 py-1 rounded-md font-label-sm text-label-sm text-on-surface-variant">20% Nylon</span>
+<span class="bg-surface-container px-2 py-1 rounded-md font-label-sm text-label-sm text-on-surface-variant">240 gsm</span>
+</div>
+<hr class="border-outline-variant my-2"/>
+<div class="flex justify-between items-center">
+<div>
+<span class="font-headline-sm text-headline-sm text-primary">$14.50</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ yard</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">MOQ: 500 yds</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden hover:shadow-[0_4px_12px_rgba(26,26,26,0.05)] transition-shadow">
+<div class="h-48 relative">
+<img class="w-full h-full object-cover" data-alt="Close-up of bright, lightweight modal jersey fabric draped to show its fluidity. Crisp, clean lighting suitable for an e-commerce B2B marketplace. Pale sage green color." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlqs_imjQryM4sq9Fsifjqttqmi-xfXrb0GAEoa1JmeHznSGYUCIivfr82AFh48Ya7qWmsJAPGagHRfLbHYa2PrFyfaH36qpFMUcUK-Lw_Z5R8sL32ocQpz-H3nSpTvNLe9IUAgSA-egPnGasTRZ6joEjVCTQqURBpW7uSP3IBIG8xBxVRMiBZybANoWHj6hMKQiQNEyoeIGBHBHe96iCAdoITvFhdvx0n9IUm8xm0XNp7UB3IFufz"/>
+</div>
+<div class="p-5 flex flex-col gap-3">
+<div>
+<h4 class="font-label-md text-label-md text-primary">Eco-Modal Jersey</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Global Weave Solutions</p>
+</div>
+<div class="flex gap-2 flex-wrap">
+<span class="bg-surface-container px-2 py-1 rounded-md font-label-sm text-label-sm text-on-surface-variant">100% Modal</span>
+<span class="bg-surface-container px-2 py-1 rounded-md font-label-sm text-label-sm text-on-surface-variant">Knit</span>
+<span class="bg-surface-container px-2 py-1 rounded-md font-label-sm text-label-sm text-on-surface-variant">180 gsm</span>
+</div>
+<hr class="border-outline-variant my-2"/>
+<div class="flex justify-between items-center">
+<div>
+<span class="font-headline-sm text-headline-sm text-primary">$8.20</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ yard</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">MOQ: 1000 yds</span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden hover:shadow-[0_4px_12px_rgba(26,26,26,0.05)] transition-shadow hidden md:block">
+<div class="h-48 relative">
+<img class="w-full h-full object-cover" data-alt="Macro photography of heavy denim twill fabric, showing the distinct diagonal ribbed pattern. Deep indigo dye with contrasting stitching detail. Professional, sharp lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOljiJhu9pMpg1Nd945hIofiTP1QyvIqX3eoG6EJWWcJwgVOI7tKzKWDLBMNOCUeO_H7XdbHCtz_0gaap_K-7tzsJ6Ko1_RqP4EnqL_Jalrcall-O_W1Zv5WVgOLTVOxh4_GgKixNXL1xydoWfRgVmLRUkQjfcVupHhmRAaLF8Xt6HSkbWmfQOa_ojDm-e24NJ56hn-bBXruJ13tXuNvuhhGsgZt0wSb7Snilivuaes-WU3U-17knc"/>
+</div>
+<div class="p-5 flex flex-col gap-3">
+<div>
+<h4 class="font-label-md text-label-md text-primary">Raw Indigo Denim</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">DenimCrafters Ltd.</p>
+</div>
+<div class="flex gap-2 flex-wrap">
+<span class="bg-surface-container px-2 py-1 rounded-md font-label-sm text-label-sm text-on-surface-variant">100% Cotton</span>
+<span class="bg-surface-container px-2 py-1 rounded-md font-label-sm text-label-sm text-on-surface-variant">Twill</span>
+<span class="bg-surface-container px-2 py-1 rounded-md font-label-sm text-label-sm text-on-surface-variant">12 oz</span>
+</div>
+<hr class="border-outline-variant my-2"/>
+<div class="flex justify-between items-center">
+<div>
+<span class="font-headline-sm text-headline-sm text-primary">$11.00</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ yard</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">MOQ: 300 yds</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-high dark:bg-surface-container-highest w-full mt-auto border-t border-outline-variant dark:border-outline flat no shadows">
+<div class="w-full py-12 px-gutter flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto gap-4">
+<div class="flex items-center gap-2 mb-4 md:mb-0">
+<span class="font-headline-sm text-headline-sm text-primary">FabricFlow</span>
+</div>
+<div class="flex flex-wrap justify-center gap-6 md:gap-8 mb-4 md:mb-0">
+<a class="text-on-surface-variant font-body-sm text-body-sm hover:text-primary dark:hover:text-primary-fixed-dim transition-colors cursor-pointer opacity-90 hover:opacity-100" href="#">Terms of Service</a>
+<a class="text-on-surface-variant font-body-sm text-body-sm hover:text-primary dark:hover:text-primary-fixed-dim transition-colors cursor-pointer opacity-90 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant font-body-sm text-body-sm hover:text-primary dark:hover:text-primary-fixed-dim transition-colors cursor-pointer opacity-90 hover:opacity-100" href="#">Sustainability Pledge</a>
+<a class="text-on-surface-variant font-body-sm text-body-sm hover:text-primary dark:hover:text-primary-fixed-dim transition-colors cursor-pointer opacity-90 hover:opacity-100" href="#">Help Center</a>
+</div>
+<p class="text-on-surface-variant font-body-sm text-body-sm text-center md:text-right">
+                © 2024 FabricFlow B2B Marketplace. All rights reserved.
+            </p>
+</div>
+</footer>
+</body></html>

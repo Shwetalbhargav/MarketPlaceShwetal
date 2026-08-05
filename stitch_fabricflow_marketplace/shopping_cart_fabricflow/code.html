@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shopping Cart - FabricFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#414844",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#ffa76b",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f3f4f1",
+                        "surface-variant": "#e2e3e0",
+                        "secondary": "#904c18",
+                        "on-secondary-container": "#783a04",
+                        "tertiary-fixed-dim": "#f5b7b4",
+                        "surface-container": "#eeeeeb",
+                        "surface-bright": "#f9faf6",
+                        "on-secondary-fixed": "#311300",
+                        "background": "#f9faf6",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "primary": "#012d1d",
+                        "on-secondary-fixed-variant": "#733600",
+                        "tertiary-container": "#5a302f",
+                        "inverse-primary": "#a5d0b9",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#3f6653",
+                        "surface-container-high": "#e8e8e5",
+                        "surface-container-highest": "#e2e3e0",
+                        "on-background": "#1a1c1a",
+                        "on-primary-container": "#86af99",
+                        "on-primary": "#ffffff",
+                        "outline": "#717973",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#ffdbc7",
+                        "surface": "#f9faf6",
+                        "secondary-fixed-dim": "#ffb687",
+                        "on-surface": "#1a1c1a",
+                        "on-tertiary-fixed-variant": "#673a39",
+                        "surface-dim": "#dadad7",
+                        "tertiary": "#401b1b",
+                        "primary-fixed-dim": "#a5d0b9",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#c1ecd4",
+                        "on-primary-fixed": "#002114",
+                        "inverse-surface": "#2f312f",
+                        "primary-container": "#1b4332",
+                        "outline-variant": "#c1c8c2",
+                        "inverse-on-surface": "#f0f1ee",
+                        "on-tertiary-fixed": "#331111",
+                        "on-primary-fixed-variant": "#274e3d",
+                        "on-tertiary-container": "#d29895",
+                        "tertiary-fixed": "#ffdad8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Playfair Display"],
+                        "body-sm": ["Inter"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "headline-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen pt-16 md:pb-0 pb-16">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-dim text-primary dark:text-primary-fixed-dim font-display-lg text-display-lg-mobile md:text-display-lg fixed top-0 left-0 w-full z-50 border-b border-outline-variant dark:border-outline flat no shadows hidden md:flex cursor-pointer active:opacity-70">
+<div class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim hover:text-primary-container transition-colors" data-icon="menu">menu</span>
+<span class="font-display-lg text-headline-md text-primary dark:text-primary-fixed-dim">FabricFlow</span>
+</div>
+<nav class="flex gap-6 items-center">
+<!-- Nav Items (Hidden on small screens, assumed handled by SideNav/BottomNav typically, but including simplified version for context) -->
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary-container dark:hover:text-primary-fixed transition-colors font-label-md text-label-md" href="#">Market</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary-container dark:hover:text-primary-fixed transition-colors font-label-md text-label-md" href="#">AI Chat</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary-container dark:hover:text-primary-fixed transition-colors font-label-md text-label-md" href="#">Compare</a>
+<a class="text-primary dark:text-primary-fixed-dim font-bold font-label-md text-label-md" href="#">Orders</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary-container dark:hover:text-primary-fixed transition-colors font-label-md text-label-md" href="#">Profile</a>
+</nav>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim hover:text-primary-container transition-colors" data-icon="search">search</span>
+</div>
+</div>
+</header>
+<!-- Mobile Header (Alternative to full TopAppBar for linear flow, but keeping consistent with JSON request) -->
+<header class="bg-surface border-b border-outline-variant fixed top-0 left-0 w-full z-50 md:hidden flex justify-between items-center h-16 px-margin-mobile">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+<span class="font-headline-sm text-headline-sm text-primary">Shopping Cart</span>
+<span class="w-6"></span> <!-- Spacer -->
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-8 md:py-12 mt-0 md:mt-0">
+<div class="mb-8">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary">Shopping Cart</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Review your B2B textile orders before proceeding to checkout.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Cart Items (Left Column) -->
+<div class="lg:col-span-8 flex flex-col gap-6">
+<!-- Supplier Group 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 shadow-sm">
+<div class="flex justify-between items-center border-b border-outline-variant pb-4 mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="factory">factory</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Textile Heritage Corp</h2>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container text-on-surface-variant px-2 py-1 rounded-full">1 Item</span>
+</div>
+<!-- Cart Item -->
+<div class="flex flex-col sm:flex-row gap-6">
+<div class="w-full sm:w-32 h-32 flex-shrink-0 bg-surface-container rounded border border-outline-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A close-up studio shot of luxurious Ivory Mulberry Silk fabric, draped elegantly to highlight its smooth, reflective sheen and fluid drape. The lighting is soft and sophisticated, emphasizing the high-end, premium quality of the textile against a clean, warm ivory background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWb0r0Fpezv3RSpWLnYlf87Zk2VU8VT-H_4sA57B8j7HFVyk7t5xw-0gN-G5Ww3kyQCuLivKY7X11RllY4L0nG6UpuOiNPtXvUmJtWm-aT-GgY89qRTzj0kutcB0o1nf90iW6XYquZQRIKkqcGGpluzikbMSbv152g-waZLv__XQqZC-oVHTKC7uhPYuV_P-Aob3FIGElSEPk81LmXS47VrILs-mLsoBTmERsfvu-u-NUJg1JYkBfH"/>
+</div>
+<div class="flex-grow flex flex-col justify-between">
+<div class="flex justify-between items-start gap-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-background">Premium Mulberry Silk</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Color: Ivory | SKU: SILK-MUL-IVY-01</p>
+<!-- MOQ Warning -->
+<div class="flex items-center gap-1 mt-2 text-error">
+<span class="material-symbols-outlined text-[16px]" data-icon="warning">warning</span>
+<span class="font-label-sm text-label-sm">MOQ: 50 Yards (Currently below minimum)</span>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-error transition-colors p-1" title="Remove item">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+<div class="flex justify-between items-end mt-4">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Quantity (Yards)</label>
+<div class="flex items-center border border-outline-variant rounded bg-surface">
+<button class="px-3 py-1 text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-l">-</button>
+<input class="w-16 text-center border-none bg-transparent font-body-md text-body-md text-on-background focus:ring-0 p-1" min="1" type="number" value="30"/>
+<button class="px-3 py-1 text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-r">+</button>
+</div>
+</div>
+<div class="text-right">
+<div class="font-body-sm text-body-sm text-on-surface-variant mb-1">$45.00 / yard</div>
+<div class="font-headline-sm text-headline-sm text-primary">$1,350.00</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Supplier Group 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 shadow-sm">
+<div class="flex justify-between items-center border-b border-outline-variant pb-4 mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="factory">factory</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Heritage Textiles Ltd</h2>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container text-on-surface-variant px-2 py-1 rounded-full">1 Item</span>
+</div>
+<!-- Cart Item -->
+<div class="flex flex-col sm:flex-row gap-6">
+<div class="w-full sm:w-32 h-32 flex-shrink-0 bg-surface-container rounded border border-outline-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A detailed macro photograph of European Flax Summer Weave fabric in a natural, undyed color. The image captures the organic texture, slubs, and breathable loose weave of the linen-like material. The lighting is crisp and natural, highlighting the tactile quality suitable for high-end summer fashion." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCmIuTNXtDjZzajDmFzeqa66r5LW3HDjeZXfjPEk1kkCYAtsDuVdDOJlRgnVMArCzErIeuwefJlhdXd85UUWhqvYtiSmzvN4ciib3pSyCyINDbQoYeW0394NMBLKAavO1J9keBopQm9Y0Lo2ouaVmfumEl5Mmz5TO3UrF3S4861OmJHa8x78VerPxql_Dm_7wotu4fjYdfvohdaKevewB9cADAry4ViN3EheoaBhI6uurczme2p6i6"/>
+</div>
+<div class="flex-grow flex flex-col justify-between">
+<div class="flex justify-between items-start gap-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-background">European Flax Summer Weave</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Color: Natural | SKU: FLAX-SUM-NAT-09</p>
+<!-- MOQ Valid -->
+<div class="flex items-center gap-1 mt-2 text-primary-container">
+<span class="material-symbols-outlined text-[16px]" data-icon="check_circle">check_circle</span>
+<span class="font-label-sm text-label-sm">MOQ Met (Min: 100 Yards)</span>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-error transition-colors p-1" title="Remove item">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+<div class="flex justify-between items-end mt-4">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Quantity (Yards)</label>
+<div class="flex items-center border border-outline-variant rounded bg-surface">
+<button class="px-3 py-1 text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-l">-</button>
+<input class="w-16 text-center border-none bg-transparent font-body-md text-body-md text-on-background focus:ring-0 p-1" min="1" type="number" value="150"/>
+<button class="px-3 py-1 text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-r">+</button>
+</div>
+</div>
+<div class="text-right">
+<div class="font-body-sm text-body-sm text-on-surface-variant mb-1">$18.50 / yard</div>
+<div class="font-headline-sm text-headline-sm text-primary">$2,775.00</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Order Summary (Right Column) -->
+<div class="lg:col-span-4">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 shadow-sm sticky top-24">
+<h2 class="font-headline-sm text-headline-sm text-primary border-b border-outline-variant pb-4 mb-4">Order Summary</h2>
+<div class="flex flex-col gap-3 font-body-md text-body-md text-on-surface-variant mb-6">
+<div class="flex justify-between">
+<span>Subtotal (2 items)</span>
+<span class="text-on-background font-medium">$4,125.00</span>
+</div>
+<div class="flex justify-between">
+<span>Estimated Shipping</span>
+<span class="text-on-background font-medium">Calculated at checkout</span>
+</div>
+<div class="flex justify-between">
+<span>Estimated Tax (10%)</span>
+<span class="text-on-background font-medium">$412.50</span>
+</div>
+</div>
+<div class="border-t border-outline-variant pt-4 mb-6">
+<div class="flex justify-between items-end">
+<span class="font-headline-sm text-headline-sm text-on-background">Total</span>
+<span class="font-headline-md text-headline-md text-primary">$4,537.50</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant text-right mt-1">USD (excl. shipping)</p>
+</div>
+<div class="bg-error-container text-on-error-container p-3 rounded mb-6 flex items-start gap-2 border border-[#ffb4ab]">
+<span class="material-symbols-outlined mt-0.5" data-icon="error">error</span>
+<p class="font-body-sm text-body-sm">One or more items do not meet the Minimum Order Quantity (MOQ). Please adjust quantities before proceeding.</p>
+</div>
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-3 px-4 rounded-lg hover:bg-primary-container transition-colors flex items-center justify-center gap-2 opacity-50 cursor-not-allowed" disabled="">
+<span>Proceed to Checkout</span>
+<span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<div class="mt-4 flex items-center justify-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]" data-icon="lock">lock</span>
+<span class="font-label-sm text-label-sm">Secure B2B Checkout</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="bg-surface dark:bg-surface-dim text-primary dark:text-primary-fixed-dim font-label-sm text-label-sm fixed bottom-0 left-0 w-full z-50 border-t border-outline-variant dark:border-outline shadow-sm active:scale-95 duration-150 flex justify-around items-center h-16 w-full px-2 pb-safe md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-all w-full h-full rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+<span>Market</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-all w-full h-full rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span>AI Chat</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-all w-full h-full rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="compare_arrows">compare_arrows</span>
+<span>Compare</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-bold hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-all w-full h-full rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long" data-weight="fill">receipt_long</span>
+<span>Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-all w-full h-full rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span>Profile</span>
+</a>
+</nav>
+</body></html>

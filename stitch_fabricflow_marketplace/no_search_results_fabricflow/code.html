@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FabricFlow - No Fabrics Found</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#d29895",
+                        "surface-bright": "#f9faf6",
+                        "on-secondary-fixed": "#311300",
+                        "tertiary-container": "#5a302f",
+                        "outline": "#717973",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#dadad7",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#733600",
+                        "surface-container": "#eeeeeb",
+                        "primary": "#012d1d",
+                        "primary-fixed": "#c1ecd4",
+                        "secondary-container": "#ffa76b",
+                        "surface": "#f9faf6",
+                        "background": "#f9faf6",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#274e3d",
+                        "on-primary-fixed": "#002114",
+                        "inverse-primary": "#a5d0b9",
+                        "tertiary-fixed-dim": "#f5b7b4",
+                        "on-primary-container": "#86af99",
+                        "surface-tint": "#3f6653",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#783a04",
+                        "on-background": "#1a1c1a",
+                        "secondary-fixed-dim": "#ffb687",
+                        "tertiary-fixed": "#ffdad8",
+                        "inverse-on-surface": "#f0f1ee",
+                        "secondary": "#904c18",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#401b1b",
+                        "surface-container-highest": "#e2e3e0",
+                        "surface-variant": "#e2e3e0",
+                        "surface-container-low": "#f3f4f1",
+                        "outline-variant": "#c1c8c2",
+                        "surface-container-high": "#e8e8e5",
+                        "secondary-fixed": "#ffdbc7",
+                        "on-surface": "#1a1c1a",
+                        "on-tertiary-fixed-variant": "#673a39",
+                        "on-tertiary-fixed": "#331111",
+                        "on-surface-variant": "#414844",
+                        "primary-fixed-dim": "#a5d0b9",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#2f312f",
+                        "primary-container": "#1b4332"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "40px",
+                        "unit": "8px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Playfair Display"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md antialiased">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-container-high w-full top-0 sticky border-b border-outline-variant dark:border-outline z-40">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-4">
+<button class="text-primary dark:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-surface-container transition-colors rounded-full p-2 active:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-[24px]">menu</span>
+</button>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary dark:text-inverse-primary tracking-tight">FabricFlow</h1>
+</div>
+<nav class="hidden md:flex gap-8">
+<a class="text-primary dark:text-inverse-primary font-bold border-b-2 border-primary hover:bg-surface-container-low transition-colors py-2" href="#">Marketplace</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low transition-colors py-2" href="#">Orders</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low transition-colors py-2" href="#">Inventory</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low transition-colors py-2" href="#">Messages</a>
+</nav>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a female procurement officer with short brown hair, wearing a tailored navy blazer, smiling subtly against a soft, well-lit ivory background. The image evokes a sense of trustworthy B2B professionalism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkzbcoy2lPp-XBT9jXVqkSNf8zMSsgTtRs-_UxPSKfd0_Y7qzOxCZAez09dKmDPY_lfovQCCszhlcP6vWR19W18FkjYeFswmYRkDRWyhXzivgJn9RDed_cRXJD5Ux6wzogrtNUHm-kq3bWqKugoMD_OGr-grYuoL7EW5w-Qk7DtiitfHBXdoIC1d751gvAShK4X-GZkvF4D35jOypmX-GiElzcOxu2TUTK7okNYBtQesM9YUgMklUk"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas (Empty State) -->
+<main class="flex-grow flex items-center justify-center px-margin-mobile md:px-margin-desktop py-12 md:py-24">
+<div class="max-w-2xl w-full flex flex-col items-center text-center bg-surface-container-lowest p-8 md:p-16 rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(26,26,26,0.05)]">
+<!-- Icon/Graphic area -->
+<div class="relative mb-8 flex items-center justify-center w-32 h-32">
+<!-- Abstract Swatch background -->
+<div class="absolute inset-0 bg-surface-container rounded-xl rotate-6 transform origin-center border border-outline-variant opacity-70"></div>
+<div class="absolute inset-0 bg-surface-container-high rounded-xl -rotate-3 transform origin-center border border-outline-variant opacity-80"></div>
+<div class="relative bg-surface rounded-xl border border-outline-variant w-24 h-24 flex items-center justify-center shadow-sm z-10">
+<span class="material-symbols-outlined text-[48px] text-primary opacity-60">search</span>
+</div>
+</div>
+<!-- Text Content -->
+<h2 class="font-headline-md text-headline-md text-primary mb-4">No Fabrics Found</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-md">
+                We couldn't find any fabrics matching your current filters. Try adjusting your search or filters to explore more options.
+            </p>
+<!-- Actions -->
+<div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-6 py-3 rounded hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200">
+                    Clear All Filters
+                </button>
+<button class="bg-transparent border border-outline-variant text-on-surface font-label-md text-label-md px-6 py-3 rounded hover:bg-surface-container transition-colors duration-200">
+                    Browse New Arrivals
+                </button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 border-t border-outline-variant dark:border-outline bg-surface shadow-sm">
+<div class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center py-2 bg-surface dark:bg-surface-container-highest">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">storefront</span>
+<span class="font-label-sm text-label-sm mt-1">Marketplace</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary scale-95 transition-transform duration-150 px-4 py-1" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-sm text-label-sm mt-1">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary scale-95 transition-transform duration-150 px-4 py-1" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-sm text-label-sm mt-1">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary scale-95 transition-transform duration-150 px-4 py-1" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-label-sm text-label-sm mt-1">Messages</span>
+</a>
+</div>
+</nav>
+<!-- Spacing for mobile nav -->
+<div class="h-20 md:hidden"></div>
+</body></html>
