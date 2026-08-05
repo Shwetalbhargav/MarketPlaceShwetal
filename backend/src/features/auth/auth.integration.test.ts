@@ -1,8 +1,10 @@
 import { MongoMemoryServer } from 'mongodb-memory-server';
+import jwt from 'jsonwebtoken';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createApp } from '../../app.js';
 import { connectDatabase, disconnectDatabase } from '../../config/database.js';
+import { env } from '../../config/env.js';
 import { hashToken } from './token.service.js';
 import { User } from './user.model.js';
 
@@ -96,6 +98,21 @@ describe('auth lifecycle', () => {
       .get('/api/auth/me')
       .set('Authorization', `Bearer ${login.body.accessToken}`)
       .expect(401);
+  });
+
+  it('rejects an expired access token with the stable 401 contract', async () => {
+    const user = await User.findOne({ email: 'buyer@example.com' });
+    const expiredToken = jwt.sign({ role: 'buyer' }, env.JWT_ACCESS_SECRET, {
+      subject: user!.id,
+      expiresIn: -1,
+      issuer: 'fabricflow-api',
+      audience: 'fabricflow-web',
+    });
+    const response = await request(app)
+      .get('/api/auth/me')
+      .set('Authorization', `Bearer ${expiredToken}`)
+      .expect(401);
+    expect(response.body.error.code).toBe('TOKEN_EXPIRED');
   });
 
   it('supports verification and non-enumerating password recovery', async () => {
