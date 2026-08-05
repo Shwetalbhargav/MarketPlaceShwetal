@@ -42,8 +42,16 @@ npm run dev:backend
 The frontend is served at `http://localhost:5173` and the API at `http://localhost:4000`. `GET http://localhost:4000/api/health` returns:
 
 ```json
-{ "status": "ok", "service": "fabricflow-api" }
+{ "status": "ok", "service": "fabricflow-api", "database": "connected" }
 ```
+
+## Authentication
+
+Set `MONGODB_URI`, `JWT_ACCESS_SECRET`, and `JWT_REFRESH_SECRET` in `backend/.env` before starting the API. Both JWT secrets must be at least 32 characters. Access tokens are short-lived and held only in frontend memory. Refresh credentials are random opaque values stored as SHA-256 hashes and rotated through an HTTP-only cookie. Local development uses `SameSite=Lax` without the `Secure` flag; production uses `SameSite=None; Secure` for separate Vercel and Render origins.
+
+Buyer and Supplier registration is available at `/create-account`. In development only, registration returns a one-time verification token displayed as a “Verify development account” action. Recovery always returns the same response whether or not the email exists; in development only, an existing account’s reset token is exposed through the `X-Development-Reset-Token` response header for local testing. Neither development token is emitted in test or production environments.
+
+Auth APIs live under `/api/auth`: `register`, `verify-email`, `login`, `refresh`, `logout`, `me`, `recovery`, and `reset-password`. The example role-check endpoints demonstrate consistent authorization contracts without introducing future marketplace models.
 
 Root convenience commands run the corresponding script in both applications: `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build`.
 
