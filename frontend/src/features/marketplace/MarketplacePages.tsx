@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { inputClass } from '../auth/AuthLayout';
+import { useAuth } from '../auth/auth-context';
+import { commerceApi } from '../commerce/commerce.api';
 import { marketplaceApi, optimizedImageUrl } from './marketplace.api';
 import type {
   CatalogFacets,
@@ -397,6 +399,10 @@ export function ProductDetailPage() {
   const [related, setRelated] = useState<CatalogProduct[]>([]);
   const [selected, setSelected] = useState(0);
   const [error, setError] = useState('');
+  const [quantity, setQuantity] = useState(1);
+  const [cartStatus, setCartStatus] = useState('');
+  const [adding, setAdding] = useState(false);
+  const { user } = useAuth();
   const load = useCallback(() => {
     const controller = new AbortController();
     setError('');
@@ -406,6 +412,7 @@ export function ProductDetailPage() {
     ])
       .then(([detail, suggestions]) => {
         setProduct(detail.product);
+        setQuantity(detail.product.moq);
         setRelated(suggestions.items);
       })
       .catch((caught: Error) => {
@@ -499,13 +506,58 @@ export function ProductDetailPage() {
             Available colors
           </h2>
           <p className="mt-2">{product.colors.join(', ')}</p>
-          <button
-            className="mt-8 w-full border border-forest/30 bg-forest/5 px-5 py-3 font-semibold text-forest"
-            disabled
-            title="Cart becomes available in the next release"
-          >
-            Cart coming soon
-          </button>
+          {user?.role === 'buyer' ? (
+            <div className="mt-8">
+              <label className="font-semibold">
+                Quantity ({product.unit})
+                <input
+                  className={`${inputClass} w-40`}
+                  min={product.moq}
+                  max={product.stock}
+                  onChange={(event) => setQuantity(Number(event.target.value))}
+                  step="1"
+                  type="number"
+                  value={quantity}
+                />
+              </label>
+              <button
+                className="mt-3 w-full bg-forest px-5 py-3 font-semibold text-white disabled:opacity-60"
+                disabled={adding}
+                onClick={async () => {
+                  setAdding(true);
+                  setCartStatus('');
+                  try {
+                    await commerceApi.add(product._id, quantity);
+                    setCartStatus(`${product.name} added to cart.`);
+                  } catch (caught) {
+                    setCartStatus(
+                      caught instanceof Error
+                        ? caught.message
+                        : 'Could not add to cart',
+                    );
+                  } finally {
+                    setAdding(false);
+                  }
+                }}
+              >
+                {adding ? 'Adding…' : 'Add to cart'}
+              </button>
+              <p aria-live="polite" className="mt-2 text-sm">
+                {cartStatus}
+              </p>
+            </div>
+          ) : user?.role === 'supplier' ? (
+            <p className="mt-8 border p-4">
+              Buyer access is required to add products to a cart.
+            </p>
+          ) : (
+            <Link
+              className="mt-8 block border border-forest px-5 py-3 text-center font-semibold text-forest"
+              to="/sign-in"
+            >
+              Sign in as a Buyer to add to cart
+            </Link>
+          )}
         </section>
       </div>
       {related.length > 0 && (
