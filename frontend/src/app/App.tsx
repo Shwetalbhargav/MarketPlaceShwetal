@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useState } from 'react';
 import { Link, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from '../features/auth/AuthContext';
 import {
@@ -28,6 +29,33 @@ import {
   MarketplacePage,
   ProductDetailPage,
 } from '../features/marketplace/MarketplacePages';
+import { useAuth } from '../features/auth/auth-context';
+import { commerceApi } from '../features/commerce/commerce.api';
+import {
+  CartPage,
+  CheckoutPage,
+  OrderConfirmationPage,
+} from '../features/commerce/CommercePages';
+
+function CartLink() {
+  const { user } = useAuth();
+  const [count, setCount] = useState(0);
+  const load = useCallback(() => {
+    if (user?.role === 'buyer' && user.onboardingComplete)
+      commerceApi
+        .cart()
+        .then(({ cart }) => setCount(cart.lines.length))
+        .catch(() => undefined);
+  }, [user]);
+  useEffect(() => {
+    load();
+    window.addEventListener('cart:changed', load);
+    return () => window.removeEventListener('cart:changed', load);
+  }, [load]);
+  return user?.role === 'buyer' && user.onboardingComplete ? (
+    <Link to="/cart">Cart ({count})</Link>
+  ) : null;
+}
 
 export function App() {
   return (
@@ -52,6 +80,7 @@ export function App() {
             </Link>
             <div className="flex items-center gap-4 text-sm font-semibold text-forest/70">
               <Link to="/marketplace">Marketplace</Link>
+              <CartLink />
               <Link to="/sign-in">Sign in</Link>
             </div>
           </nav>
@@ -60,6 +89,30 @@ export function App() {
           <Route path="/" element={<MarketplaceLandingPage />} />
           <Route path="/marketplace" element={<MarketplacePage />} />
           <Route path="/fabrics/:slug" element={<ProductDetailPage />} />
+          <Route
+            path="/cart"
+            element={
+              <BuyerRoute>
+                <CartPage />
+              </BuyerRoute>
+            }
+          />
+          <Route
+            path="/checkout"
+            element={
+              <BuyerRoute>
+                <CheckoutPage />
+              </BuyerRoute>
+            }
+          />
+          <Route
+            path="/orders/:orderNumber/confirmed"
+            element={
+              <BuyerRoute>
+                <OrderConfirmationPage />
+              </BuyerRoute>
+            }
+          />
           <Route path="/sign-in" element={<SignInPage />} />
           <Route path="/create-account" element={<CreateAccountPage />} />
           <Route path="/account-recovery" element={<RecoveryPage />} />

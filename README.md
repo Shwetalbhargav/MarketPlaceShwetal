@@ -71,6 +71,12 @@ Public discovery is available at `/marketplace`, with collision-safe product URL
 
 Only products marked available with positive stock are public. Their Supplier must also be onboarded, active, and assigned the Supplier role. Disabled, incomplete, unavailable, and out-of-stock records are intentionally hidden from listings, details, facets, and related results. Product indexes lead with `available` and `stock`, followed by the commonly combined category, fabric, price, or update-sort fields; a single aggregation joins the owning User status and avoids per-product lookups.
 
+## Buyer cart and checkout prototype
+
+Authenticated Buyers have a persistent server cart at `/api/cart`, checkout preview and placement under `/api/checkout`, and owned confirmation reads under `/api/orders`. Each Product document is currently the purchasable variant, so a cart contains at most one line per Product ID. Suppliers cannot access these APIs.
+
+All commerce amounts use INR major units and are rounded to two decimals with `Math.round((value + Number.EPSILON) * 100) / 100`. Product prices, line subtotals, and totals are recalculated on the server. Checkout requires an `Idempotency-Key`, creates one immutable `placed` order, conditionally decrements stock, and clears purchased cart lines in one MongoDB transaction. The prototype does not collect payment details, claim payment success, calculate taxes or freight, or perform logistics and Supplier status updates.
+
 Root convenience commands run the corresponding script in both applications: `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build`.
 
 ## Structure

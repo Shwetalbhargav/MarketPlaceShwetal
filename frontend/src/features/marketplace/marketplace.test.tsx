@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { MarketplacePage, ProductDetailPage } from './MarketplacePages';
+import { AuthContext } from '../auth/auth-context';
 
 const fetchMock = vi.fn();
 const json = (body: unknown, status = 200) =>
@@ -134,7 +135,22 @@ describe('marketplace discovery', () => {
     render(
       <MemoryRouter initialEntries={[`/fabrics/${product.catalogSlug}`]}>
         <Routes>
-          <Route path="/fabrics/:slug" element={<ProductDetailPage />} />
+          <Route
+            path="/fabrics/:slug"
+            element={
+              <AuthContext.Provider
+                value={{
+                  user: null,
+                  loading: false,
+                  login: vi.fn(),
+                  logout: vi.fn(),
+                  markOnboardingComplete: vi.fn(),
+                }}
+              >
+                <ProductDetailPage />
+              </AuthContext.Provider>
+            }
+          />
         </Routes>
       </MemoryRouter>,
     );
@@ -151,7 +167,7 @@ describe('marketplace discovery', () => {
       screen.getByRole('heading', { name: 'Related Silk' }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('button', { name: 'Cart coming soon' }),
-    ).toBeDisabled();
+      screen.getByRole('link', { name: 'Sign in as a Buyer to add to cart' }),
+    ).toHaveAttribute('href', '/sign-in');
   });
 });
