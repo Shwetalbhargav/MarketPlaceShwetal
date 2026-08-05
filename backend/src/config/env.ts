@@ -1,15 +1,29 @@
 import 'dotenv/config';
 import { z } from 'zod';
 
+const nodeEnv = z
+  .enum(['development', 'test', 'production'])
+  .default('development')
+  .parse(process.env.NODE_ENV);
+
+const requiredSecret =
+  nodeEnv === 'test'
+    ? z.string().min(16).default('test-only-secret-change-me')
+    : z.string().min(32);
+
 const envSchema = z.object({
   PORT: z.coerce.number().int().positive().max(65535).default(4000),
-  NODE_ENV: z
-    .enum(['development', 'test', 'production'])
-    .default('development'),
+  NODE_ENV: z.enum(['development', 'test', 'production']).default(nodeEnv),
   CLIENT_URL: z.string().url().default('http://localhost:5173'),
-  MONGODB_URI: z.string().optional(),
-  JWT_ACCESS_SECRET: z.string().optional(),
-  JWT_REFRESH_SECRET: z.string().optional(),
+  MONGODB_URI:
+    nodeEnv === 'test'
+      ? z.string().default('mongodb://127.0.0.1:27017/fabricflow-test')
+      : z.string().min(1),
+  JWT_ACCESS_SECRET: requiredSecret,
+  JWT_REFRESH_SECRET: requiredSecret,
+  JWT_ACCESS_TTL: z.string().default('15m'),
+  JWT_REFRESH_TTL_DAYS: z.coerce.number().int().positive().max(30).default(7),
+  COOKIE_NAME: z.string().min(1).default('fabricflow_refresh'),
   CLOUDINARY_CLOUD_NAME: z.string().optional(),
   CLOUDINARY_API_KEY: z.string().optional(),
   CLOUDINARY_API_SECRET: z.string().optional(),
