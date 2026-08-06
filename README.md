@@ -1,152 +1,139 @@
-# FabricFlow
+# FabricFlow v1.0.0
 
-FabricFlow is a responsive B2B fabric marketplace built with React, Express, MongoDB, and Node.js. It demonstrates the complete prototype workflow between textile Buyers and Suppliers: discovery, grounded AI assistance, cart and checkout, order tracking, catalog management, inventory, and simulated fulfillment.
+FabricFlow is a role-based B2B fabric marketplace. Buyers discover products, manage a cart, check out, track orders, and use a grounded assistant. Suppliers onboard a business, publish Cloudinary-backed products, manage inventory, and fulfill their portion of orders.
 
-## Product overview
+## Scope
 
-### Buyer experience
-
-- Public landing page and searchable marketplace
-- Category, fabric, color, Supplier, and price filters with shareable URLs
-- Product galleries, specifications, colors, price, MOQ, and stock
-- Buyer registration, email verification, login, logout, recovery, and onboarding
-- Persistent server-side cart with quantity, MOQ, and stock validation
-- No-payment checkout with shipping details, review, and confirmation
-- Buyer dashboard with profile, current orders, previous orders, and status tracking
-- Optional Hugging Face assistant for grounded recommendations, comparison, similar products, product questions, and voice interaction when supported
-
-### Supplier experience
-
-- Supplier registration and guided business onboarding
-- Editable business, contact, Indian address, hours, working days, categories, fabrics, and MOQ profile
-- Dashboard metrics for products, stock, inventory alerts, and orders
-- Product creation, editing, deletion, availability, inventory, and Cloudinary image management
-- Incoming order queue and Supplier-scoped order details
-- Enforced fulfillment flow: `pending` → `accepted` → `preparing` → `ready_for_dispatch` → `completed`
+Version 1.0.0 includes marketplace discovery, Buyer and Supplier onboarding, catalog and inventory management, cart/checkout, order tracking, role dashboards, and optional Hugging Face assistance. Payment processing, escrow, logistics/delivery integration, and administrative dashboards are explicitly out of scope.
 
 ## Architecture
 
-| Area | Technology |
-| --- | --- |
-| Frontend | React, Vite, TypeScript, React Router, Tailwind CSS |
-| Backend | Node.js, Express, TypeScript, Zod |
-| Database | MongoDB with Mongoose |
-| Media | Cloudinary |
-| AI | Hugging Face inference with database-grounded output |
-| Testing | Vitest, Supertest, Playwright, axe-core |
+```text
+Browser / Vercel (React + Vite + TypeScript)
+                  |
+                  | HTTPS REST /api + secure refresh cookie
+                  v
+Render (Express + TypeScript) ---- MongoDB Atlas
+          |                 \
+          |                  +---- Cloudinary product images
+          +----------------------- Hugging Face inference (optional)
+```
 
-The frontend and backend share typed feature boundaries while keeping authorization and ownership decisions on the server. Buyer and Supplier profiles use separate collections, and one Order contains immutable line snapshots plus Supplier-specific fulfillment records.
+The frontend keeps its access token in memory and uses a scoped HTTP-only refresh cookie. The backend validates request contracts with Zod, authorizes every owned resource, stores refresh-token hashes, and returns public projections rather than database documents.
 
-## Security and data integrity
+## Repository map
 
-- Short-lived JWT access tokens remain in frontend memory.
-- Rotating opaque refresh tokens are stored as SHA-256 hashes and delivered through HTTP-only cookies.
-- Buyer and Supplier routes enforce role-based access control.
-- Product, profile, cart, order, and fulfillment ownership is derived from the authenticated identity.
-- Checkout recalculates prices on the server, requires an idempotency key, decrements stock, creates the order, and clears the cart in a MongoDB transaction.
-- Supplier fulfillment updates enforce forward-only transitions and optimistic versions.
-- Uploaded images are MIME-signature checked; Cloudinary credentials and public IDs remain backend concerns.
-- The AI provider receives only bounded candidate data and may return ranked IDs. Product facts and links are reconstructed from MongoDB.
+```text
+backend/                 Express application, models, REST routes, scripts, tests
+frontend/                React application, feature modules, UI tests, Vercel config
+e2e/                     Playwright Buyer/Supplier and quality workflows
+docs/                    deployment, validation, and release documentation
+stitch_fabricflow_marketplace/  approved visual references and design tokens
+playwright.config.ts      disposable full-stack E2E environment
+render.yaml               Render Blueprint for the backend service
+```
+
+## Data model
+
+| Model | Purpose | Important relationships |
+| --- | --- | --- |
+| User | Identity, role, verification and hashed refresh sessions | One Buyer or Supplier profile |
+| BuyerProfile | Buyer contact and sourcing preferences | `userId` → User |
+| SupplierProfile | Business, address, schedule, categories and MOQ | `userId` → User |
+| Product | Supplier-owned fabric, images, price, MOQ and stock | `supplierId` → User |
+| Cart | One active Buyer cart with product snapshots | `buyerId` and product lines |
+| Order | Buyer order with supplier-specific fulfillment records | Buyer, products and Suppliers |
+
+## Prerequisites
+
+- Node.js **22.14.0** (`nvm use` reads `.nvmrc`)
+- npm from the Node.js distribution
+- MongoDB 7+ locally, or a MongoDB Atlas connection string
+- Chromium for Playwright (`npx playwright install chromium`)
+- Optional Cloudinary credentials for real uploads
+- Optional Hugging Face token; the app provides a deterministic fallback without one
 
 ## Local setup
 
-Node.js 22 is required.
-
 ```powershell
-cd E:\MarketPlace\frontend
-npm.cmd install
-Copy-Item .env.example .env
+nvm use
+npm ci
+npm.cmd --prefix backend ci
+npm.cmd --prefix frontend ci
+Copy-Item backend/.env.example backend/.env
+Copy-Item frontend/.env.example frontend/.env
 ```
 
-```powershell
-cd E:\MarketPlace\backend
-npm.cmd install
-Copy-Item .env.example .env
-```
-
-Configure `backend/.env`:
-
-```env
-PORT=4000
-NODE_ENV=development
-CLIENT_URL=http://localhost:5173
-MONGODB_URI=
-JWT_ACCESS_SECRET=
-JWT_REFRESH_SECRET=
-CLOUDINARY_CLOUD_NAME=
-CLOUDINARY_API_KEY=
-CLOUDINARY_API_SECRET=
-HF_TOKEN=
-HF_MODEL=HuggingFaceH4/zephyr-7b-beta
-HF_TIMEOUT_MS=8000
-HF_MAX_RETRIES=1
-SEED_SUPPLIER_EMAIL=
-```
-
-Both JWT secrets must contain at least 32 characters. Never commit `.env` files.
+Set `MONGODB_URI`, and generate two different secrets of at least 32 characters for `JWT_ACCESS_SECRET` and `JWT_REFRESH_SECRET`. Do not reuse examples in production.
 
 Run the applications in separate terminals:
 
 ```powershell
-cd E:\MarketPlace
 npm.cmd run dev:backend
-```
-
-```powershell
-cd E:\MarketPlace
 npm.cmd run dev:frontend
 ```
 
 - Frontend: `http://localhost:5173`
-- API: `http://localhost:4000`
-- Health: `http://localhost:4000/api/health`
+- API health: `http://localhost:4000/api/health`
 
-## Demo data
+## Environment summary
 
-The source images under `Images/` are uploaded to Cloudinary and referenced from MongoDB; they are not copied into the frontend bundle.
+The authoritative tables and production guidance are in [backend/README.md](backend/README.md), [frontend/README.md](frontend/README.md), and [docs/deployment.md](docs/deployment.md). Every required value has a placeholder in the corresponding `.env.example`.
 
-```powershell
-cd E:\MarketPlace\backend
-npm.cmd run seed:demo
-npm.cmd run seed:buyers
-```
+## Seed workflow
 
-`seed:demo` creates five verified Suppliers, profiles, 24 product groups, realistic price/MOQ/stock values, and 96 Cloudinary-backed images. `seed:buyers` creates five verified Buyers with profiles and current/completed mock orders. Both commands print newly generated local demo credentials; rerunning a command rotates the corresponding demo passwords.
-
-## Quality gates
+Seeding is intentionally separate from application startup. It uses private local environment values and never publishes passwords in documentation.
 
 ```powershell
-cd E:\MarketPlace
-npm.cmd run lint
-npm.cmd run typecheck
-npm.cmd run test
-npm.cmd run test:e2e
-npm.cmd run build
+npm.cmd --prefix backend run seed:demo
+npm.cmd --prefix backend run seed:buyers
+npm.cmd --prefix backend run seed:cleanup-catalog
 ```
 
-Run everything with:
+`seed:demo` creates deterministic Supplier/product data and reports locally generated test identities at execution time. `seed:buyers` creates Buyer/order fixtures. Treat its terminal output as sensitive and never paste it into public issues, screenshots, or committed files. `seed:fabrics` uploads from the configured local image directory for an already-onboarded `SEED_SUPPLIER_EMAIL`.
+
+## API summary
+
+| Prefix | Purpose |
+| --- | --- |
+| `GET /api/health` | service and database readiness |
+| `/api/auth` | registration, verification, login, refresh, logout and recovery |
+| `/api/profiles` | role onboarding, profiles and India location data |
+| `/api/marketplace` | public paginated product discovery |
+| `/api/products` | Supplier-owned product/image/inventory operations |
+| `/api/cart`, `/api/checkout` | Buyer cart and idempotent checkout |
+| `/api/orders`, `/api/supplier/orders` | role-scoped order lifecycle |
+| `/api/ai` | authenticated grounded assistant with fallback |
+
+## Validation
 
 ```powershell
 npm.cmd run validate
 ```
 
-Playwright starts isolated frontend and backend processes with an in-memory replica set. Stop other local FabricFlow servers before running E2E tests because the test configuration owns ports 4000 and 5173.
+This runs frontend/backend lint, strict TypeScript checks, unit/integration tests, Playwright against a disposable MongoDB replica set, and production builds. Individual commands and measured bundle information are in [docs/ui-quality-validation.md](docs/ui-quality-validation.md).
 
-## Important routes
+## Security posture
 
-| Route | Purpose |
-| --- | --- |
-| `/marketplace` | Public catalog and filters |
-| `/fabrics/:slug` | Product details |
-| `/buyer` | Buyer dashboard |
-| `/cart` and `/checkout` | Buyer purchase prototype |
-| `/orders` | Buyer current and previous orders |
-| `/supplier` | Supplier dashboard |
-| `/supplier/products` | Supplier catalog management |
-| `/supplier/inventory` | Inventory management |
-| `/supplier/orders` | Supplier fulfillment queue |
-| `/profile` | Role-specific profile settings |
+- Helmet security headers and disabled framework signature
+- explicit credentialed CORS allowlist and trusted-proxy setting
+- global and authentication-specific rate limits
+- 100 kB JSON limit and bounded image upload count/size/type
+- strict Zod validation plus operator/prototype-key rejection
+- Mongoose filter sanitization, trusted server-generated operators and ownership checks
+- short-lived signed access JWTs and rotated hashed refresh tokens in secure cookies
+- non-enumerating recovery and generic production error responses
+- no credentials required by CI/E2E
 
-## Prototype boundaries
+## Deployment and release
 
-FabricFlow does not process payments, calculate tax or freight, provide escrow, book couriers, or claim live delivery tracking. Order statuses simulate marketplace fulfillment only. Voice controls depend on browser support, and normal search/filtering remains available when Hugging Face or voice capabilities are unavailable.
+Follow [docs/deployment.md](docs/deployment.md) for MongoDB Atlas, Render, Vercel, domain/CORS changes, smoke checks, and rollback. See [docs/RELEASE_NOTES_v1.0.0.md](docs/RELEASE_NOTES_v1.0.0.md) for release scope, known limitations, and the tag plan. Configuration files prepare deployment but do not claim that a service has been deployed.
+
+## Troubleshooting
+
+- **Environment validation fails:** compare the local file with `.env.example`; secrets must be at least 32 characters.
+- **CORS or refresh fails:** ensure the exact frontend origin (scheme and hostname, no path) appears in `CLIENT_URL` or comma-separated `CLIENT_URLS`, and production runs behind HTTPS.
+- **Health is degraded:** verify Atlas network access, database credentials, and `MONGODB_URI` encoding.
+- **Uploads are unavailable:** configure all three Cloudinary values; automated tests use a stub.
+- **Assistant reports fallback:** confirm `HF_TOKEN`, model access and outbound connectivity; marketplace workflows remain usable.
+- **PowerShell blocks `npm.ps1`:** invoke `npm.cmd` as shown above.
