@@ -12,6 +12,7 @@ import { pathToFileURL } from 'node:url';
 import type { Types } from 'mongoose';
 import { Product } from '../features/products/product.model.js';
 import type { ImageStorage } from '../features/products/storage.js';
+import { canonicalCategory, canonicalColorFromName, canonicalFabricName, normalizeCatalogText } from './catalog-normalization.js';
 
 interface SeedOptions {
   rootDir: string;
@@ -31,8 +32,7 @@ async function walk(directory: string): Promise<string[]> {
   );
   return nested.flat();
 }
-const normalize = (value: string) =>
-  value.replace(/\.+$/, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+const normalize = normalizeCatalogText;
 const slug = (value: string) =>
   normalize(value)
     .toLowerCase()
@@ -43,10 +43,7 @@ export async function seedFabricCatalog(options: SeedOptions) {
   const everyPath = (await walk(options.rootDir)).filter((path) =>
     supported.has(extname(path).toLowerCase()),
   );
-  const selected = everyPath.filter((path) => {
-    const top = relative(options.rootDir, path).split(sep)[0]?.toLowerCase();
-    return top === 'cotton' || top === 'silk';
-  });
+  const selected = everyPath;
   const groups = new Map<string, string[]>();
   for (const path of selected) {
     const key = dirname(path);
@@ -63,9 +60,11 @@ export async function seedFabricCatalog(options: SeedOptions) {
   if (options.dryRun) return report;
   for (const [directory, paths] of groups) {
     const parts = relative(options.rootDir, directory).split(sep);
-    const category = normalize(parts[0] ?? 'Fabric');
-    const fabricType = normalize(parts.at(-1) ?? category);
-    const productSlug = slug(`${category}-${fabricType}`);
+    const rawCategory = normalize(parts[0] ?? 'Fabric');
+    const rawFabricType = normalize(parts.at(-1) ?? rawCategory);
+    const category = canonicalCategory(rawCategory);
+    const fabricType = canonicalFabricName(rawFabricType);
+    const productSlug = slug(`${rawCategory}-${rawFabricType}`);
     const existing = await Product.findOne({
       supplierId: options.supplierId,
       slug: productSlug,
@@ -86,7 +85,7 @@ export async function seedFabricCatalog(options: SeedOptions) {
         uploaded.push(stored.publicId);
         images.push({
           ...stored,
-          altText: `${fabricType} fabric in ${normalize(basename(path, extname(path)).split('-').at(-1) ?? 'color')}`,
+          altText: `${fabricType} fabric in ${canonicalColorFromName(basename(path, extname(path)))}`,
           primary: images.length === 0,
           order: images.length,
         });
@@ -100,11 +99,7 @@ export async function seedFabricCatalog(options: SeedOptions) {
             category,
             fabricType,
             description: `Supplied ${fabricType} fabric suitable for professional textile sourcing.`,
-            colors: paths.map((path) =>
-              normalize(
-                basename(path, extname(path)).split('-').at(-1) ?? 'Natural',
-              ),
-            ),
+            colors: [...new Set(paths.map((path) => canonicalColorFromName(basename(path, extname(path)))))],
             specifications: { source: 'FabricFlow supplied catalog' },
             price: 1,
             unit: 'meter',

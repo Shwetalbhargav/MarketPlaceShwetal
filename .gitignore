@@ -10,3 +10,5 @@ coverage/
 .vscode/
 .docx-work/
 /Images/
+playwright-report/
+test-results/
