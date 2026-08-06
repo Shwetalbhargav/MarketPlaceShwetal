@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import mongoose, { type Model } from 'mongoose';
 import { ZodError, type ZodType } from 'zod';
+import { City, State } from 'country-state-city';
 import { authenticate } from '../auth/auth.middleware.js';
 import { User } from '../auth/user.model.js';
 import {
@@ -19,6 +20,18 @@ import {
 
 export const profileRouter = Router();
 profileRouter.use(authenticate);
+
+profileRouter.get('/locations/india/states', (_request, response) => {
+  response.setHeader('Cache-Control', 'private, max-age=86400');
+  response.json({ states: State.getStatesOfCountry('IN').map(({ isoCode, name }) => ({ code: isoCode, name })) });
+});
+profileRouter.get('/locations/india/cities', (request, response) => {
+  const stateCode = String(request.query.state ?? '').toUpperCase();
+  const valid = State.getStatesOfCountry('IN').some((state) => state.isoCode === stateCode);
+  if (!valid) return response.status(422).json({ error: { code: 'INVALID_STATE', message: 'Choose a valid Indian state or union territory' } });
+  response.setHeader('Cache-Control', 'private, max-age=86400');
+  response.json({ cities: City.getCitiesOfState('IN', stateCode).map(({ name }) => name) });
+});
 
 const fields = (error: ZodError) =>
   Object.fromEntries(

@@ -48,10 +48,12 @@ const supplierProfile = {
     postalCode: '395001',
     country: 'India',
   },
-  operatingHours: '9 to 6',
+  operatingHours: '09:00 AM - 06:00 PM',
+  workingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
   categories: ['Silk'],
   fabricsOffered: ['Raw silk'],
   defaultMoq: 50,
+  defaultMoqUnit: 'meter',
   businessInformation: '',
 };
 
@@ -93,7 +95,7 @@ describe('role onboarding', () => {
     await user.click(screen.getByRole('button', { name: 'Save and continue' }));
     await user.click(screen.getByRole('button', { name: 'Complete profile' }));
     expect(
-      await screen.findByRole('heading', { name: 'Marketplace' }),
+      await screen.findByRole('heading', { name: 'Buyer dashboard' }),
     ).toBeInTheDocument();
   });
 
@@ -102,6 +104,12 @@ describe('role onboarding', () => {
     fetchMock
       .mockImplementationOnce(() =>
         json({ role: 'supplier', complete: false, profile: supplierProfile }),
+      )
+      .mockImplementationOnce(() =>
+        json({ states: [{ code: 'GJ', name: 'Gujarat' }] }),
+      )
+      .mockImplementationOnce(() =>
+        json({ cities: ['Surat'] }),
       )
       .mockImplementationOnce(() =>
         json({ role: 'supplier', complete: false, profile: supplierProfile }),

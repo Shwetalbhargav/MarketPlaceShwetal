@@ -23,9 +23,11 @@ export interface SupplierProfile {
     country: string;
   };
   operatingHours: string;
+  workingDays: string[];
   categories: string[];
   fabricsOffered: string[];
   defaultMoq: number;
+  defaultMoqUnit: string;
   businessInformation: string;
 }
 export type RoleProfile = BuyerProfile | SupplierProfile;

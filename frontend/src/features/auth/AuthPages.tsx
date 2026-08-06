@@ -28,7 +28,7 @@ export function SignInPage() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const from = (location.state as { from?: string } | null)?.from ?? '/';
+  const from = (location.state as { from?: string } | null)?.from;
   async function submit(event: FormEvent) {
     event.preventDefault();
     if (busy) return;
@@ -36,7 +36,7 @@ export function SignInPage() {
     setError('');
     try {
       const user = await login(email, password);
-      navigate(user.onboardingComplete ? from : '/onboarding', {
+      navigate(user.onboardingComplete ? (from && from !== '/sign-in' ? from : `/${user.role}`) : '/onboarding', {
         replace: true,
       });
     } catch (caught) {
@@ -57,6 +57,10 @@ export function SignInPage() {
       title="Sign in to FabricFlow"
       description="Access your buyer or supplier workspace."
     >
+      <div className="mb-5 rounded-lg bg-forest/5 p-4 text-sm text-ink/75">
+        <strong className="block text-forest">One account, one role-specific workspace</strong>
+        Sign in with a Buyer account for the Buyer dashboard, or a Supplier account for catalog, inventory, and fulfillment tools.
+      </div>
       <form onSubmit={submit} className="space-y-5">
         <ErrorMessage message={error} />
         <label className="block font-semibold">

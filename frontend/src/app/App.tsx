@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Link, Route, Routes } from 'react-router-dom';
+import { lazy, Suspense, useCallback, useEffect, useState, type ComponentType } from 'react';
+import { Link, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { AuthProvider } from '../features/auth/AuthContext';
 import {
   AccessRestrictedPage,
@@ -17,32 +17,29 @@ import {
   ProtectedRoute,
   SupplierRoute,
 } from '../features/auth/guards';
-import { OnboardingPage, ProfilePage } from '../features/profiles/ProfilePages';
-import {
-  InventoryPage,
-  ProductFormPage,
-  ProductManagementPage,
-  SupplierDashboard,
-} from '../features/products/ProductPages';
-import {
-  MarketplaceLandingPage,
-  MarketplacePage,
-  ProductDetailPage,
-} from '../features/marketplace/MarketplacePages';
 import { useAuth } from '../features/auth/auth-context';
 import { commerceApi } from '../features/commerce/commerce.api';
-import {
-  CartPage,
-  CheckoutPage,
-  OrderConfirmationPage,
-} from '../features/commerce/CommercePages';
-import {
-  BuyerOrderDetailPage,
-  BuyerOrdersPage,
-  SupplierOrderDetailPage,
-  SupplierOrdersPage,
-} from '../features/commerce/OrderManagementPages';
 import { AssistantPanel } from '../features/assistant/AssistantPanel';
+import { AppErrorBoundary, MaintenancePage, NotFoundPage, OfflinePage, SystemErrorPage, SystemSignals } from '../features/system/SystemPages';
+
+const named = <T extends Record<string, unknown>, K extends keyof T>(loader: () => Promise<T>, key: K) => lazy(async () => ({ default: (await loader())[key] as ComponentType }));
+const MarketplaceLandingPage = named(() => import('../features/marketplace/MarketplacePages'), 'MarketplaceLandingPage');
+const MarketplacePage = named(() => import('../features/marketplace/MarketplacePages'), 'MarketplacePage');
+const ProductDetailPage = named(() => import('../features/marketplace/MarketplacePages'), 'ProductDetailPage');
+const OnboardingPage = named(() => import('../features/profiles/ProfilePages'), 'OnboardingPage');
+const ProfilePage = named(() => import('../features/profiles/ProfilePages'), 'ProfilePage');
+const SupplierDashboard = named(() => import('../features/products/ProductPages'), 'SupplierDashboard');
+const ProductManagementPage = named(() => import('../features/products/ProductPages'), 'ProductManagementPage');
+const ProductFormPage = named(() => import('../features/products/ProductPages'), 'ProductFormPage');
+const InventoryPage = named(() => import('../features/products/ProductPages'), 'InventoryPage');
+const CartPage = named(() => import('../features/commerce/CommercePages'), 'CartPage');
+const CheckoutPage = named(() => import('../features/commerce/CommercePages'), 'CheckoutPage');
+const OrderConfirmationPage = named(() => import('../features/commerce/CommercePages'), 'OrderConfirmationPage');
+const BuyerOrdersPage = named(() => import('../features/commerce/OrderManagementPages'), 'BuyerOrdersPage');
+const BuyerDashboardPage = named(() => import('../features/commerce/BuyerDashboardPage'), 'BuyerDashboardPage');
+const BuyerOrderDetailPage = named(() => import('../features/commerce/OrderManagementPages'), 'BuyerOrderDetailPage');
+const SupplierOrdersPage = named(() => import('../features/commerce/OrderManagementPages'), 'SupplierOrdersPage');
+const SupplierOrderDetailPage = named(() => import('../features/commerce/OrderManagementPages'), 'SupplierOrderDetailPage');
 
 function CartLink() {
   const { user } = useAuth();
@@ -64,22 +61,38 @@ function CartLink() {
   ) : null;
 }
 
-function OrderLinks() {
-  const { user } = useAuth();
-  if (!user?.onboardingComplete) return null;
-  return user.role === 'buyer' ? (
-    <Link to="/orders">Orders</Link>
-  ) : (
-    <Link to="/supplier/orders">Orders</Link>
-  );
+function AccountNavigation() {
+  const { user, loading, logout } = useAuth();
+  const navigate = useNavigate();
+  if (loading) return null;
+  if (!user) return <Link to="/sign-in">Sign in</Link>;
+  const dashboard = user.role === 'buyer' ? '/buyer' : '/supplier';
+  const orders = user.role === 'buyer' ? '/orders' : '/supplier/orders';
+  return <>
+    <span className="rounded-full bg-terracotta/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-terracotta">{user.role} account</span>
+    <Link to={dashboard}>Dashboard</Link>
+    <Link to="/profile">Profile settings</Link>
+    <Link to={orders}>Orders</Link>
+    <button className="font-semibold text-forest/70 underline" onClick={async () => { await logout(); navigate('/sign-in', { replace: true }); }}>Log out</button>
+  </>;
 }
 
 export function App() {
+  const location = useLocation();
+  const maintenance = import.meta.env.VITE_MAINTENANCE_MODE === 'true';
   return (
     <AuthProvider>
-      <div className="flex min-h-screen min-w-0 flex-col bg-surface text-ink">
+      <AppErrorBoundary key={location.pathname}>
+      <div className="flex min-h-screen min-w-0 flex-col overflow-x-clip bg-surface text-ink">
         <a
           href="#main-content"
+          onClick={() =>
+            requestAnimationFrame(() => {
+              const main = document.getElementById('main-content');
+              if (main) main.tabIndex = -1;
+              main?.focus();
+            })
+          }
           className="sr-only z-50 bg-white p-3 focus:not-sr-only focus:absolute focus:left-4 focus:top-4"
         >
           Skip to content
@@ -87,7 +100,7 @@ export function App() {
         <header className="border-b border-forest/10 bg-white">
           <nav
             aria-label="Primary navigation"
-            className="mx-auto flex w-full max-w-content items-center justify-between px-4 py-5 sm:px-6"
+            className="mx-auto flex w-full max-w-content flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-5"
           >
             <Link
               to="/"
@@ -95,14 +108,15 @@ export function App() {
             >
               FabricFlow
             </Link>
-            <div className="flex items-center gap-4 text-sm font-semibold text-forest/70">
+            <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1 text-sm font-semibold text-forest/70">
               <Link to="/marketplace">Marketplace</Link>
-              <OrderLinks />
               <CartLink />
-              <Link to="/sign-in">Sign in</Link>
+              <AccountNavigation />
             </div>
           </nav>
         </header>
+        <SystemSignals />
+        {maintenance ? <MaintenancePage /> : <Suspense fallback={<main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-content flex-1 px-4 py-12" aria-live="polite"><div className="animate-pulse space-y-4" role="status" aria-label="Loading page"><div className="h-10 w-2/3 bg-forest/10" /><div className="h-5 w-full bg-forest/10" /><div className="h-64 w-full bg-forest/10" /></div></main>}>
         <Routes>
           <Route path="/" element={<MarketplaceLandingPage />} />
           <Route path="/marketplace" element={<MarketplacePage />} />
@@ -145,6 +159,9 @@ export function App() {
           <Route path="/account-status" element={<AccountStatusPage />} />
           <Route path="/access-restricted" element={<AccessRestrictedPage />} />
           <Route path="/session-expired" element={<SessionExpiredPage />} />
+          <Route path="/offline" element={<OfflinePage />} />
+          <Route path="/system-error" element={<SystemErrorPage />} />
+          <Route path="/maintenance" element={<MaintenancePage />} />
           <Route
             path="/onboarding"
             element={
@@ -165,7 +182,7 @@ export function App() {
             path="/buyer"
             element={
               <BuyerRoute>
-                <MarketplacePage />
+                <BuyerDashboardPage />
               </BuyerRoute>
             }
           />
@@ -211,13 +228,15 @@ export function App() {
           />
           <Route path="/supplier/orders" element={<SupplierRoute><SupplierOrdersPage /></SupplierRoute>} />
           <Route path="/supplier/orders/:orderNumber" element={<SupplierRoute><SupplierOrderDetailPage /></SupplierRoute>} />
-          <Route path="*" element={<SessionExpiredPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
+        </Suspense>}
         <AssistantPanel />
         <footer className="border-t border-forest/10 px-4 py-5 text-center text-sm text-ink/65">
           Built for the fabric trade.
         </footer>
       </div>
+      </AppErrorBoundary>
     </AuthProvider>
   );
 }

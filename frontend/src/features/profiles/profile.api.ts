@@ -2,6 +2,8 @@ import { apiRequest } from '../auth/api';
 import type { ProfileResponse, RoleProfile } from './profile.types';
 
 export const profileApi = {
+  indiaStates: () => apiRequest<{ states: { code: string; name: string }[] }>('/profiles/locations/india/states'),
+  indiaCities: (state: string) => apiRequest<{ cities: string[] }>(`/profiles/locations/india/cities?state=${encodeURIComponent(state)}`),
   onboarding: () => apiRequest<ProfileResponse>('/profiles/onboarding'),
   saveProgress: (profile: Partial<RoleProfile>) =>
     apiRequest<ProfileResponse>('/profiles/onboarding', {

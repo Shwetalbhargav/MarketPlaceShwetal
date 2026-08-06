@@ -52,9 +52,11 @@ const supplierProfile = {
     country: 'India',
   },
   operatingHours: '09:00-18:00',
+  workingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
   categories: ['Silk'],
   fabricsOffered: ['Raw silk'],
   defaultMoq: 50,
+  defaultMoqUnit: 'meter',
   businessInformation: 'Family operated',
 };
 
