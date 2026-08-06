@@ -29,4 +29,4 @@ Live Cloudinary and Hugging Face checks are deliberately outside automated suite
 
 - Offline support detects loss and offers recovery; it does not provide a service-worker-backed offline catalog.
 - Catalog cache headers favor navigation performance and may display public inventory for up to 30 seconds before revalidation.
-- The repository declares Node.js 22. Local validation was performed on the available Node.js 24 runtime, which emitted an engine warning during installation but completed successfully.
+- The primary workspace used the available Node.js 24 runtime. The v1.0.0 clean-clone rehearsal additionally used the exact pinned Node.js 22.14.0 portable runtime and passed the full validation command.
