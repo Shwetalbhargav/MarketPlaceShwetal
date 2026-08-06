@@ -15,6 +15,10 @@ const envSchema = z.object({
   PORT: z.coerce.number().int().positive().max(65535).default(4000),
   NODE_ENV: z.enum(['development', 'test', 'production']).default(nodeEnv),
   CLIENT_URL: z.string().url().default('http://localhost:5173'),
+  CLIENT_URLS: z.string().optional(),
+  TRUST_PROXY: z.coerce.number().int().min(0).max(2).default(0),
+  API_RATE_LIMIT: z.coerce.number().int().min(10).max(10_000).default(300),
+  AUTH_RATE_LIMIT: z.coerce.number().int().min(5).max(1_000).default(20),
   MONGODB_URI:
     nodeEnv === 'test'
       ? z.string().default('mongodb://127.0.0.1:27017/fabricflow-test')
@@ -42,3 +46,8 @@ if (!result.success) {
 }
 
 export const env = result.data;
+
+export const allowedClientOrigins = [
+  env.CLIENT_URL,
+  ...(env.CLIENT_URLS?.split(',') ?? []),
+].map((origin) => new URL(origin.trim()).origin);
