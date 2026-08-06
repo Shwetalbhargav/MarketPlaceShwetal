@@ -29,9 +29,11 @@ export interface SupplierProfileDocument extends ProfileBase {
     country?: string;
   };
   operatingHours?: string;
+  workingDays?: string[];
   categories?: string[];
   fabricsOffered?: string[];
   defaultMoq?: number;
+  defaultMoqUnit?: string;
   businessInformation?: string;
 }
 
@@ -78,9 +80,11 @@ const supplierProfileSchema = new Schema<SupplierProfileDocument>(
       country: String,
     },
     operatingHours: String,
+    workingDays: [String],
     categories: [String],
     fabricsOffered: [String],
     defaultMoq: Number,
+    defaultMoqUnit: String,
     businessInformation: String,
     completedAt: Date,
   },

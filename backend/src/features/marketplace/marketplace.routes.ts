@@ -9,6 +9,13 @@ import {
 
 export const marketplaceRouter = Router();
 
+// Public catalog reads are safe to reuse briefly. Revalidation keeps inventory
+// reasonably fresh while avoiding duplicate facet/search requests on navigation.
+marketplaceRouter.use((_request, response, next) => {
+  response.setHeader('Cache-Control', 'public, max-age=30, stale-while-revalidate=120');
+  next();
+});
+
 const escapeRegex = (value: string) =>
   value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const publicMatch = { available: true, stock: { $gt: 0 } };

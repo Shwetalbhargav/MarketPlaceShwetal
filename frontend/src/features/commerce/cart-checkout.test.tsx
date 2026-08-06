@@ -121,12 +121,12 @@ describe('Buyer cart and checkout', () => {
     const user = userEvent.setup();
     await screen.findByRole('heading', { name: 'Shipping address' });
     for (const [label, value] of [
-      ['recipient', 'Buyer Contact'],
-      ['line1', '10 Textile Road'],
-      ['city', 'Ahmedabad'],
-      ['state', 'Gujarat'],
-      ['postal Code', '380001'],
-      ['phone', '9000000000'],
+      ['Recipient', 'Buyer Contact'],
+      ['Address line 1', '10 Textile Road'],
+      ['City', 'Ahmedabad'],
+      ['State', 'Gujarat'],
+      ['Postal code', '380001'],
+      ['Phone', '9000000000'],
     ])
       await user.type(screen.getByLabelText(label), value);
     const button = screen.getByRole('button', { name: 'Place order' });

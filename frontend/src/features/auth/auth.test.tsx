@@ -86,4 +86,23 @@ describe('auth screens and guards', () => {
       ).toBeInTheDocument(),
     );
   });
+
+  it('shows Buyer role navigation, profile settings, dashboard, and logout', async () => {
+    fetchMock.mockImplementation((input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      if (url.endsWith('/auth/refresh')) return Promise.resolve(new Response(JSON.stringify({ accessToken: 'token' }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+      if (url.endsWith('/auth/me')) return Promise.resolve(new Response(JSON.stringify({ user: { id: 'buyer-1', email: 'buyer@example.com', role: 'buyer', verified: true, accountStatus: 'active', onboardingComplete: true } }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+      if (url.endsWith('/profiles/me')) return Promise.resolve(new Response(JSON.stringify({ role: 'buyer', profile: { businessType: 'Fashion studio' } }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+      if (url.includes('/orders?view=')) return Promise.resolve(new Response(JSON.stringify({ items: [], pagination: { page: 1, limit: 10, total: 0, pages: 0 } }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+      if (url.endsWith('/cart')) return Promise.resolve(new Response(JSON.stringify({ cart: { lines: [], subtotal: 0, total: 0 } }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+      if (url.endsWith('/auth/logout') && init?.method === 'POST') return Promise.resolve(new Response(null, { status: 204 }));
+      return Promise.resolve(new Response('{}', { status: 404 }));
+    });
+    render(<MemoryRouter initialEntries={['/buyer']}><App /></MemoryRouter>);
+    expect(await screen.findByText(/buyer account/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Dashboard' })).toHaveAttribute('href', '/buyer');
+    expect(screen.getByRole('link', { name: 'Profile settings' })).toHaveAttribute('href', '/profile');
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Log out' }));
+    expect(await screen.findByRole('heading', { name: 'Sign in to FabricFlow' })).toBeInTheDocument();
+  });
 });

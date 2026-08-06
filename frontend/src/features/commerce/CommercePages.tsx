@@ -312,7 +312,17 @@ export function CheckoutPage() {
                   className={`font-semibold ${field === 'line1' || field === 'line2' ? 'sm:col-span-2' : ''}`}
                   key={field}
                 >
-                  {field.replace(/([A-Z])/g, ' $1')}
+                  {{
+                    recipient: 'Recipient',
+                    company: 'Company (optional)',
+                    line1: 'Address line 1',
+                    line2: 'Address line 2 (optional)',
+                    city: 'City',
+                    state: 'State',
+                    postalCode: 'Postal code',
+                    country: 'Country',
+                    phone: 'Phone',
+                  }[field]}
                   <input
                     className={inputClass}
                     onChange={(event) => change(field, event.target.value)}

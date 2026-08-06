@@ -1,8 +1,9 @@
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import express from 'express';
+import helmet from 'helmet';
 import { pinoHttp } from 'pino-http';
-import { env } from './config/env.js';
+import { allowedClientOrigins, env } from './config/env.js';
 import { healthRouter } from './features/health/health.routes.js';
 import { authRouter } from './features/auth/auth.routes.js';
 import { profileRouter } from './features/profiles/profile.routes.js';
@@ -16,15 +17,25 @@ import { logger } from './lib/logger.js';
 import { buyerOrderRouter, supplierOrderRouter } from './features/commerce/order-management.routes.js';
 import { errorHandler, notFoundHandler } from './middleware/errors.js';
 import { createAiRouter } from './features/ai/ai.routes.js';
+import { apiRateLimit, authRateLimit, rejectUnsafeInput } from './middleware/security.js';
 
 export function createApp() {
   const app = express();
+  app.set('trust proxy', env.TRUST_PROXY);
   app.disable('x-powered-by');
   app.use(pinoHttp({ logger }));
-  app.use(cors({ origin: env.CLIENT_URL, credentials: true }));
+  app.use(helmet());
+  app.use(cors({
+    credentials: true,
+    origin(origin, callback) {
+      if (!origin || allowedClientOrigins.includes(origin)) return callback(null, true);
+      return callback(null, false);
+    },
+  }));
   app.use(express.json({ limit: '100kb' }));
   app.use(cookieParser());
-  app.use('/api/auth', authRouter);
+  app.use('/api', apiRateLimit, rejectUnsafeInput);
+  app.use('/api/auth', authRateLimit, authRouter);
   app.use('/api/profiles', profileRouter);
   app.use('/api/products', productRouter);
   app.use('/api/marketplace', marketplaceRouter);

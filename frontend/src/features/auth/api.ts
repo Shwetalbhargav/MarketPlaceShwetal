@@ -67,7 +67,16 @@ export async function apiRequest<T>(
     (await refreshOnce())
   )
     return apiRequest<T>(path, init, false);
-  if (!response.ok) throw await parseError(response);
+  if (!response.ok) {
+    const error = await parseError(response);
+    if (
+      response.status === 401 &&
+      path !== '/auth/refresh' &&
+      (allowRefresh || headers.has('Authorization'))
+    )
+      window.dispatchEvent(new Event('auth:session-expired'));
+    throw error;
+  }
   return response.status === 204
     ? (undefined as T)
     : ((await response.json()) as T);

@@ -41,9 +41,11 @@ export const supplierProfileSchema = z
       })
       .strict(),
     operatingHours: shortText,
+    workingDays: z.array(z.enum(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'])).min(1).max(7),
     categories: textList,
     fabricsOffered: textList,
     defaultMoq: z.number().int().positive().max(1_000_000),
+    defaultMoqUnit: z.enum(['meter', 'yard', 'kilogram', 'roll', 'piece']),
     businessInformation: optionalText,
   })
   .strict();

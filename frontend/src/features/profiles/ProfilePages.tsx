@@ -25,11 +25,13 @@ const supplierInitial: SupplierProfile = {
   businessType: '',
   contactName: '',
   phone: '',
-  address: { street: '', city: '', region: '', postalCode: '', country: '' },
-  operatingHours: '',
+  address: { street: '', city: '', region: '', postalCode: '', country: 'India' },
+  operatingHours: '09:00 AM - 05:00 PM',
+  workingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
   categories: [],
   fabricsOffered: [],
   defaultMoq: 0,
+  defaultMoqUnit: 'meter',
   businessInformation: '',
 };
 const list = (value: string) =>
@@ -41,6 +43,35 @@ const messageOf = (error: unknown) =>
   error instanceof ApiError
     ? error.message
     : 'Unable to save your profile. Please try again.';
+
+const fabricCategories = ['Cotton', 'Linen', 'Polyester', 'Rayon / Viscose', 'Silk', 'Wool'];
+const weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const timeOptions = Array.from({ length: 24 }, (_, index) => {
+  const hour = index % 12 || 12;
+  return `${String(hour).padStart(2, '0')}:00 ${index < 12 ? 'AM' : 'PM'}`;
+});
+const selectedHours = (value: string) => {
+  const [opening, closing] = value.split(' - ');
+  return {
+    opening: timeOptions.includes(opening ?? '') ? opening! : '09:00 AM',
+    closing: timeOptions.includes(closing ?? '') ? closing! : '05:00 PM',
+  };
+};
+
+function useIndiaLocations(region: string, enabled: boolean) {
+  const [states, setStates] = useState<{ code: string; name: string }[]>([]);
+  const [cities, setCities] = useState<string[]>([]);
+  useEffect(() => {
+    if (!enabled) return;
+    profileApi.indiaStates().then((result) => setStates(result.states ?? [])).catch(() => setStates([]));
+  }, [enabled]);
+  useEffect(() => {
+    const code = states.find((state) => state.name === region)?.code;
+    if (!enabled || !code) { setCities([]); return; }
+    profileApi.indiaCities(code).then((result) => setCities(result.cities ?? [])).catch(() => setCities([]));
+  }, [enabled, region, states]);
+  return { states, cities };
+}
 
 function Field({
   label,
@@ -68,6 +99,14 @@ function Field({
     </label>
   );
 }
+
+function SelectField({ label, value, options, onChange }: { label: string; value: string; options: { value: string; label: string }[]; onChange(value: string): void }) {
+  return <label className="block font-semibold">{label}<select className={inputClass} value={value} onChange={(event) => onChange(event.target.value)} required><option value="" disabled>Select {label.toLowerCase()}</option>{options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>;
+}
+
+function CheckboxGroup({ label, values, options, onChange }: { label: string; values: string[]; options: string[]; onChange(values: string[]): void }) {
+  return <fieldset><legend className="font-semibold">{label}</legend><div className="mt-2 grid grid-cols-2 gap-3 rounded-lg border border-forest/20 p-4 sm:grid-cols-3">{options.map((option) => <label className="flex items-center gap-2" key={option}><input type="checkbox" checked={values.includes(option)} onChange={(event) => onChange(event.target.checked ? [...values, option] : values.filter((value) => value !== option))} />{option}</label>)}</div></fieldset>;
+}
 function StepHeader({ step }: { step: number }) {
   return (
     <div>
@@ -94,6 +133,8 @@ export function OnboardingPage() {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const supplierRegion = (profile as Partial<SupplierProfile>).address?.region ?? '';
+  const locations = useIndiaLocations(supplierRegion, user?.role === 'supplier' && !loading);
   useEffect(() => {
     profileApi
       .onboarding()
@@ -121,13 +162,45 @@ export function OnboardingPage() {
   if (user.onboardingComplete) return <Navigate to={`/${user.role}`} replace />;
   const buyer = profile as BuyerProfile;
   const supplier = profile as SupplierProfile;
+  function progressPayload(): Partial<RoleProfile> {
+    if (user!.role === 'buyer') {
+      if (step === 0)
+        return {
+          businessType: buyer.businessType,
+          industry: buyer.industry,
+        };
+      return {
+        businessType: buyer.businessType,
+        industry: buyer.industry,
+        categoriesOfInterest: buyer.categoriesOfInterest,
+        preferredFabrics: buyer.preferredFabrics,
+        typicalOrderQuantity: buyer.typicalOrderQuantity,
+      };
+    }
+    if (step === 0)
+      return {
+        businessName: supplier.businessName,
+        businessType: supplier.businessType,
+        contactName: supplier.contactName,
+        phone: supplier.phone,
+      };
+    return {
+      businessName: supplier.businessName,
+      businessType: supplier.businessType,
+      contactName: supplier.contactName,
+      phone: supplier.phone,
+      address: supplier.address,
+      operatingHours: supplier.operatingHours,
+      workingDays: supplier.workingDays,
+    };
+  }
   async function next(event: FormEvent) {
     event.preventDefault();
     if (busy) return;
     setBusy(true);
     setError('');
     try {
-      await profileApi.saveProgress(profile);
+      await profileApi.saveProgress(progressPayload());
       setStep((value) => Math.min(value + 1, 2));
     } catch (caught) {
       setError(messageOf(caught));
@@ -294,26 +367,6 @@ export function OnboardingPage() {
               />
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field
-                  label="City"
-                  value={supplier.address.city}
-                  onChange={(value) =>
-                    setProfile({
-                      ...supplier,
-                      address: { ...supplier.address, city: value },
-                    })
-                  }
-                />
-                <Field
-                  label="Region"
-                  value={supplier.address.region}
-                  onChange={(value) =>
-                    setProfile({
-                      ...supplier,
-                      address: { ...supplier.address, region: value },
-                    })
-                  }
-                />
-                <Field
                   label="Postal code"
                   value={supplier.address.postalCode}
                   onChange={(value) =>
@@ -323,35 +376,45 @@ export function OnboardingPage() {
                     })
                   }
                 />
-                <Field
-                  label="Country"
-                  value={supplier.address.country}
+                <SelectField
+                  label="State / Union territory"
+                  value={supplier.address.region}
+                  options={locations.states.map((state) => ({ value: state.name, label: state.name }))}
                   onChange={(value) =>
                     setProfile({
                       ...supplier,
-                      address: { ...supplier.address, country: value },
+                      address: { ...supplier.address, region: value, city: '' },
                     })
                   }
                 />
+                <SelectField
+                  label="City"
+                  value={supplier.address.city}
+                  options={locations.cities.map((city) => ({ value: city, label: city }))}
+                  onChange={(value) =>
+                    setProfile({
+                      ...supplier,
+                      address: { ...supplier.address, city: value },
+                    })
+                  }
+                />
+                <SelectField
+                  label="Country"
+                  value={supplier.address.country}
+                  options={[{ value: 'India', label: 'India' }]}
+                  onChange={(value) => setProfile({ ...supplier, address: { ...supplier.address, country: value } })}
+                />
               </div>
-              <Field
-                label="Operating hours"
-                value={supplier.operatingHours}
-                onChange={(value) =>
-                  setProfile({ ...supplier, operatingHours: value })
-                }
-              />
+              <div className="grid gap-5 sm:grid-cols-2">
+                <SelectField label="Opening time" value={selectedHours(supplier.operatingHours).opening} options={timeOptions.map((time) => ({ value: time, label: time }))} onChange={(value) => setProfile({ ...supplier, operatingHours: `${value} - ${selectedHours(supplier.operatingHours).closing}` })} />
+                <SelectField label="Closing time" value={selectedHours(supplier.operatingHours).closing} options={timeOptions.map((time) => ({ value: time, label: time }))} onChange={(value) => setProfile({ ...supplier, operatingHours: `${selectedHours(supplier.operatingHours).opening} - ${value}` })} />
+              </div>
+              <CheckboxGroup label="Working days" values={supplier.workingDays ?? []} options={weekdays} onChange={(workingDays) => setProfile({ ...supplier, workingDays })} />
             </>
           )}
           {user.role === 'supplier' && step === 2 && (
             <>
-              <Field
-                label="Categories (comma separated)"
-                value={supplier.categories.join(', ')}
-                onChange={(value) =>
-                  setProfile({ ...supplier, categories: list(value) })
-                }
-              />
+              <CheckboxGroup label="Categories" values={supplier.categories} options={fabricCategories} onChange={(categories) => setProfile({ ...supplier, categories })} />
               <Field
                 label="Fabrics offered (comma separated)"
                 value={supplier.fabricsOffered.join(', ')}
@@ -359,14 +422,7 @@ export function OnboardingPage() {
                   setProfile({ ...supplier, fabricsOffered: list(value) })
                 }
               />
-              <Field
-                label="Default minimum order quantity"
-                type="number"
-                value={supplier.defaultMoq || ''}
-                onChange={(value) =>
-                  setProfile({ ...supplier, defaultMoq: Number(value) })
-                }
-              />
+              <div className="grid gap-5 sm:grid-cols-2"><Field label="Default minimum order quantity" type="number" value={supplier.defaultMoq || ''} onChange={(value) => setProfile({ ...supplier, defaultMoq: Number(value) })} /><SelectField label="Measurement" value={supplier.defaultMoqUnit ?? 'meter'} options={['meter', 'yard', 'kilogram', 'roll', 'piece'].map((unit) => ({ value: unit, label: `${unit[0]!.toUpperCase()}${unit.slice(1)}${unit === 'kilogram' ? ' (kg)' : ''}` }))} onChange={(defaultMoqUnit) => setProfile({ ...supplier, defaultMoqUnit })} /></div>
               <Field
                 label="Optional business information"
                 value={supplier.businessInformation}
@@ -413,6 +469,8 @@ export function ProfilePage() {
   const [profile, setProfile] = useState<Partial<RoleProfile> | null>(null);
   const [editing, setEditing] = useState(false);
   const [error, setError] = useState('');
+  const profileRegion = (profile as Partial<SupplierProfile> | null)?.address?.region ?? '';
+  const locations = useIndiaLocations(profileRegion, user?.role === 'supplier');
   useEffect(() => {
     profileApi
       .me()
@@ -420,9 +478,31 @@ export function ProfilePage() {
       .catch((caught) => setError(messageOf(caught)));
   }, []);
   if (!user) return null;
+  const role = user.role;
+  const supplierEdit: SupplierProfile = {
+    ...supplierInitial,
+    ...(profile as Partial<SupplierProfile> | null),
+    address: { ...supplierInitial.address, ...(profile as Partial<SupplierProfile> | null)?.address },
+  };
   async function save() {
     try {
-      const result = await profileApi.update(profile ?? {});
+      const updates: Partial<RoleProfile> = role === 'buyer'
+        ? { preferences: String((profile as Partial<BuyerProfile> | null)?.preferences ?? '') }
+        : {
+            businessName: supplierEdit.businessName,
+            businessType: supplierEdit.businessType,
+            contactName: supplierEdit.contactName,
+            phone: supplierEdit.phone,
+            address: supplierEdit.address,
+            operatingHours: supplierEdit.operatingHours,
+            workingDays: supplierEdit.workingDays,
+            categories: supplierEdit.categories,
+            fabricsOffered: supplierEdit.fabricsOffered,
+            defaultMoq: supplierEdit.defaultMoq,
+            defaultMoqUnit: supplierEdit.defaultMoqUnit,
+            businessInformation: supplierEdit.businessInformation,
+          };
+      const result = await profileApi.update(updates);
       setProfile(result.profile);
       setEditing(false);
     } catch (caught) {
@@ -472,33 +552,29 @@ export function ProfilePage() {
                   </div>
                 ))}
             </dl>
-            {editing && (
-              <Field
-                label={
-                  user.role === 'buyer'
-                    ? 'Optional preferences'
-                    : 'Business information'
-                }
-                value={
-                  user.role === 'buyer'
-                    ? String(
-                        (profile as Partial<BuyerProfile>).preferences ?? '',
-                      )
-                    : String(
-                        (profile as Partial<SupplierProfile>)
-                          .businessInformation ?? '',
-                      )
-                }
-                required={false}
-                onChange={(value) =>
-                  setProfile(
-                    user.role === 'buyer'
-                      ? { ...profile, preferences: value }
-                      : { ...profile, businessInformation: value },
-                  )
-                }
-              />
-            )}
+            {editing && user.role === 'buyer' && <div className="mt-8"><Field label="Optional preferences" value={String((profile as Partial<BuyerProfile>).preferences ?? '')} required={false} onChange={(value) => setProfile({ ...profile, preferences: value })} /></div>}
+            {editing && user.role === 'supplier' && <div className="mt-8 space-y-5 border-t border-forest/10 pt-8">
+              <h2 className="font-display text-2xl text-forest">Manage supplier profile</h2>
+              <div className="grid gap-5 sm:grid-cols-2">
+                <Field label="Business name" value={supplierEdit.businessName} onChange={(businessName) => setProfile({ ...supplierEdit, businessName })} />
+                <Field label="Business type" value={supplierEdit.businessType} onChange={(businessType) => setProfile({ ...supplierEdit, businessType })} />
+                <Field label="Contact name" value={supplierEdit.contactName} onChange={(contactName) => setProfile({ ...supplierEdit, contactName })} />
+                <Field label="Phone" type="tel" value={supplierEdit.phone} onChange={(phone) => setProfile({ ...supplierEdit, phone })} />
+              </div>
+              <Field label="Street address" value={supplierEdit.address.street} onChange={(street) => setProfile({ ...supplierEdit, address: { ...supplierEdit.address, street } })} />
+              <div className="grid gap-5 sm:grid-cols-2">
+                <SelectField label="State / Union territory" value={supplierEdit.address.region} options={locations.states.map((state) => ({ value: state.name, label: state.name }))} onChange={(region) => setProfile({ ...supplierEdit, address: { ...supplierEdit.address, region, city: '' } })} />
+                <SelectField label="City" value={supplierEdit.address.city} options={locations.cities.map((city) => ({ value: city, label: city }))} onChange={(city) => setProfile({ ...supplierEdit, address: { ...supplierEdit.address, city } })} />
+                <Field label="Postal code" value={supplierEdit.address.postalCode} onChange={(postalCode) => setProfile({ ...supplierEdit, address: { ...supplierEdit.address, postalCode } })} />
+                <SelectField label="Country" value="India" options={[{ value: 'India', label: 'India' }]} onChange={() => undefined} />
+              </div>
+              <div className="grid gap-5 sm:grid-cols-2">
+                <SelectField label="Opening time" value={selectedHours(supplierEdit.operatingHours).opening} options={timeOptions.map((time) => ({ value: time, label: time }))} onChange={(opening) => setProfile({ ...supplierEdit, operatingHours: `${opening} - ${selectedHours(supplierEdit.operatingHours).closing}` })} />
+                <SelectField label="Closing time" value={selectedHours(supplierEdit.operatingHours).closing} options={timeOptions.map((time) => ({ value: time, label: time }))} onChange={(closing) => setProfile({ ...supplierEdit, operatingHours: `${selectedHours(supplierEdit.operatingHours).opening} - ${closing}` })} />
+              </div>
+              <CheckboxGroup label="Working days" values={supplierEdit.workingDays} options={weekdays} onChange={(workingDays) => setProfile({ ...supplierEdit, workingDays })} />
+              <Field label="Additional business information" value={supplierEdit.businessInformation} required={false} onChange={(businessInformation) => setProfile({ ...supplierEdit, businessInformation })} />
+            </div>}
             <div className="mt-8 flex flex-wrap gap-3">
               {editing ? (
                 <button
